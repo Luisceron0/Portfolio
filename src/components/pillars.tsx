@@ -5,7 +5,7 @@ import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading, TONE_BG, TONE_TEXT, type Tone } from '@/components/section'
 
 /** Un tono por pilar: tres frentes de igual peso, tres colores distintos. */
-const PILLAR_TONES: readonly Tone[] = ['magenta', 'cyan', 'ochre']
+const PILLAR_TONES: readonly Tone[] = ['red', 'cyan', 'acid']
 
 /**
  * "Qué hago" (SRS v1.4): el perfil y los tres pilares de igual peso.
@@ -19,9 +19,9 @@ const PILLAR_TONES: readonly Tone[] = ['magenta', 'cyan', 'ochre']
  * Las tres tarjetas tienen la misma anchura y la misma estructura a propósito:
  * ninguno de los tres frentes va por encima de los otros.
  *
- * En papel (RF-110 v5): el perfil es una carta fotocopiada, grapada, con un
- * garabato en el margen; los pilares son fichas de archivo de cartulina con
- * una franja de cinta del tono arriba y el número sellado.
+ * Ink & Neon (RF-110 v6): el perfil es una hoja blanca con sombra roja;
+ * los pilares son paneles negros con
+ * una pestaña del neón arriba y el número en un rótulo.
  */
 export function Pillars({ locale }: { locale: Locale }) {
   // Tipo ancho: `satisfies` en content.ts conserva el literal de cada punto, y
@@ -34,11 +34,11 @@ export function Pillars({ locale }: { locale: Locale }) {
         id="seguridad-title"
         number="01"
         title={pillars.heading[locale]}
-        tone="magenta"
+        tone="red"
       />
 
       <Reveal>
-        {/* Carta fotocopiada: el perfil, en primera persona implícita. */}
+        {/* Hoja blanca: el perfil. */}
         <div className="relative mt-12 max-w-4xl">
           <div className="m-sheet -rotate-[0.6deg] p-6 sm:p-8">
             <div className="space-y-4">
@@ -59,13 +59,13 @@ export function Pillars({ locale }: { locale: Locale }) {
           return (
             <Reveal key={pillar.id} delayMs={index * 80}>
               <article aria-labelledby={headingId} className="m-card h-full p-5 pt-7 sm:p-6 sm:pt-8">
-                {/* Franja de cinta de color arriba: la pestaña de la ficha. */}
+                {/* Pestaña del neón arriba, cortada en diagonal. */}
                 <span
                   aria-hidden="true"
                   className={`absolute -top-2 left-6 h-4 w-24 -rotate-2 opacity-90 [clip-path:polygon(0_15%,6%_0,94%_10%,100%_0,98%_100%,4%_88%)] ${TONE_BG[tone]}`}
                 />
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="m-stamp text-xl [--stamp-r:-6deg]">
+                  <span aria-hidden="true" className="m-sign text-xl [--sign-r:-6deg]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 id={headingId} className={`p-display text-lg sm:text-xl ${TONE_TEXT[tone]}`}>

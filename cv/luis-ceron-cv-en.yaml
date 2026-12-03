@@ -15,20 +15,20 @@ cv:
       username: Luisceron0
   sections:
     Profile:
-      - 'Application security engineer with more than 3 years building and deploying software for healthcare, the public sector and commerce. Threat modeling, access control, applied cryptography, WAF and SAST/SCA in CI, on a full-stack foundation (Java/Spring Boot, Python/Django, React/Next.js).'
+      - 'Software engineer focused on application security. Since 2023 I have been building and maintaining web systems for healthcare, the public sector and commerce, and on each one I own security: threat modeling before the code, each control at the layer where it cannot be bypassed, and automated checks in CI (SAST, SCA and secret scanning). Full-stack foundation: Java/Spring Boot, Python/Django and React/Next.js.'
 
     Experience:
       # IPS: private repos for the IPS website (37 of 47 commits by Luis) and
-      # rx-gmail-pdf (75 of 75), reviewed 2026-11-19. Not linked.
+      # rx-gmail-pdf (80 of 80, re-measured 2026-12-03). Not linked.
       - company: I.P.S. San José
         position: Software Engineer (project-based contract)
         location: Villagarzón, Putumayo, Colombia
         start_date: 2026-09
         end_date: 2026-11
         highlights:
-          - 'Built, in a 2-person team, the new institutional website with an admin panel (Astro, Cloudflare Workers, D1, Better Auth), now in production: panel authentication, end-to-end patient requests, locations and configurable data retention.'
-          - 'Developed a tool that converts emailed panoramic X-rays to PDF without re-encoding, with sender verification (DKIM and DMARC), image validation, secrets in the OS credential store and fidelity checked with SHA-256.'
-          - 'Added security gates to the website CI (gitleaks across the full history, a static SQL rule, pnpm audit, coverage) and closed the findings of an internal audit.'
+          - 'Built, in a team of 2, the institutional website and its admin panel, now in production: panel sign-in, the full patient request process, locations and data retention (Astro, Cloudflare Workers, D1, Better Auth).'
+          - 'Built a tool that takes the X-rays arriving by email and turns them into PDFs without altering the image: it only accepts verified senders (DKIM and DMARC) and checks with SHA-256 that the image in the PDF is identical to the original.'
+          - 'Added automatic security checks to every change on the site and fixed the findings of an internal audit (gitleaks, a static SQL rule, pnpm audit, coverage).'
           - 'Managed the databases, built an inventory manager and internal automations, and started a DICOM medical imaging viewer (in progress).'
       # Alcaldía: facts confirmed by Luis (2026-11-19). The public repo
       # JhonatanDV/Alcaldia is an earlier version: not linked.
@@ -38,64 +38,65 @@ cv:
         start_date: 2025-10
         end_date: 2025-12
         highlights:
-          - 'Co-developed (2-person team) an equipment maintenance management system (Django REST, Next.js, MySQL, JWT) and deployed it on Apache to the municipality’s server with production hardening: environment-based secrets, DEBUG off by default, HTTPS and CSRF trusted origins.'
-          - 'Delivered the system in operation within the 3 months of the internship, with PDF and Excel report generation.'
+          - 'Built, in a team of 2, a system to manage maintenance of the municipality’s equipment and installed it on its server with a secure setup: secrets out of the code, debug mode off, HTTPS and trusted origins only (Django REST, Next.js, MySQL, JWT, Apache).'
+          - 'The system was delivered and running within the 3 months of the internship, with PDF and Excel reports.'
       - company: ElevaForge
         position: Co-Founder and CTO (architecture and security)
         location: Remote
         start_date: 2025-06
         end_date: present
         highlights:
-          - 'Co-founded a 3-engineer software studio and owned the architecture decisions, recorded in versioned ADRs with their discarded alternatives.'
-          - 'Designed deny-by-default authorization: Row Level Security enabled with no policies for anon or authenticated, and all data access routed through the server.'
-          - 'Led the migration of the corporate site from Angular to Next.js 14 and built elevaforge.com and the KOA demos (landing page and store) with a multi-account admin panel.'
-          - 'Set up the site CI with gitleaks, lint, typecheck, tests, build and e2e; on the KOA demos, CodeQL, audit-ci and Lighthouse CI (landing) and CodeQL and npm audit (store).'
+          - 'Co-founded a 3-engineer software studio and owned the architecture decisions; each one is written down with its reasoning and the discarded options (ADRs).'
+          - 'Designed data access closed by default: the database answers no one from the browser and everything goes through the server (Row Level Security with no policies for anon or authenticated).'
+          - 'Led the migration of the corporate site from Angular to Next.js 14 and built elevaforge.com, its multi-account admin panel and the KOA demos (landing page and store).'
+          - 'Made every change go through automatic checks before release (gitleaks, tests, Playwright e2e; on the KOA demos, CodeQL, audit-ci, npm audit and Lighthouse CI).'
       - company: Estación de Servicio Kennedy
         position: IT and Systems Contractor (full-time)
         location: Pasto, Colombia
         start_date: 2023-03
         end_date: 2026-03
         highlights:
-          - 'Developed and maintained the information systems of an operating fuel station; managed the databases and optimized inventory and sales control.'
+          - 'Developed and maintained for three years the information systems of an operating fuel station; managed the databases and improved inventory and sales control.'
       - company: Freelance
         position: Full-Stack Software Developer (part-time)
         location: Remote
         start_date: 2023-03
         end_date: present
         highlights:
-          - 'Performed information security assessments for more than 10 private clinics and SMEs, through outsourcing firms: access control, traceability and data custody.'
-          - 'Projects alongside my degree: data migrations to SAP and Oracle NetSuite, CRM (Salesforce, HubSpot) and reporting with Odoo, Python and PostgreSQL.'
+          - 'Assessed the information security of more than 10 private clinics and SMEs, through outsourcing firms: who accesses what, what gets logged and how data is kept.'
+          - 'Alongside my degree: data migrations to SAP and Oracle NetSuite, CRM and reporting (Salesforce, HubSpot, Odoo, Python, PostgreSQL).'
 
     Security Projects:
+      # Compressed STAR (owner decision, 2026-12-03): the summary gives the
+      # situation and task; the bullets, action and result. Same facts as the
+      # site cases (src/content.ts, `star` field).
       # SEG: public repo grupogpsi12/SEG, commit 63bef20. Authorship: 206 of 209
       # commits (git shortlog -sne --all). Figures from auditoria/metricas.json
       # (measured on commit 5fa3f32): pruebas_unitarias 2574,
-      # cobertura_ramas_dominio_pct 97.74, mutacion_dominio_pct 97.8,
-      # rnf06_dashboard_p95_ms 786 (threshold 2000). Load: 300 employees and 20
-      # concurrent users (docs/evidencia/rendimiento-2026-10-24.md).
-      # Findings: auditoria/score-global.md (39).
+      # mutacion_dominio_pct 97.8, rnf06_dashboard_p95_ms 786 (threshold 2000).
+      # Load: 20 concurrent users (docs/evidencia/rendimiento-2026-10-24.md).
+      # Findings: auditoria/score-global.md (39, 17 open).
       - name: SEG, JML workforce access system
         location: github.com/grupogpsi12/SEG
-        summary: 'Postgraduate project with professional practices; fictitious company and data.'
+        summary: 'When HR records a joiner, a change or a leaver, IT must grant or remove access without losing or duplicating tasks. Postgraduate project, team of 5: I led the design and build (206 of 209 commits). Fictitious company and data.'
         highlights:
-          - 'Led the design and build (206 of 209 commits) of a system connecting HR and IT through GLPI 11: hexagonal Django 5.2 behind a ModSecurity/OWASP CRS 4 WAF, password plus TOTP and Docker secrets.'
-          - 'Verified it with 2,574 unit tests, 97.7% branch coverage and a 97.8% mutation score on the domain, and a dashboard p95 of 786 ms with 20 concurrent users.'
-          - 'Self-audited 39 DREAD-scored findings mapped to ASVS L2, each fix proven red to green, plus ZAP and sqlmap with no injectable parameters.'
+          - 'Kept the business apart from the framework (hexagonal Django 5.2, enforced in CI), put a ModSecurity/OWASP CRS 4 WAF as the only entry point, password plus TOTP checked by the server, and GLPI 11 tickets through an outbox with retries.'
+          - 'Every staff change creates its tickets with nothing lost or duplicated: 2,574 tests, a 97.8% domain mutation score, a p95 of 786 ms with 20 users and an ASVS level 2 audit of 39 findings (17 open, none critical or high).'
       # IPS website: private repo (not linked). Authorship: 37 of 47 commits by
       # Luis (git shortlog -sne --all). Owner rule (2026-11-21): no open point of
       # this production system is published until it is fixed.
       - name: IPS San José website, institutional site in production
         location: sanjoseipsputumayo.com.co
-        summary: 'Replaces a vendor-run site; receives patient requests with personal data (Colombian Law 1581 of 2012).'
+        summary: 'A healthcare provider needed to receive patient requests, which are health data (Colombian Law 1581 of 2012), without an outside vendor. Team of 2: panel authentication, patient requests and CI controls (37 of 47 commits).'
         highlights:
-          - 'Built, in a 2-person team (37 of 47 commits), panel authentication and end-to-end patient requests, with non-sequential IDs and logs without their content.'
-          - 'Hardened the edge and the CI: CSP without unsafe-inline, origin validation, a sign-in limit that counts failures, gitleaks across the history and a static rule that rejects non-parameterized SQL.'
+          - 'Session required across the whole panel, a sign-in limit that counts failed attempts, non-predictable request IDs and logs without their content, CSP without unsafe-inline and a CI rule that rejects non-parameterized SQL.'
+          - 'Website and patient requests in production, with an internal audit run against the deployed environment and its findings fixed before delivery.'
       - name: CareLink, multi-tenant clinical platform
         location: github.com/Luisceron0/CareLink
-        summary: 'Clinical history and triage for several institutions. Reference implementation.'
+        summary: 'Several healthcare institutions share one database: a signed record cannot be edited and each specialist only sees their own patients. Personal project (46 of 46 commits). Reference implementation.'
         highlights:
-          - 'Applied AES-256-GCM encryption with a per-institution derived key and in-query suppression of aggregates with fewer than 5 distinct patients.'
-          - 'Blocked edits to signed records with a PostgreSQL trigger and revalidated each specialist access on every request.'
+          - 'Blocked edits to signed records with a PostgreSQL trigger, encrypted with AES-256-GCM and a per-institution key, re-checked access on every request and suppressed aggregates of fewer than 5 patients.'
+          - 'Verified with integration tests against a real PostgreSQL and two audits; the second one found and fixed a high-severity issue.'
 
     Education:
       - institution: Universidad Cooperativa de Colombia

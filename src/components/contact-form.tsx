@@ -58,7 +58,7 @@ function SubmitButton({ disabled, locale }: { disabled: boolean; locale: Locale 
     <button
       type="submit"
       disabled={disabled || pending}
-      className="p-btn inline-flex min-h-[48px] items-center justify-center self-start px-8 py-2.5 text-sm font-extrabold uppercase tracking-dymo"
+      className="p-btn inline-flex min-h-[48px] items-center justify-center self-start px-8 py-2.5 text-sm font-extrabold uppercase tracking-tag"
     >
       {pending ? contact.labels.submitting[locale] : contact.labels.submit[locale]}
     </button>
@@ -76,7 +76,7 @@ function FieldError({
 }) {
   if (!code) return null
   return (
-    <p id={id} className="mt-1 text-sm font-bold text-magenta-deep">
+    <p id={id} className="p-bullet mt-1 text-sm font-bold text-tinta [--bullet:#FF1E27]">
       {contact.fieldErrors[code][locale]}
     </p>
   )
@@ -146,7 +146,7 @@ export function ContactForm({
               autoComplete="name"
               aria-invalid={fieldErrors?.name ? true : undefined}
               aria-describedby={fieldErrors?.name ? 'contact-name-error' : undefined}
-              className="mt-1.5 block w-full border-0 border-b-2 border-tinta bg-paper-dark px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-magenta-deep"
+              className="mt-1.5 block w-full border-2 border-tinta bg-paper px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-red"
             />
             <FieldError id="contact-name-error" code={fieldErrors?.name} locale={locale} />
           </div>
@@ -164,7 +164,7 @@ export function ContactForm({
               autoComplete="email"
               aria-invalid={fieldErrors?.email ? true : undefined}
               aria-describedby={fieldErrors?.email ? 'contact-email-error' : undefined}
-              className="mt-1.5 block w-full border-0 border-b-2 border-tinta bg-paper-dark px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-magenta-deep"
+              className="mt-1.5 block w-full border-2 border-tinta bg-paper px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-red"
             />
             <FieldError id="contact-email-error" code={fieldErrors?.email} locale={locale} />
           </div>
@@ -184,7 +184,7 @@ export function ContactForm({
               aria-describedby={
                 fieldErrors?.message ? 'contact-message-error' : 'contact-message-hint'
               }
-              className="mt-1.5 block w-full border-0 border-b-2 border-tinta bg-paper-dark px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-magenta-deep"
+              className="mt-1.5 block w-full border-2 border-tinta bg-paper px-3.5 py-2.5 text-base text-tinta placeholder:text-tinta-muted transition-colors duration-150 focus:border-red"
             />
             <p id="contact-message-hint" className="mt-1 text-sm text-tinta-muted">
               {contact.hints.message[locale]}
@@ -217,7 +217,7 @@ export function ContactForm({
           {state.status === 'success' && (
             <p
               data-testid="contact-success"
-              className="m-panel px-4 py-3 text-base font-bold [--panel-bg:#46C3D8]"
+              className="m-panel px-4 py-3 text-base font-bold [--panel-bg:#00F0FF]"
             >
               {contact.successMessage[locale]}
             </p>

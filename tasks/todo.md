@@ -20,6 +20,18 @@
 - [x] Espacio para proyectos nuevos (`upcomingProjects`) y sección Labs condicional
 - [x] CV con proyectos SEG, sitio IPS y CareLink
 
+### RF-110 v6: Ink & Neon y textos humanizados (2026-12-03, rama `rediseno-ink-neon`, sale de `main`)
+Urbano, ciberpunk y Persona, con máximo 3 colores; textos reescritos en rondas con el dueño.
+- [x] Paleta negro, blanco, rojo #FF1E27, cian #00F0FF y amarillo #FFE600; pares prohibidos medidos en check:contrast
+- [x] Fuentes autoalojadas OFL: Archivo Black, JetBrains Mono y Sedgwick Ave Display (grafiti solo en acentos)
+- [x] Movimiento Persona conservado; nuevo: desfase RGB breve en botones, chispas y rótulos a saltos (steps)
+- [x] Los 7 proyectos en STAR, con la lección aprendida sacada del lessons.md de cada repo
+- [x] Home: claridad sobre promesas, trato impersonal; experiencia en palabras simples
+- [x] CV: proyectos en STAR comprimido; PDF regenerados (2 páginas, texto extraído limpio)
+- [x] Verificación: e2e 179 en verde, Lighthouse móvil 96/100 (home) y 98/100 (carelink), foco visible en 147 enfocables
+- [ ] Luis: revisar las capturas y aprobar push y PR (no se hace merge sin su aprobación)
+- [ ] rx-gmail-pdf: hay commits del 2026-11-27 sobre la instalación en la PC servidor; confirmar si ya está en producción para cambiar su `status`
+
 ### RF-110 v5: rediseño zine de papel (2026-11-24, rama `rediseno-zine`, sale de `portafolio-v2`)
 Material físico (cartulina negra, fotocopia, papel magenta, cinta, sellos, Dymo, notas adhesivas,
 grapas, marcador) con el movimiento P3R conservado. Sin cambios de contenido, rutas, formulario,

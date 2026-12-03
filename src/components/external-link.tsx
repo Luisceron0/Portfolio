@@ -10,14 +10,14 @@ import { PendingNote } from '@/components/pending'
 type Variant = 'primary' | 'secondary' | 'dark'
 
 /*
- * Botones del zine (RF-110 v5): etiquetas recortadas. La forma irregular vive
+ * Botones Ink & Neon (RF-110 v6): paralelogramos con sombra sólida. La forma vive
  * en `::before` y la sombra sólida en `::after` (`.p-btn` en globals.css); el
  * enlace queda rectangular, así el anillo de foco no se recorta. El hover es
  * el de P3R: se desplaza y estira con `--ease-snap`.
  *
- *  - primary: relleno magenta.deep con letra papel (5.78:1).
- *  - secondary: recorte de fotocopia con letra tinta; sombra magenta en hover.
- *  - dark: cartulina tinta con letra papel, para fondos de papel magenta.
+ *  - primary: rojo con letra negra (5.2:1; el blanco sobre rojo no llega).
+ *  - secondary: blanco con letra negra; sombra roja en hover.
+ *  - dark: negro con letra blanca y sombra cian, para las bandas de neón.
  */
 const VARIANTS: Record<Variant, string> = {
   primary: '',
@@ -60,7 +60,7 @@ export function ExternalLinkButton({
         ? {}
         : { target: '_blank', rel: 'noopener noreferrer' })}
       {...(isDownload ? { download } : {})}
-      className={`p-btn inline-flex min-h-[48px] items-center justify-center px-7 py-2.5 text-sm font-extrabold uppercase tracking-dymo ${VARIANTS[variant]}`}
+      className={`p-btn inline-flex min-h-[48px] items-center justify-center px-7 py-2.5 text-sm font-extrabold uppercase tracking-tag ${VARIANTS[variant]}`}
     >
       {link.label[locale]}
       {!isInternalAnchor && !isDownload && (

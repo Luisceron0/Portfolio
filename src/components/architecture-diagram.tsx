@@ -1,15 +1,15 @@
 import type { CaseLayer, Locale } from '@/content'
 import type { Tone } from '@/components/section'
-import { ArrowDoodle } from '@/components/zine'
+import { Chevron } from '@/components/urban'
 
 /**
- * Diagrama de capas de un caso, de fuera hacia dentro, como fichas de papel
- * apiladas (RF-110 v5): cada capa es una fotocopia pequeña en tinta, con giro
- * alterno, una grapa en la primera y una flecha dibujada entre capas.
+ * Diagrama de capas de un caso, de fuera hacia dentro, como hojas blancas
+ * apiladas (RF-110 v6): cada capa es una hoja pequeña con letra negra, giro
+ * alterno y un chevron entre capas.
  *
  * Es HTML y no una imagen: una lista ordenada se lee igual con lector de
  * pantalla que a la vista, no necesita texto alternativo aparte y no puede
- * desincronizarse del contenido de content.ts. Grapas y flechas son
+ * desincronizarse del contenido de content.ts. Los chevrones son
  * decorativas. El modo compacto conserva el material y omite el detalle.
  */
 export function ArchitectureDiagram({
@@ -29,7 +29,7 @@ export function ArchitectureDiagram({
     <ol aria-label={label} className="flex flex-col items-stretch px-1">
       {layers.map((layer, index) => (
         <li key={layer.label.es} className="flex flex-col items-stretch">
-          {index > 0 && <ArrowDoodle className="h-6 w-5 self-center text-ink-muted" />}
+          {index > 0 && <Chevron className="h-6 w-5 self-center text-ink-muted" />}
           <div
             className={`m-sheet px-4 ${compact ? 'py-2' : 'py-3'}`}
             style={{ rotate: `${index % 2 === 0 ? -1 : 1}deg` }}

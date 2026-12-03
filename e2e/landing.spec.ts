@@ -50,7 +50,7 @@ test.describe('Landing', () => {
     // pantalla: es el criterio literal de RF-101 y de RF-105.
     for (const locator of [
       page.getByRole('heading', { level: 1 }),
-      page.getByText(/seguridad decidida desde la arquitectura/),
+      page.getByText(/protegen los datos de las personas/),
       heroSection.getByRole('link', { name: /Ver proyectos/ }),
       heroSection.getByRole('link', { name: /Descargar CV/ }),
       heroSection.getByRole('link', { name: /^GitHub/ }),

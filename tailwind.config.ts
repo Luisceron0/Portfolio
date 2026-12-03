@@ -6,97 +6,65 @@ const config: Config = {
     extend: {
       colors: {
         /*
-         * RF-110 v5 — zine de papel: magenta + negro + papel.
+         * RF-110 v6: Ink & Neon. Negro, blanco y TRES neones, nada más.
          *
-         * Cada color es un MATERIAL que podría estar sobre una mesa de trabajo:
-         * cartulina negra (lienzo y tarjetas), fotocopia (papel), papel magenta
-         * (bandas), tinta (texto sobre papel y sobre magenta), papel kraft,
-         * papel rosa, resaltador cian, fotocopia vieja lila y la nota adhesiva
-         * amarilla. Sin neón, sin brillo, sin gradientes luminosos.
+         *   - Fondos y sombras en negro; texto principal en blanco.
+         *   - Rojo carrera, cian eléctrico y amarillo ácido son los únicos
+         *     colores. Sin grises de relleno ni degradados luminosos.
          *
          * Reglas que el contraste obliga (medidas en `npm run check:contrast`):
-         *   - Sobre `magenta` el texto es SIEMPRE `tinta` (4.63:1); `paper` no
-         *     llega (3.71:1).
-         *   - Sobre papel, el texto va en `tinta`, `tinta.muted` o
-         *     `magenta.deep`. NUNCA `ink.muted`.
-         *   - Sobre `tone.lilac` solo `tinta`: `tinta.muted` (4.11:1) y
-         *     `magenta.deep` (2.88:1) no llegan.
-         *   - `magenta.text` es la tinta magenta para TEXTO sobre negro;
-         *     `magenta.deep` es el relleno con letra papel y el magenta como
-         *     texto sobre papel. Un solo magenta no pasa las tres pruebas.
+         *   - Sobre ROJO la letra es SIEMPRE negra pura (5.2:1); ni el blanco
+         *     (3.8:1) ni tinta.muted (3.5:1) llegan. Tampoco rojo sobre blanco.
+         *   - Sobre cian y amarillo, letra negra. Como texto, los tres neones
+         *     solo van sobre negro.
+         *   - `ink.muted` es el único gris, para texto secundario largo sobre
+         *     negro: un blanco apagado, no un gris intermedio.
          *
          * Si cambias un hex, cámbialo también en scripts/check-contrast.mjs.
          */
         surface: {
-          DEFAULT: '#121014', // cartulina negra (lienzo)
-          card: '#1b181e', // cartulina negra de tarjeta
+          DEFAULT: '#0A0A0C', // fondo
+          card: '#050505', // relleno de paneles y tarjetas
         },
-        paper: {
-          DEFAULT: '#f2efe8', // fotocopia
-          dark: '#e6e2d8', // papel un punto más oscuro: campos del formulario
-        },
+        /** Superficie blanca (hojas, títulos, campos). Encima, letra `tinta`. */
+        paper: '#FFFFFF',
         ink: {
-          DEFAULT: '#f2efe8', // texto claro sobre negro (igual que paper)
-          muted: '#b9b3ab', // texto secundario SOLO sobre negro
+          DEFAULT: '#FFFFFF', // texto principal sobre negro
+          muted: '#C9C9D1', // texto secundario largo, SOLO sobre negro
         },
+        /** Letra negra sobre blanco y sobre los neones. */
         tinta: {
-          DEFAULT: '#0b0a0f', // tinta negra: texto sobre papel y sobre magenta
-          muted: '#4a4540', // texto secundario SOLO sobre papel
+          DEFAULT: '#050505',
+          muted: '#2E2E36',
         },
-        magenta: {
-          DEFAULT: '#D903D5', // papel magenta (bandas), letra tinta
-          deep: '#A8009F', // relleno con letra papel; magenta como texto sobre papel
-          text: '#F25CEB', // tinta magenta como texto sobre negro
-        },
-        /** SOLO decoración: sombras sólidas y papeles de fondo. */
-        plum: '#5a1257',
-        /**
-         * Azul P3R (ajuste Persona punk): banda "Cómo trabajo" y panel del menú
-         * de pausa. Encima, SOLO `paper` (o `ink.muted` y `tone.pink` sobre
-         * `blue.deep`): `tone.pink` sobre `blue` no llega (3.6:1).
-         */
-        blue: {
-          DEFAULT: '#1E3BFF',
-          deep: '#0B1A8C',
-        },
-        /** Violeta del menú P3R: banda de Habilidades. Encima, SOLO `paper`. */
-        violet: '#4F1BC4',
-        /**
-         * Tonos de material. Todos legibles como texto sobre negro y con tinta
-         * encima cuando son papel (rosa, kraft, cian, lila).
-         */
-        tone: {
-          magenta: '#F25CEB',
-          pink: '#FF9CF5',
-          ochre: '#E0A24A',
-          cyan: '#46C3D8',
-          lilac: '#B6A6B6',
-        },
-        /** Nota adhesiva amarilla (estado). Tinta encima. */
-        warn: '#ffd23f',
+        red: '#FF1E27',
+        cyan: '#00F0FF',
+        acid: '#FFE600',
       },
       fontFamily: {
         /*
-         * Tres voces impresas (D-05 actualizada en tasks/plan.md):
-         *   - sans: texto impreso, del sistema.
-         *   - mono: máquina de escribir, del sistema, sin tracking abierto.
-         *   - display: rotulador a mano. ÚNICA fuente autoalojada (Permanent
-         *     Marker, Apache 2.0, subset Latin, 28 KB) con next/font/local:
-         *     sale del mismo origen, así que `font-src 'self'` no cambia.
+         * D-05 (RF-110 v6). Cuatro voces, las tres web autoalojadas con
+         * next/font/local (mismo origen: `font-src 'self'` no cambia), OFL:
+         *   - sans: lectura, del sistema (cero bytes).
+         *   - display: Archivo Black, ancha y negra, para titulares.
+         *   - mono: JetBrains Mono 400 y 700, datos, etiquetas y contadores.
+         *   - graffiti: Sedgwick Ave Display, SOLO acentos grandes (números
+         *     de sección, el MENÚ vertical): nunca texto de lectura.
          */
         sans: ['var(--font-sans)', 'Helvetica', 'Arial', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
         display: ['var(--font-display)', 'Arial Black', 'sans-serif'],
+        graffiti: ['var(--font-graffiti)', 'var(--font-display)', 'sans-serif'],
       },
       maxWidth: {
         content: '72rem',
       },
       letterSpacing: {
-        /* Etiqueta Dymo: mayúsculas con aire, sin el tracking de terminal. */
-        dymo: '0.08em',
+        /* Etiquetas y botones: mayúsculas con aire. */
+        tag: '0.08em',
       },
       /*
-       * Sin esquinas redondeadas: el papel se corta, no se redondea. El override
+       * Sin esquinas redondeadas: las formas se cortan en diagonal. El override
        * evita que un `rounded-*` olvidado reintroduzca una curva.
        */
       borderRadius: {

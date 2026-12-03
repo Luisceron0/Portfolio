@@ -18,7 +18,7 @@ export function Labs({ locale }: { locale: Locale }) {
         number="L"
         title={labsSection.heading[locale]}
         intro={labsSection.intro[locale]}
-        tone="lilac"
+        tone="cyan"
       />
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {writeups.map((writeup) => (
@@ -45,7 +45,7 @@ export function Labs({ locale }: { locale: Locale }) {
                   <span className="font-bold">{labels.lesson[locale]}: </span>
                   {writeup.lesson[locale]}
                 </p>
-                <p className="m-stamp mt-3 text-xs [--stamp-r:-3deg]">{writeup.date}</p>
+                <p className="m-sign mt-3 text-xs [--sign-r:-3deg]">{writeup.date}</p>
               </article>
             </Reveal>
           </li>

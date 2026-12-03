@@ -3,9 +3,9 @@ import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading } from '@/components/section'
 
 /**
- * Formación y certificaciones (SRS v1.4), en papel (RF-110 v5): los estudios
- * como boletas de cartulina con el borde izquierdo perforado y la fecha
- * sellada; certificaciones e idiomas en hojas rayadas con encabezado Dymo y
+ * Formación y certificaciones (SRS v1.4), Ink & Neon (RF-110 v6): los estudios
+ * en paneles negros con la fecha en un rótulo de neón;
+ * certificaciones e idiomas en hojas blancas con encabezado en etiqueta y
  * checks a mano. Mismo contenido que las secciones del CV.
  */
 export function Education({ locale }: { locale: Locale }) {
@@ -22,18 +22,18 @@ export function Education({ locale }: { locale: Locale }) {
         {education.entries.map((entry, index) => (
           <li key={entry.id}>
             <Reveal delayMs={index * 70} className="h-full">
-              <article aria-labelledby={`formacion-${entry.id}`} className="m-card m-ticket h-full py-6 pl-8 pr-5 sm:pr-6">
-                <span className="m-stamp text-sm [--stamp-r:-3deg]">{entry.period[locale]}</span>
+              <article aria-labelledby={`formacion-${entry.id}`} className="m-card h-full py-6 pl-8 pr-5 sm:pr-6">
+                <span className="m-sign text-sm [--sign-r:-3deg]">{entry.period[locale]}</span>
                 <h3 id={`formacion-${entry.id}`} className="mt-4 text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
                   {entry.title[locale]}
                 </h3>
-                <p className="mt-1.5 text-base font-bold text-tone-cyan">
+                <p className="mt-1.5 text-base font-bold text-cyan">
                   {entry.organization}
                   <span className="font-normal text-ink-muted"> · {entry.location[locale]}</span>
                 </p>
                 <ul className="mt-4 space-y-2">
                   {entry.highlights[locale].map((highlight) => (
-                    <li key={highlight} className="p-bullet text-base leading-relaxed text-ink-muted [--bullet:#46C3D8]">
+                    <li key={highlight} className="p-bullet text-base leading-relaxed text-ink-muted [--bullet:#00F0FF]">
                       {highlight}
                     </li>
                   ))}
@@ -53,7 +53,7 @@ export function Education({ locale }: { locale: Locale }) {
         ).map(([heading, list], index) => (
           <Reveal key={heading.es} delayMs={index * 80}>
             <h3>
-              <span className={`m-dymo text-xs ${index === 0 ? 'm-dymo--magenta' : ''}`}>{heading[locale]}</span>
+              <span className={`m-tag text-xs ${index === 0 ? 'm-tag--red' : ''}`}>{heading[locale]}</span>
             </h3>
             <ul className="m-sheet mt-4 px-6 py-4">
               {list[locale].map((item) => (

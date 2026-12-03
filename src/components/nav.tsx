@@ -1,7 +1,7 @@
 import { HTML_LANG, LOCALES, nav, navItems, type Locale } from '@/content'
 import { homeAnchor, localeHref } from '@/lib/locale'
 import { NavLinks } from '@/components/nav-links'
-import { TornEdge } from '@/components/zine'
+import { JaggedEdge } from '@/components/urban'
 
 /**
  * RF-108 (navegación interna) + RF-109 (selector de idioma).
@@ -27,9 +27,9 @@ function LanguageSwitch({ locale, path }: { locale: Locale; path: string }) {
             // `aria-current` es lo que anuncia "estás en esta versión". El
             // color por sí solo no es información accesible.
             aria-current={isActive ? 'true' : undefined}
-            // Dos etiquetas Dymo: la activa en magenta, la otra en tinta con borde papel.
-            className={`m-dymo text-[0.7rem] transition-transform duration-200 hover:-translate-y-0.5 ${
-              isActive ? 'm-dymo--magenta' : 'm-dymo--edge'
+            // Dos etiquetas: la activa en rojo, la otra en negro con borde.
+            className={`m-tag text-[0.7rem] transition-transform duration-200 hover:-translate-y-0.5 ${
+              isActive ? 'm-tag--red' : 'm-tag--edge'
             }`}
           >
             {candidate}
@@ -66,13 +66,12 @@ export function SiteNav({ locale, path = '/' }: { locale: Locale; path?: string 
         que idioma y menú sigan cabiendo.
       */}
       <div className="relative mx-auto flex h-16 max-w-content items-center gap-3 px-3 sm:px-8 xl:gap-6">
-        {/* Marca: monograma recortado de revista, en papel y tinta, con cinta. */}
+        {/* Marca: monograma en un recorte blanco con sombra sólida roja. */}
         <a
           href={onHome ? '#contenido' : localeHref(locale)}
-          className="p-display p-on-paper relative shrink-0 -rotate-6 bg-paper px-2 py-0.5 text-base text-tinta transition-transform duration-200 [filter:drop-shadow(2px_2px_0_#5a1257)] hover:rotate-0 hover:scale-110 max-[259px]:hidden"
+          className="p-display p-on-paper relative shrink-0 -rotate-6 bg-paper px-2 py-0.5 text-base text-tinta transition-transform duration-200 [filter:drop-shadow(3px_3px_0_#FF1E27)] hover:rotate-0 hover:scale-110 max-[259px]:hidden"
         >
           {nav.brand}
-          <span aria-hidden="true" className="m-tape -top-2 left-1 !h-3 !w-8 [--tape-r:12deg]" />
         </a>
 
         <NavLinks
@@ -88,14 +87,14 @@ export function SiteNav({ locale, path = '/' }: { locale: Locale; path?: string 
         </div>
       </div>
 
-      {/* Borde inferior rasgado en magenta: la tira de cartulina se corta a mano. */}
-      <TornEdge className="pointer-events-none absolute inset-x-0 -bottom-2 h-2.5 w-full" color="#d903d5" />
+      {/* Borde inferior en sierra roja: el guiño callejero de la barra. */}
+      <JaggedEdge className="pointer-events-none absolute inset-x-0 -bottom-2 h-2.5 w-full" color="#FF1E27" />
 
-      {/* Progreso de lectura: una tira de cinta magenta con extremo dentado que
-          crece con el scroll (solo con animation-timeline). */}
+      {/* Progreso de lectura: una barra cian que crece con el scroll (solo con
+          animation-timeline). */}
       <div
         aria-hidden="true"
-        className="p-progress pointer-events-none absolute inset-x-0 -bottom-3 h-1.5 scale-x-0 bg-magenta [clip-path:polygon(0_0,100%_0,99%_50%,100%_100%,0_100%)]"
+        className="p-progress pointer-events-none absolute inset-x-0 -bottom-3 h-1.5 scale-x-0 bg-cyan [clip-path:polygon(0_0,100%_0,99%_50%,100%_100%,0_100%)]"
       />
     </nav>
   )

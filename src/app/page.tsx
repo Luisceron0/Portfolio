@@ -7,11 +7,9 @@ import { Hero } from '@/components/hero'
 import { Labs } from '@/components/labs'
 import { Pillars } from '@/components/pillars'
 import { Process } from '@/components/process'
-import { CrossedMarquees } from '@/components/persona'
 import { SiteNav } from '@/components/nav'
 import { Skills } from '@/components/skills'
 import { Timeline } from '@/components/timeline'
-import { hero } from '@/content'
 import { getLocale } from '@/lib/locale'
 
 /**
@@ -39,13 +37,6 @@ export default function HomePage() {
 
       <main id="contenido">
         <Hero locale={locale} />
-        {/* Las disciplinas del rol, en las cintas cruzadas que cierran el hero. */}
-        <CrossedMarquees
-          items={hero.role[locale]
-            .split(/[|·]/)
-            .map((part) => part.trim())
-            .filter(Boolean)}
-        />
         <Pillars locale={locale} />
         <Cases locale={locale} />
         <Process locale={locale} />

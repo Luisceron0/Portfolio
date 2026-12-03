@@ -16,9 +16,9 @@ import { CASE_TONES, CasePhoto, StatusBadge } from '@/components/cases'
 import { ArchitectureDiagram } from '@/components/architecture-diagram'
 import { EvidenceLink } from '@/components/evidence-link'
 import { TONE_TEXT, type Tone } from '@/components/section'
-import { ArrowDoodle, BrushStroke } from '@/components/zine'
+import { Chevron, SlashBar } from '@/components/urban'
 
-/** Bloque de la plantilla: un H2 a rotulador con su brochazo y el contenido. */
+/** Bloque de la plantilla: un H2 con su barra de velocidad y el contenido. */
 function Block({
   id,
   title,
@@ -33,7 +33,7 @@ function Block({
   return (
     <section aria-labelledby={id} className="mt-16">
       <h2 id={id} className="flex items-center gap-3">
-        <BrushStroke className={`h-3 w-12 shrink-0 ${TONE_TEXT[tone]}`} color="currentColor" />
+        <SlashBar className={`h-3 w-12 shrink-0 ${TONE_TEXT[tone]}`} color="currentColor" />
         <span className="p-display text-2xl leading-none text-paper sm:text-3xl">{title}</span>
       </h2>
       <div className="mt-6">{children}</div>
@@ -65,9 +65,11 @@ function EvidenceList({
 }
 
 /**
- * RF-111 — detalle de un caso de seguridad, con la plantilla fija de la SRS
- * v1.4: problema, stack y estado; flujo de datos y activos; amenazas; controles
- * y porqué, con su código; cómo se verificó; enlaces.
+ * RF-111 — detalle de un caso de seguridad. Abre con el caso en formato STAR
+ * (situación, tarea, acción, resultado y lección; decisión del dueño,
+ * 2026-12-03) y sigue con la plantilla técnica de la SRS v1.4: flujo de datos
+ * y activos; amenazas; controles y porqué, con su código; cómo se verificó;
+ * enlaces.
  *
  * Un único H1 (el nombre del caso) y un H2 por bloque de la plantilla. En KOA
  * los controles van en dos grupos con H3 propio; en los demás, cada control es
@@ -120,7 +122,7 @@ export function CaseDetail({
         href={homeAnchor('#casos', locale, false)}
         className="p-type group inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-ink"
       >
-        <ArrowDoodle direction="left" className="h-6 w-5 text-magenta-text" />
+        <Chevron direction="left" className="h-6 w-5 text-red" />
         <span className="p-link px-0.5">{labels.backToCases[locale]}</span>
       </a>
 
@@ -131,36 +133,15 @@ export function CaseDetail({
             {name}
           </h1>
 
-          {/* Hoja de cuaderno: margen magenta, dt mecanografiado, dd en cuerpo. */}
-          <dl className="m-sheet mt-8 space-y-4 px-5 py-5 sm:px-6">
-            {/*
-              Bloque inicial de tres líneas (portafolio v2): problema, qué
-              construí y resultado. La plantilla completa va debajo para quien
-              quiera profundidad.
-            */}
-            {(
-              [
-                [labels.problem, item.problem],
-                [labels.built, item.built],
-                [labels.outcome, item.outcome],
-              ] as const
-            ).map(([label, text]) => (
-              <div key={label.es}>
-                <dt className="p-type text-xs font-bold text-tinta-muted">{label[locale]}</dt>
-                <dd className="mt-1 text-lg leading-relaxed text-tinta">{text[locale]}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* Stack y estado, sobre la cartulina: el sello magenta no llega al
-              contraste sobre papel. */}
+          {/* Stack y estado, sobre negro: el rótulo rojo no llega al
+              contraste sobre blanco. */}
           <dl className="mt-8 space-y-5">
             <div>
               <dt className="p-type text-xs font-bold text-ink-muted">{labels.stack[locale]}</dt>
               <dd className="mt-2">
                 <ul className="flex flex-wrap gap-2">
                   {item.stack.map((tech) => (
-                    <li key={tech} className="m-dymo m-dymo--edge text-[0.62rem]">
+                    <li key={tech} className="m-tag m-tag--edge text-[0.62rem]">
                       {tech}
                     </li>
                   ))}
@@ -188,6 +169,50 @@ export function CaseDetail({
           />
         ) : null}
       </header>
+
+      {/*
+        El caso en STAR, a todo el ancho: cuatro hojas blancas, cada una con su
+        letra en grafiti (decorativa) y su etiqueta legible. La tarea ya incluye
+        la autoría medida en Git; la acción va como lista de pasos. La lección
+        cierra en un panel amarillo.
+      */}
+      <Block id="star" title={labels.starHeading[locale]} tone={tone}>
+        <dl className="grid gap-8 md:grid-cols-2">
+          {(
+            [
+              ['S', labels.situation, item.star.situation[locale]],
+              ['T', labels.task, item.star.task[locale]],
+              ['A', labels.action, null],
+              ['R', labels.result, item.star.result[locale]],
+            ] as const
+          ).map(([letter, label, text]) => (
+            <div key={letter} className="m-sheet relative px-5 pb-5 pt-6 sm:px-6">
+              <dt className="flex items-center gap-3">
+                <span aria-hidden="true" className="p-graffiti text-5xl leading-none text-tinta">
+                  {letter}
+                </span>
+                <span className="p-display text-xl text-tinta">{label[locale]}</span>
+              </dt>
+              <dd className="mt-3 text-base leading-relaxed text-tinta">
+                {text && <p>{text}</p>}
+                {letter === 'A' && (
+                  <ul className="space-y-2">
+                    {item.star.action[locale].map((step) => (
+                      <li key={step} className="p-bullet p-bullet--check [--bullet:#050505]">
+                        {step}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="m-panel mt-10 max-w-4xl px-5 py-5 sm:px-7">
+          <h3 className="p-display text-lg">{labels.lesson[locale]}</h3>
+          <p className="mt-2 text-base leading-relaxed">{item.star.lesson[locale]}</p>
+        </div>
+      </Block>
 
       {item.privateRepo && (
         <p role="note" className="m-panel mt-10 max-w-3xl px-4 py-3 text-sm font-medium leading-relaxed">
@@ -228,9 +253,9 @@ export function CaseDetail({
               key={threat.text.es}
               className="flex flex-wrap items-center gap-x-3 gap-y-2"
             >
-              {threat.ref && <span className="m-stamp text-xs [--stamp-r:-4deg]">{threat.ref}</span>}
+              {threat.ref && <span className="m-sign text-xs [--sign-r:-4deg]">{threat.ref}</span>}
               <span className="text-base leading-relaxed text-ink">{threat.text[locale]}</span>
-              {threat.stride && <span className="m-dymo m-dymo--edge text-[0.6rem]">STRIDE: {threat.stride}</span>}
+              {threat.stride && <span className="m-tag m-tag--edge text-[0.6rem]">STRIDE: {threat.stride}</span>}
             </li>
           ))}
         </ol>
@@ -255,7 +280,7 @@ export function CaseDetail({
             return (
               <div key={group.heading?.es ?? 'controles'}>
                 {group.heading && (
-                  <h3 className="p-display text-xl text-magenta-text sm:text-2xl">
+                  <h3 className="p-display text-xl text-red sm:text-2xl">
                     {group.heading[locale]}
                   </h3>
                 )}
@@ -305,11 +330,6 @@ export function CaseDetail({
         </Block>
       )}
 
-      {item.role && (
-        <Block id="rol" title={labels.role[locale]} tone={tone}>
-          <p className="max-w-4xl text-lg leading-relaxed text-ink">{item.role[locale]}</p>
-        </Block>
-      )}
 
       {item.links.length > 0 && (
         <Block id="enlaces" title={labels.links[locale]} tone={tone}>

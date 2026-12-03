@@ -16,21 +16,21 @@ cv:
       username: Luisceron0
   sections:
     Perfil:
-      - 'Ingeniero de seguridad de aplicaciones con más de 3 años construyendo y desplegando software para salud, sector público y comercio. Modelado de amenazas, controles de acceso, criptografía aplicada, WAF y SAST/SCA en CI, sobre una base full-stack (Java/Spring Boot, Python/Django, React/Next.js).'
+      - 'Ingeniero de software enfocado en seguridad de aplicaciones. Desde 2023 desarrollo y mantengo sistemas web para salud, sector público y comercio, y en cada uno me encargo de la seguridad: modelado de amenazas antes del código, cada control en la capa donde no se puede esquivar y revisiones automáticas en CI (SAST, SCA y escaneo de secretos). Base full-stack: Java/Spring Boot, Python/Django y React/Next.js.'
 
     Experiencia:
       # IPS: repos privados del sitio de la IPS (37 de 47 commits de Luis) y
-      # rx-gmail-pdf (75 de 75), revisados el 2026-11-19. No se enlazan.
+      # rx-gmail-pdf (80 de 80, re-medido el 2026-12-03). No se enlazan.
       - company: I.P.S. San José
         position: Ingeniero de Software (contrato por proyecto)
         location: Villagarzón, Putumayo, Colombia
         start_date: 2026-09
         end_date: 2026-11
         highlights:
-          - 'Construí en equipo de 2 el nuevo sitio institucional con panel de administración (Astro, Cloudflare Workers, D1, Better Auth), en producción: autenticación del panel, PQRS de punta a punta, sedes y retención configurable de datos.'
-          - 'Desarrollé una herramienta que convierte a PDF sin recodificar las radiografías panorámicas que llegan por correo, con verificación del remitente (DKIM y DMARC), validación de imágenes, secretos en el almacén de credenciales y fidelidad comprobada con SHA-256.'
-          - 'Integré gates de seguridad en la CI del sitio (gitleaks sobre todo el historial, regla estática de SQL, pnpm audit, cobertura) y cerré los hallazgos de una auditoría propia.'
-          - 'Administré las bases de datos, construí un gestor de inventario y automatizaciones internas, e inicié un visor de imágenes médicas DICOM (en desarrollo).'
+          - 'Construí, en un equipo de 2, el sitio institucional y su panel de administración, hoy en producción: el inicio de sesión del panel, el trámite completo de PQRS, las sedes y la retención de datos (Astro, Cloudflare Workers, D1, Better Auth).'
+          - 'Hice una herramienta que toma las radiografías que llegan por correo y las deja en PDF sin alterar la imagen: solo acepta remitentes verificados (DKIM y DMARC) y comprueba con SHA-256 que la imagen del PDF es idéntica a la original.'
+          - 'Añadí revisiones de seguridad automáticas a cada cambio del sitio y corregí los hallazgos de una auditoría propia (gitleaks, regla estática de SQL, pnpm audit, cobertura).'
+          - 'Administré las bases de datos, construí un gestor de inventario y automatizaciones internas, y empecé un visor de imágenes médicas DICOM (en desarrollo).'
       # Alcaldía: datos confirmados por Luis (2026-11-19). El repo público
       # JhonatanDV/Alcaldia es una versión anterior: no se enlaza.
       - company: Alcaldía de Pasto
@@ -39,64 +39,65 @@ cv:
         start_date: 2025-10
         end_date: 2025-12
         highlights:
-          - 'Codesarrollé (equipo de 2) un sistema de gestión de mantenimiento de equipos (Django REST, Next.js, MySQL, JWT) y lo desplegué sobre Apache en el servidor de la Alcaldía con configuración endurecida: secretos por variables de entorno, DEBUG apagado por defecto, HTTPS y orígenes CSRF de confianza.'
-          - 'Sistema entregado y operativo dentro de los 3 meses de la práctica, con generación de reportes en PDF y Excel.'
+          - 'Desarrollé, en un equipo de 2, un sistema para gestionar el mantenimiento de los equipos de la Alcaldía y lo instalé en su servidor con una configuración segura: secretos fuera del código, modo de depuración apagado, HTTPS y solo orígenes de confianza (Django REST, Next.js, MySQL, JWT, Apache).'
+          - 'El sistema quedó entregado y funcionando dentro de los 3 meses de la práctica, con reportes en PDF y Excel.'
       - company: ElevaForge
         position: Cofundador y CTO (arquitectura y seguridad)
         location: Remoto
         start_date: 2025-06
         end_date: present
         highlights:
-          - 'Cofundé un estudio de software de 3 ingenieros y asumí las decisiones de arquitectura, registradas en ADRs versionados con sus alternativas descartadas.'
-          - 'Diseñé la autorización deny-by-default: Row Level Security activa y sin políticas para anon ni authenticated, con todo el acceso a datos pasando por el servidor.'
-          - 'Dirigí la migración del sitio corporativo de Angular a Next.js 14 y construí elevaforge.com y los demos KOA (landing y tienda) con un panel de administración multi-cuenta.'
-          - 'Configuré la CI del sitio con gitleaks, lint, typecheck, tests, build y e2e; en los demos KOA, CodeQL, audit-ci y Lighthouse CI (landing) y CodeQL y npm audit (tienda).'
+          - 'Cofundé un estudio de software de 3 ingenieros y asumí las decisiones de arquitectura; cada una queda escrita con su porqué y las opciones descartadas (ADR).'
+          - 'Diseñé el acceso a los datos cerrado por defecto: la base de datos no responde a nadie desde el navegador y todo pasa por el servidor (Row Level Security sin políticas para anon ni authenticated).'
+          - 'Dirigí la migración del sitio corporativo de Angular a Next.js 14 y construí elevaforge.com, su panel de administración multi-cuenta y los demos KOA (landing y tienda).'
+          - 'Hice que cada cambio pase por revisiones automáticas antes de publicarse (gitleaks, pruebas, e2e con Playwright; en los demos KOA, CodeQL, audit-ci, npm audit y Lighthouse CI).'
       - company: Estación de Servicio Kennedy
         position: Contratista de TI y Sistemas (tiempo completo)
         location: Pasto, Colombia
         start_date: 2023-03
         end_date: 2026-03
         highlights:
-          - 'Desarrollé y mantuve los sistemas de información de una estación de servicio en funcionamiento; administré las bases de datos y optimicé el control de inventario y ventas.'
+          - 'Desarrollé y mantuve durante tres años los sistemas de información de una estación de servicio en funcionamiento; administré las bases de datos y mejoré el control de inventario y ventas.'
       - company: Freelance
         position: Desarrollador de Software Full-Stack (tiempo parcial)
         location: Remoto
         start_date: 2023-03
         end_date: present
         highlights:
-          - 'Realicé evaluaciones de seguridad de la información para más de 10 clínicas privadas y pymes, a través de firmas de outsourcing: control de acceso, trazabilidad y custodia de datos.'
-          - 'Proyectos en paralelo a la carrera: migraciones de datos a SAP y Oracle NetSuite, CRM (Salesforce, HubSpot) y reportes con Odoo, Python y PostgreSQL.'
+          - 'Evalué la seguridad de la información de más de 10 clínicas privadas y pymes, a través de firmas de outsourcing: quién accede a qué, qué queda registrado y cómo se custodian los datos.'
+          - 'En paralelo a la carrera: migraciones de datos a SAP y Oracle NetSuite, CRM y reportes (Salesforce, HubSpot, Odoo, Python, PostgreSQL).'
 
     Proyectos de seguridad:
+      # Formato STAR comprimido (decisión del dueño, 2026-12-03): el resumen da
+      # situación y tarea; las viñetas, acción y resultado. Mismos hechos que
+      # los casos del sitio (src/content.ts, campo `star`).
       # SEG: repo público grupogpsi12/SEG, commit 63bef20. Autoría: 206 de 209
       # commits (git shortlog -sne --all). Cifras de auditoria/metricas.json
       # (medidas sobre el commit 5fa3f32): pruebas_unitarias 2574,
-      # cobertura_ramas_dominio_pct 97.74, mutacion_dominio_pct 97.8,
-      # rnf06_dashboard_p95_ms 786 (umbral 2000). Carga: 300 colaboradores y 20
-      # usuarios concurrentes (docs/evidencia/rendimiento-2026-10-24.md).
-      # Hallazgos: auditoria/score-global.md (39).
+      # mutacion_dominio_pct 97.8, rnf06_dashboard_p95_ms 786 (umbral 2000).
+      # Carga: 20 usuarios concurrentes (docs/evidencia/rendimiento-2026-10-24.md).
+      # Hallazgos: auditoria/score-global.md (39, 17 abiertos).
       - name: SEG, sistema JML de gestión de personal
         location: github.com/grupogpsi12/SEG
-        summary: 'Proyecto de la especialización con prácticas profesionales; empresa y datos ficticios.'
+        summary: 'Cuando RRHH registra un ingreso, un cambio o un retiro, TI debe dar o quitar accesos sin perder ni duplicar tareas. Proyecto de la especialización, equipo de 5: lideré el diseño y la construcción (206 de 209 commits). Empresa y datos ficticios.'
         highlights:
-          - 'Lideré el diseño y la construcción (206 de 209 commits) de un sistema que conecta RRHH con TI vía GLPI 11: Django 5.2 hexagonal detrás de un WAF ModSecurity/OWASP CRS 4, contraseña con TOTP y Docker secrets.'
-          - 'Lo verifiqué con 2.574 pruebas unitarias, 97,7 % de cobertura de ramas y 97,8 % de puntaje de mutación en el dominio, y un p95 de 786 ms en el dashboard con 20 usuarios concurrentes.'
-          - 'Audité 39 hallazgos priorizados con DREAD y mapeados a ASVS nivel 2, cada corrección probada de rojo a verde, más ZAP y sqlmap sin parámetros inyectables.'
+          - 'Separé el negocio del framework (Django 5.2 hexagonal, verificado en CI), puse un WAF ModSecurity/OWASP CRS 4 como única entrada, contraseña con TOTP verificada en el servidor y tickets a GLPI 11 por una bandeja de salida con reintentos.'
+          - 'Cada novedad genera sus tickets sin pérdidas ni duplicados: 2.574 pruebas, 97,8 % de mutación en el dominio, p95 de 786 ms con 20 usuarios y una auditoría ASVS nivel 2 de 39 hallazgos (17 abiertos, ninguno crítico ni alto).'
       # Sitio IPS: repo privado (no se enlaza). Autoría: 37 de 47 commits de Luis
       # (git shortlog -sne --all). Regla del dueño (2026-11-21): ningún punto
       # abierto de este sistema en producción se publica hasta estar corregido.
       - name: Sitio IPS San José, sitio institucional en producción
         location: sanjoseipsputumayo.com.co
-        summary: 'Reemplaza el sitio de un proveedor externo; recibe PQRS con datos personales (Ley 1581 de 2012).'
+        summary: 'Una IPS necesitaba recibir PQRS, que son datos de salud (Ley 1581 de 2012), sin depender de un proveedor externo. Equipo de 2: autenticación del panel, PQRS y controles de CI (37 de 47 commits).'
         highlights:
-          - 'Construí en equipo de 2 (37 de 47 commits) la autenticación del panel y las PQRS de punta a punta, con radicado no secuencial y logs sin su contenido.'
-          - 'Endurecí el borde y la CI: CSP sin unsafe-inline, validación de origen, límite de ingreso que cuenta fallos, gitleaks sobre el historial y una regla estática que rechaza SQL sin parametrizar.'
+          - 'Sesión obligatoria en todo el panel, límite de ingreso que cuenta intentos fallidos, PQRS con radicado no predecible y logs sin su contenido, CSP sin unsafe-inline y una regla de CI que rechaza SQL sin parametrizar.'
+          - 'Sitio y PQRS en producción, con una auditoría propia ejecutada contra el entorno desplegado y sus hallazgos corregidos antes de la entrega.'
       - name: CareLink, plataforma clínica multi-tenant
         location: github.com/Luisceron0/CareLink
-        summary: 'Historia clínica y triage para varias instituciones. Implementación de referencia.'
+        summary: 'Varias instituciones de salud comparten una base de datos: un registro firmado no puede editarse y cada especialista solo ve sus pacientes. Proyecto personal (46 de 46 commits). Implementación de referencia.'
         highlights:
-          - 'Apliqué cifrado AES-256-GCM con clave derivada por institución y supresión, dentro de la consulta, de agregados con menos de 5 pacientes distintos.'
-          - 'Bloqueé la edición de registros firmados con un trigger de PostgreSQL y revalidé el acceso de cada especialista en cada petición.'
+          - 'Bloqueé la edición de registros firmados con un trigger de PostgreSQL, cifré con AES-256-GCM y una clave por institución, revalidé el acceso en cada petición y suprimí agregados de menos de 5 pacientes.'
+          - 'Verificado con pruebas de integración contra PostgreSQL real y dos auditorías; la segunda encontró y corrigió un hallazgo de severidad alta.'
 
     Educación:
       - institution: Universidad Cooperativa de Colombia

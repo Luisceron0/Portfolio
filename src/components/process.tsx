@@ -5,13 +5,12 @@ import { resolved, workProcess, type Locale } from '@/content'
 import { EvidenceLink } from '@/components/evidence-link'
 import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading } from '@/components/section'
-import { Tape } from '@/components/zine'
 
 /**
  * Paneles Persona en colores alternos, todos con tinta encima (check:contrast).
  * Sobre la lila solo vale tinta: por eso ningún texto del panel es muted.
  */
-const NOTE_COLORS = ['#ffd23f', '#FF9CF5', '#46C3D8', '#B6A6B6'] as const
+const NOTE_COLORS = ['#FFE600', '#FF1E27', '#00F0FF', '#FFFFFF'] as const
 const NOTE_TILT = [-1.5, 1, -0.8, 1.5] as const
 
 /**
@@ -27,14 +26,13 @@ export function Process({ locale }: { locale: Locale }) {
   const shotSrc = shot ? resolved(shot.src) : null
 
   return (
-    <Section id="proceso" labelledBy="proceso-title" band="blue">
+    <Section id="proceso" labelledBy="proceso-title" band="grid">
       <SectionHeading
         id="proceso-title"
         number="03"
         title={workProcess.heading[locale]}
         intro={workProcess.intro[locale]}
-        tone="ochre"
-        onColor
+        tone="acid"
       />
 
       <ol className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
@@ -82,8 +80,6 @@ export function Process({ locale }: { locale: Locale }) {
                 sizes="100vw"
               />
             </div>
-            <Tape className="-top-3 left-10" rotate={-7} />
-            <Tape className="-top-3 right-10" rotate={6} />
           </div>
         </Reveal>
       )}

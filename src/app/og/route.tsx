@@ -26,15 +26,15 @@ export function GET() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '72px 80px',
-          background: '#121014',
-          color: '#f2efe8',
+          background: '#0A0A0C',
+          color: '#FFFFFF',
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', width: 180, height: 22, background: '#D903D5', marginBottom: 40, transform: 'rotate(-2deg)' }} />
+        <div style={{ display: 'flex', width: 180, height: 22, background: '#FF1E27', marginBottom: 40, transform: 'skewX(-14deg)' }} />
         <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>{hero.name}</div>
-        <div style={{ display: 'flex', fontSize: 31, marginTop: 36, color: '#f2efe8' }}>{hero.role.en}</div>
-        <div style={{ display: 'flex', fontSize: 27, marginTop: 14, color: '#b9b3ab' }}>{hero.role.es}</div>
+        <div style={{ display: 'flex', fontSize: 31, marginTop: 36, color: '#00F0FF' }}>{hero.role.en}</div>
+        <div style={{ display: 'flex', fontSize: 27, marginTop: 14, color: '#C9C9D1' }}>{hero.role.es}</div>
       </div>
     ),
     { ...OG_IMAGE_SIZE }
