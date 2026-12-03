@@ -90,11 +90,11 @@ export function SiteNav({ locale, path = '/' }: { locale: Locale; path?: string 
       {/* Borde inferior en sierra roja: el guiño callejero de la barra. */}
       <JaggedEdge className="pointer-events-none absolute inset-x-0 -bottom-2 h-2.5 w-full" color="#FF1E27" />
 
-      {/* Progreso de lectura: una barra cian que crece con el scroll (solo con
+      {/* Progreso de lectura: una barra roja que crece con el scroll (solo con
           animation-timeline). */}
       <div
         aria-hidden="true"
-        className="p-progress pointer-events-none absolute inset-x-0 -bottom-3 h-1.5 scale-x-0 bg-cyan [clip-path:polygon(0_0,100%_0,99%_50%,100%_100%,0_100%)]"
+        className="p-progress pointer-events-none absolute inset-x-0 -bottom-3 h-1.5 scale-x-0 bg-red [clip-path:polygon(0_0,100%_0,99%_50%,100%_100%,0_100%)]"
       />
     </nav>
   )

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import {
   CASE_NAMES,
   casesSection,
+  categoryViews,
   cv,
   education,
   LOCALES,
@@ -174,10 +175,10 @@ test.describe('RF-109 — bilingüe', () => {
 
   test('el contenido cambia realmente de idioma', async ({ page }) => {
     await gotoLocale(page, 'es')
-    await expect(page.getByRole('heading', { name: 'Qué hago', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'WHOAMI (Qué hago)', exact: true })).toBeVisible()
 
     await gotoLocale(page, 'en')
-    await expect(page.getByRole('heading', { name: 'What I do', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'WHOAMI (What I do)', exact: true })).toBeVisible()
   })
 
   test('el selector de idioma son enlaces, para que el idioma sea compartible', async ({
@@ -357,6 +358,21 @@ test.describe('RF-102 / RF-111 — proyectos y filtros (portafolio v2)', () => {
         page.locator('[data-project="koa"] .reveal').evaluate((node) => Number(getComputedStyle(node).opacity))
       )
       .toBeGreaterThan(0.9)
+  })
+
+  test('cada filtro muestra el texto de su categoría y no el de las otras', async ({ page }) => {
+    for (const item of projectCases) {
+      expect(Object.keys(categoryViews[item.slug]).sort()).toEqual([...item.categories].sort())
+    }
+    for (const category of ['seguridad', 'desarrollo', 'pruebas'] as const) {
+      await page.goto(`/?categoria=${category}`)
+      for (const item of projectCases.filter((p) => p.categories.includes(category))) {
+        const card = page.locator(`[data-project="${item.slug}"]`)
+        await expect(card.getByText(categoryViews[item.slug][category]!.text.es)).toBeVisible()
+        await expect(card.getByText(item.star.result.es)).toBeHidden()
+        await expect(card.locator('[data-view]:visible')).toHaveCount(1)
+      }
+    }
   })
 
   test('los filtros se manejan con teclado', async ({ page }, testInfo) => {
@@ -539,15 +555,16 @@ test.describe('RF-106 / RF-107 — perfil, experiencia, habilidades y formación
     }
   })
 
-  test('formación: estudios, solo certificaciones de seguridad e idiomas', async ({ page }) => {
+  test('formación: estudios, todas las certificaciones y cursos, e idiomas', async ({ page }) => {
     await page.goto('/')
     const formacion = page.locator('#formacion')
     for (const entry of education.entries) {
       await expect(formacion).toContainText(entry.organization)
     }
-    await expect(formacion.locator('li', { hasText: 'Cisco' })).toHaveCount(1)
-    for (const removed of ['IBM', 'Meta', 'Microsoft']) {
-      await expect(formacion).not.toContainText(removed)
+    for (const item of [...education.certifications, ...education.languages]) {
+      await expect(formacion).toContainText(item.label.es)
+      const { href } = item as { href?: string }
+      if (href) await expect(formacion.locator(`a[href="${href}"]`)).toHaveCount(1)
     }
   })
 
@@ -572,7 +589,7 @@ test.describe('RF-106 / RF-107 — perfil, experiencia, habilidades y formación
       page.getByRole('region', { name: /Luis Alejandro Cerón Muñoz/ })
     ).toContainText('Pasto, Nariño, Colombia')
     const perfil = page.locator('#seguridad')
-    await expect(perfil).toContainText('Especialización en Gerencia de Proyectos en Seguridad de la Información')
+    await expect(perfil).toContainText('Especialización en Seguridad de la Información')
     await expect(perfil).toContainText('Inglés C1')
   })
 

@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import {
   CASE_NAMES,
   casesSection,
+  categoryViews,
   resolved,
   projectCases,
   type Locale,
@@ -19,7 +20,7 @@ import { ProjectFilter } from '@/components/project-filter'
 import { FILTER_VALUES, type FilterValue } from '@/lib/project-filter-values'
 
 /** RF-110 v6: un neón por caso, en el orden de `projectCases`. */
-export const CASE_TONES: readonly Tone[] = ['red', 'cyan', 'acid', 'red', 'cyan', 'acid', 'red']
+export const CASE_TONES: readonly Tone[] = ['red', 'white', 'red', 'white', 'red', 'white', 'red']
 
 /**
  * Estado del proyecto: "en producción" es un rótulo de neón; el resto, una
@@ -77,7 +78,7 @@ export function CaseScreenshot({
   )
 }
 
-/** Captura enmarcada con sombra cian; se endereza al pasar por la tarjeta. */
+/** Captura enmarcada con sombra roja; se endereza al pasar por la tarjeta. */
 export function CasePhoto({
   item,
   locale,
@@ -97,6 +98,18 @@ export function CasePhoto({
         </div>
       </div>
     </div>
+  )
+}
+
+function CheckList({ items, tone }: { items: readonly string[]; tone: Tone }) {
+  return (
+    <ul className="mt-3 space-y-2">
+      {items.map((text) => (
+        <li key={text} className={`p-bullet p-bullet--check text-sm leading-relaxed ${TONE_TEXT[tone]}`}>
+          <span className="text-ink">{text}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -143,8 +156,26 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
           ))}
         </ul>
 
-        <p className="p-type mt-5 text-xs text-ink-muted">{casesSection.labels.result[locale]}</p>
-        <p className="mt-1 text-base leading-relaxed text-ink">{item.star.result[locale]}</p>
+        <div data-view="general">
+          <p className="p-type mt-5 text-xs text-ink-muted">{casesSection.labels.result[locale]}</p>
+          <p className="mt-1 text-base leading-relaxed text-ink">{item.star.result[locale]}</p>
+          <h4 className="p-type mt-6 text-xs font-bold text-ink">{casesSection.labels.controls[locale]}</h4>
+          <CheckList items={controls.map((control) => control.title[locale])} tone={tone} />
+        </div>
+
+        {item.categories.map((category) => {
+          const view = categoryViews[item.slug][category]
+          if (!view) return null
+          return (
+            <div key={category} data-view={category}>
+              <h4 className="p-type mt-5 text-xs font-bold text-ink">
+                {casesSection.categoryLabels[category][locale]}
+              </h4>
+              <p className="mt-1 text-base leading-relaxed text-ink">{view.text[locale]}</p>
+              <CheckList items={view.points.map((point) => point[locale])} tone={tone} />
+            </div>
+          )
+        })}
 
         <ul aria-label={casesSection.labels.stack[locale]} className="mt-5 flex flex-wrap gap-2">
           {item.stack.map((tech, techIndex) => (
@@ -154,15 +185,6 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
               className="p-chip m-tag m-tag--edge text-[0.62rem]"
             >
               {tech}
-            </li>
-          ))}
-        </ul>
-
-        <h4 className="p-type mt-6 text-xs font-bold text-ink">{casesSection.labels.controls[locale]}</h4>
-        <ul className="mt-3 space-y-2">
-          {controls.map((control) => (
-            <li key={control.title.es} className={`p-bullet p-bullet--check text-sm leading-relaxed ${TONE_TEXT[tone]}`}>
-              <span className="text-ink">{control.title[locale]}</span>
             </li>
           ))}
         </ul>
@@ -225,7 +247,7 @@ export function Cases({ locale }: { locale: Locale }) {
         number="02"
         title={casesSection.heading[locale]}
         intro={`${casesSection.count[locale](projectCases.length)} ${casesSection.intro[locale]}`}
-        tone="cyan"
+        tone="white"
       />
 
       <ProjectFilter

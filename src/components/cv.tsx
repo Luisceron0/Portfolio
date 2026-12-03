@@ -13,13 +13,13 @@ import { SlashBar } from '@/components/urban'
  * Los PDF los genera RenderCV desde `cv/*.yaml`; este sitio solo enlaza a los
  * archivos ya generados.
  *
- * Ink & Neon (RF-110 v6): banda amarillo ácido con cinta de peligro y un
- * tajo negro cruzado. Sobre el amarillo TODO el texto es negro y los botones
+ * Ink & Neon (RF-110 v6): banda roja y un
+ * tajo negro cruzado. Sobre el rojo TODO el texto es negro y los botones
  * usan la variante `dark`.
  */
 export function CvDownloads({ locale }: { locale: Locale }) {
   return (
-    <section aria-labelledby="cv-title" id="cv" className="m-acid relative my-8 overflow-x-clip py-24 sm:py-28">
+    <section aria-labelledby="cv-title" id="cv" className="m-red relative my-8 overflow-x-clip py-24 sm:py-28">
       {/* Tajo negro cruzado en diagonal: solo decoración, detrás del texto. */}
       <div aria-hidden="true" className="bg-tinta pointer-events-none absolute -right-10 top-10 hidden h-10 w-[28rem] rotate-[-14deg] opacity-90 md:block" />
 

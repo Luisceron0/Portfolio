@@ -158,7 +158,7 @@ export default function RootLayout({
         {/* Salto al contenido: primer elemento tabulable de la página (WCAG 2.4.1). */}
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-cyan focus:px-4 focus:py-2 focus:font-bold focus:text-tinta"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-red focus:px-4 focus:py-2 focus:font-bold focus:text-tinta"
         >
           {footer.skipToContent[locale]}
         </a>

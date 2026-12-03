@@ -5,10 +5,10 @@ import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading, TONE_BG, TONE_TEXT, type Tone } from '@/components/section'
 
 /** Un tono por pilar: tres frentes de igual peso, tres colores distintos. */
-const PILLAR_TONES: readonly Tone[] = ['red', 'cyan', 'acid']
+const PILLAR_TONES: readonly Tone[] = ['red', 'white', 'red']
 
 /**
- * "Qué hago" (SRS v1.4): el perfil y los tres pilares de igual peso.
+ * "WHOAMI (Qué hago)" (SRS v1.4): el perfil y los tres pilares de igual peso.
  *
  * Abre con el resumen del perfil (ver la nota de TONO en `profile.summary`) y
  * sigue con los pilares. Cada punto enlaza a los proyectos que lo

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <!--
     Favicon Ink & Neon (RF-110 v6): fondo negro, un tajo rojo en diagonal y el
-    monograma "L" en blanco con su sombra sólida cian. Sin recursos externos:
+    monograma "L" en blanco con su sombra sólida roja. Sin recursos externos:
     lo sirve la convención de App Router.
   -->
   <rect width="64" height="64" fill="#0A0A0C"/>
   <path d="M0 0H64V10L0 22Z" fill="#FF1E27"/>
   <g transform="skewX(-10) translate(6 0)">
-    <path d="M18 20H29V40H43V50H18Z" fill="#00F0FF" transform="translate(3 3)"/>
+    <path d="M18 20H29V40H43V50H18Z" fill="#FF1E27" transform="translate(3 3)"/>
     <path d="M18 20H29V40H43V50H18Z" fill="#FFFFFF"/>
   </g>
 </svg>

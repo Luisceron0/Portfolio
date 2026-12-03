@@ -29,19 +29,17 @@ function contrastRatio(hexA, hexB) {
 // Los mismos valores hex que tailwind.config.ts. Si uno cambia allá y no
 // aquí, este script deja de reflejar la realidad.
 const PALETTE = {
-  surface: '#0A0A0C',
+  surface: '#0A0A0A',
   surfaceCard: '#050505',
   paper: '#FFFFFF',
   ink: '#FFFFFF',
-  inkMuted: '#C9C9D1',
+  inkMuted: '#C9C9C9',
   tinta: '#050505',
-  tintaMuted: '#2E2E36',
+  tintaMuted: '#2E2E2E',
   red: '#FF1E27',
-  cyan: '#00F0FF',
-  acid: '#FFE600',
 }
 
-const NEONS = ['red', 'cyan', 'acid']
+const NEONS = ['red']
 
 /** Cada par que el sitio realmente usa como texto sobre fondo. */
 const PAIRS = [
@@ -59,8 +57,6 @@ const PAIRS = [
     { label: `tinta sobre ${key} (banda, panel, botón)`, fg: PALETTE.tinta, bg: PALETTE[key], min: 4.5 },
   ]),
   /* Sobre rojo, SOLO tinta: tinta-muted no llega (ver FORBIDDEN). */
-  { label: 'tinta-muted sobre cyan', fg: PALETTE.tintaMuted, bg: PALETTE.cyan, min: 4.5 },
-  { label: 'tinta-muted sobre acid', fg: PALETTE.tintaMuted, bg: PALETTE.acid, min: 4.5 },
   { label: 'paper sobre tinta (etiquetas, botón oscuro)', fg: PALETTE.paper, bg: PALETTE.tinta, min: 4.5 },
 ]
 

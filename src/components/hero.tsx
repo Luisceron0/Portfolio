@@ -13,7 +13,7 @@ import { Burst, Sparks } from '@/components/urban'
  * en negro: el nombre en recortes de rescate (P5), el rol en etiquetas de
  * calle, el pitch en una hoja blanca con sombra negra, los dos CTA (negro y
  * blanco) y GitHub y LinkedIn subrayados. A la derecha, el menú de pausa (P3R)
- * en un panel negro con borde cian.
+ * en un panel negro con borde rojo.
  *
  * Los dos criterios que condicionan el maquetado:
  *  - RF-101: legible SIN hacer scroll en un viewport de 375 px.
@@ -101,7 +101,7 @@ export function Hero({ locale }: { locale: Locale }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-link p-link--ink p-link--cyan inline-flex min-h-[44px] items-center px-0.5 text-tinta"
+                    className="p-link p-link--ink p-link--red inline-flex min-h-[44px] items-center px-0.5 text-tinta"
                   >
                     {link.label[locale]}
                     <span className="sr-only">{projectsSection.labels.newTab[locale]}</span>
@@ -118,11 +118,11 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
 
         {/*
-          Menú de pausa P3R en un panel negro con borde cian, girado. "MENÚ"
+          Menú de pausa P3R en un panel negro con borde rojo, girado. "MENÚ"
           en vertical, en grafiti rojo.
         */}
         <div className="p-enter relative -rotate-2" style={delay(640)}>
-          <div className="m-card m-card--cyan px-6 py-8 sm:px-10">
+          <div className="m-card m-card--red px-6 py-8 sm:px-10">
             <span
               aria-hidden="true"
               className="p-graffiti pointer-events-none absolute left-2 top-4 select-none text-6xl leading-none text-red [writing-mode:vertical-rl]"

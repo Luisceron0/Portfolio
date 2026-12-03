@@ -6,40 +6,34 @@ const config: Config = {
     extend: {
       colors: {
         /*
-         * RF-110 v6: Ink & Neon. Negro, blanco y TRES neones, nada más.
+         * RF-110 v6: Ink & Neon. Negro, blanco y rojo, nada más.
          *
-         *   - Fondos y sombras en negro; texto principal en blanco.
-         *   - Rojo carrera, cian eléctrico y amarillo ácido son los únicos
-         *     colores. Sin grises de relleno ni degradados luminosos.
+         *   - Fondos y sombras en negro; texto principal en blanco; rojo como
+         *     único color.
          *
          * Reglas que el contraste obliga (medidas en `npm run check:contrast`):
-         *   - Sobre ROJO la letra es SIEMPRE negra pura (5.2:1); ni el blanco
-         *     (3.8:1) ni tinta.muted (3.5:1) llegan. Tampoco rojo sobre blanco.
-         *   - Sobre cian y amarillo, letra negra. Como texto, los tres neones
-         *     solo van sobre negro.
-         *   - `ink.muted` es el único gris, para texto secundario largo sobre
-         *     negro: un blanco apagado, no un gris intermedio.
+         *   - Sobre ROJO la letra es SIEMPRE negra pura (5.2:1). Tampoco rojo
+         *     sobre blanco (3.8:1).
+         *   - `ink.muted` y `tinta.muted` son grises neutros, sin tinte.
          *
          * Si cambias un hex, cámbialo también en scripts/check-contrast.mjs.
          */
         surface: {
-          DEFAULT: '#0A0A0C', // fondo
+          DEFAULT: '#0A0A0A', // fondo
           card: '#050505', // relleno de paneles y tarjetas
         },
         /** Superficie blanca (hojas, títulos, campos). Encima, letra `tinta`. */
         paper: '#FFFFFF',
         ink: {
           DEFAULT: '#FFFFFF', // texto principal sobre negro
-          muted: '#C9C9D1', // texto secundario largo, SOLO sobre negro
+          muted: '#C9C9C9', // texto secundario largo, SOLO sobre negro
         },
         /** Letra negra sobre blanco y sobre los neones. */
         tinta: {
           DEFAULT: '#050505',
-          muted: '#2E2E36',
+          muted: '#2E2E2E',
         },
         red: '#FF1E27',
-        cyan: '#00F0FF',
-        acid: '#FFE600',
       },
       fontFamily: {
         /*

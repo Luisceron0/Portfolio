@@ -235,7 +235,7 @@ export const nav = {
    * Las páginas de caso las convierten en `/#ancla` (ver `homeAnchor`).
    */
   items: [
-    { label: { es: 'Qué hago', en: 'What I do' }, href: '#seguridad' },
+    { label: { es: 'WHOAMI', en: 'WHOAMI' }, href: '#seguridad' },
     { label: { es: 'Proyectos', en: 'Projects' }, href: '#casos' },
     { label: { es: 'Cómo trabajo', en: 'How I work' }, href: '#proceso' },
     { label: { es: 'Experiencia', en: 'Experience' }, href: '#experiencia' },
@@ -365,16 +365,16 @@ export const profile = {
    */
   summary: {
     es: [
-      'Ingeniero de software. Desde 2023 desarrollo y mantengo sistemas web para salud, comercio y sector público, y en cada uno me encargo de la seguridad: cómo se protegen los datos y quién puede acceder a qué.',
-      'El trabajo empieza antes del código: se listan los datos sensibles, por dónde viajan y quién podría abusar del sistema. Con eso se decide dónde va cada control (base de datos, servidor o consulta) y se deja escrito el porqué. Después, la integración continua revisa cada cambio y lo detiene si encuentra código o dependencias con fallas conocidas.',
-      'Cada resultado se sostiene en evidencia que se puede revisar: pruebas automatizadas, pruebas contra el sistema en ejecución y auditorías propias que documentan también lo que sigue abierto. Los casos enlazan esa evidencia cuando el repositorio es público.',
-      'En curso: Especialización en Gerencia de Proyectos en Seguridad de la Información. Inglés C1.',
+      'Soy ingeniero de software enfocado en seguridad de aplicaciones. Desde 2023 desarrollo y mantengo sistemas web para salud, comercio y sector público, y en cada uno respondo por la seguridad: cómo se protegen los datos y quién puede acceder a qué.',
+      'Lo que hago empieza antes del código: listo los datos sensibles, por dónde viajan y quién podría abusar del sistema. Con eso decido dónde va cada control (base de datos, servidor o consulta) y dejo escrito el porqué. Después, la integración continua revisa cada cambio y lo detiene si encuentra código o dependencias con fallas conocidas.',
+      'Sostengo cada resultado con evidencia que se puede revisar: pruebas automatizadas, pruebas contra el sistema en ejecución y auditorías propias que documentan también lo que sigue abierto. Los casos enlazan esa evidencia cuando el repositorio es público.',
+      'En curso: Especialización en Seguridad de la Información. Inglés C1.',
     ],
     en: [
-      'Software engineer. Since 2023 I have been building and maintaining web systems for healthcare, commerce and the public sector, and on each one I own security: how data is protected and who can access what.',
-      'The work starts before the code: list the sensitive data, where it travels and who could abuse the system. That decides where each control goes (database, server or query), and the reasoning gets written down. Then continuous integration checks every change and stops it if it finds code or dependencies with known flaws.',
-      'Every result rests on evidence that can be reviewed: automated tests, tests against the running system and self-audits that also document what is still open. The cases link that evidence when the repository is public.',
-      'In progress: Postgraduate Specialization in Information Security Project Management. English C1.',
+      'I am a software engineer focused on application security. Since 2023 I have been building and maintaining web systems for healthcare, commerce and the public sector, and on each one I answer for security: how data is protected and who can access what.',
+      'What I do starts before the code: I list the sensitive data, where it travels and who could abuse the system. That tells me where each control goes (database, server or query), and I write down why. Then continuous integration checks every change and stops it if it finds code or dependencies with known flaws.',
+      'I back every result with evidence that can be reviewed: automated tests, tests against the running system and self-audits that also document what is still open. The cases link that evidence when the repository is public.',
+      'In progress: Postgraduate Specialization in Information Security. English C1.',
     ],
   } satisfies LocalizedList,
 } as const
@@ -384,7 +384,7 @@ export const profile = {
 // ---------------------------------------------------------------------------
 
 export const pillars = {
-  heading: { es: 'Qué hago', en: 'What I do' } satisfies Localized,
+  heading: { es: 'WHOAMI (Qué hago)', en: 'WHOAMI (What I do)' } satisfies Localized,
   /** Rótulo de los enlaces a casos que respaldan cada punto. */
   evidenceLabel: { es: 'Lo demuestra', en: 'Shown in' } satisfies Localized,
   items: [
@@ -857,6 +857,145 @@ export interface ProjectCase {
    * controles se describen sin rutas internas ni versiones expuestas.
    */
   privateRepo?: boolean
+}
+
+/**
+ * Texto de la tarjeta según el filtro activo: cada vista habla SOLO de su
+ * categoría. Hay una vista por cada categoría del proyecto (lo mide un test).
+ * Mismos hechos ya verificados en cada caso.
+ */
+export interface CategoryView {
+  text: Localized
+  points: readonly Localized[]
+}
+
+export const categoryViews: Record<CaseSlug, Partial<Record<ProjectCategory, CategoryView>>> = {
+  'seg': {
+    seguridad: {
+      text: { es: 'El WAF es la única puerta publicada, el ingreso exige contraseña y TOTP, y una auditoría propia de 39 hallazgos se contrastó con ASVS nivel 2. Quedan 17 abiertos, ninguno crítico ni alto.', en: 'The WAF is the only published door, sign-in requires a password and TOTP, and a 39-finding self-audit was checked against ASVS level 2. 17 remain open, none critical or high.' },
+      points: [
+        { es: 'WAF ModSecurity con OWASP CRS 4 y redes internas', en: 'ModSecurity WAF with OWASP CRS 4 and internal networks' },
+        { es: 'Contraseña y TOTP mediados por el servidor', en: 'Password and TOTP mediated by the server' },
+        { es: 'CI con gitleaks, pip-audit y bandit', en: 'CI with gitleaks, pip-audit and bandit' },
+      ],
+    },
+    desarrollo: {
+      text: { es: 'Cada ingreso, cambio o retiro de personal genera sus tickets en GLPI 11, con arquitectura hexagonal en Django y una bandeja de salida que no pierde ni duplica envíos.', en: 'Every hire, change or departure creates its tickets in GLPI 11, with a hexagonal architecture in Django and an outbox that neither loses nor duplicates deliveries.' },
+      points: [
+        { es: 'Reglas de negocio separadas del framework', en: 'Business rules kept apart from the framework' },
+        { es: 'Outbox con reintentos e idempotencia', en: 'Outbox with retries and idempotency' },
+        { es: '206 de 209 commits propios', en: '206 of 209 commits are mine' },
+      ],
+    },
+    pruebas: {
+      text: { es: '2.574 pruebas unitarias y un puntaje de mutación del 97,8 % en el dominio. El dashboard responde en 786 ms (p95) con 20 usuarios simultáneos.', en: '2,574 unit tests and a 97.8% mutation score on the domain. The dashboard answers in 786 ms (p95) with 20 concurrent users.' },
+      points: [
+        { es: 'Cobertura de ramas: 97,7 % en dominio y 94,8 % en aplicación', en: 'Branch coverage: 97.7% domain and 94.8% application' },
+        { es: 'ZAP y sqlmap contra el sistema en ejecución', en: 'ZAP and sqlmap against the running system' },
+        { es: 'Pruebas de contrato contra un GLPI 11 real', en: 'Contract tests against a real GLPI 11' },
+      ],
+    },
+  },
+  'sitio-ips-san-jose': {
+    seguridad: {
+      text: { es: 'Las PQRS se tratan como datos de salud: panel con sesión obligatoria, radicado no predecible, logs sin el contenido y una auditoría propia antes de la entrega.', en: 'PQRS are handled as health data: session-gated panel, non-predictable filing numbers, logs without content and a self-audit before delivery.' },
+      points: [
+        { es: 'Sesión obligatoria en el panel y su API', en: 'Mandatory session on the panel and its API' },
+        { es: 'Límites de solicitudes y campo trampa', en: 'Rate limits and a honeypot field' },
+        { es: 'CSP sin unsafe-inline y validación de origen', en: 'CSP without unsafe-inline and origin checks' },
+      ],
+    },
+    desarrollo: {
+      text: { es: 'Sitio institucional, panel de administración, PQRS y documentos regulatorios en producción sobre Cloudflare, en reemplazo del WordPress de un proveedor externo.', en: 'Institutional website, admin panel, PQRS and regulatory documents in production on Cloudflare, replacing a vendor-run WordPress.' },
+      points: [
+        { es: 'Astro en modo servidor sobre Cloudflare Workers', en: 'Server-mode Astro on Cloudflare Workers' },
+        { es: 'D1 para datos, R2 para archivos y KV para sesiones', en: 'D1 for data, R2 for files and KV for sessions' },
+        { es: '37 de 47 commits, en equipo de 2', en: '37 of 47 commits, in a team of 2' },
+      ],
+    },
+  },
+  'carelink': {
+    seguridad: {
+      text: { es: 'Los registros firmados no se pueden editar ni desde la base de datos, cada institución tiene su propia clave y la segunda auditoría encontró un hallazgo alto, ya corregido.', en: 'Signed records cannot be edited even from the database, each institution has its own key, and the second audit found one high finding, now fixed.' },
+      points: [
+        { es: 'AES-256-GCM con clave derivada por institución', en: 'AES-256-GCM with a per-institution derived key' },
+        { es: 'Permisos revalidados en cada petición', en: 'Permissions rechecked on every request' },
+        { es: 'Bitácora de auditoría de solo escritura', en: 'Append-only audit log' },
+      ],
+    },
+    desarrollo: {
+      text: { es: 'Historia clínica, triage y coordinación entre especialistas para varias instituciones, con API en Spring Boot, SPA en React y PostgreSQL con un schema por institución.', en: 'Clinical records, triage and specialist coordination for several institutions, with a Spring Boot API, a React SPA and PostgreSQL with one schema per institution.' },
+      points: [
+        { es: 'Casos de uso que validan institución y servicio', en: 'Use cases that validate institution and service' },
+        { es: 'Trigger de PostgreSQL para encuentros firmados', en: 'PostgreSQL trigger for signed encounters' },
+        { es: 'Proyecto en solitario: 46 de 46 commits', en: 'Solo project: 46 of 46 commits' },
+      ],
+    },
+  },
+  'elevaforge': {
+    desarrollo: {
+      text: { es: 'Sitio de un estudio de software en producción que el equipo edita desde su propio panel multi-cuenta, migrado de Angular a Next.js 14.', en: 'A software studio website in production that the team edits from its own multi-account panel, migrated from Angular to Next.js 14.' },
+      points: [
+        { es: 'Migración de Angular a Next.js 14', en: 'Migration from Angular to Next.js 14' },
+        { es: 'Panel de administración multi-cuenta sobre Supabase', en: 'Multi-account admin panel on Supabase' },
+        { es: '99 de 114 commits, en equipo de 3', en: '99 of 114 commits, in a team of 3' },
+      ],
+    },
+  },
+  'radiografias-ips-san-jose': {
+    desarrollo: {
+      text: { es: 'Herramienta en Python que toma cada hora hábil las radiografías que llegan por correo y las deja en PDF, listas para facturar. La puesta en producción depende de un pendiente de la institución.', en: 'A Python tool that every business hour takes the X-rays arriving by email and turns them into PDFs ready for billing. Going to production depends on a pending item at the institution.' },
+      points: [
+        { es: 'Gmail API con OAuth de solo lectura', en: 'Gmail API with read-only OAuth' },
+        { es: 'Conversión a PDF sin recodificar la imagen', en: 'PDF conversion without re-encoding the image' },
+        { es: 'Proyecto en solitario: 80 de 80 commits', en: 'Solo project: 80 of 80 commits' },
+      ],
+    },
+    pruebas: {
+      text: { es: 'La fidelidad se comprueba comparando el SHA-256 de la imagen extraída del PDF con el original, y la CI exige cobertura de ramas mínima antes de aceptar un cambio.', en: 'Fidelity is checked by comparing the SHA-256 of the image extracted from the PDF with the original, and CI requires minimum branch coverage before accepting a change.' },
+      points: [
+        { es: 'Cobertura de ramas: 85 % global', en: 'Branch coverage: 85% overall' },
+        { es: '100 % en saneamiento y autenticidad', en: '100% on sanitization and authenticity' },
+        { es: 'Entorno de desarrollo sin radiografías reales', en: 'Development environment without real X-rays' },
+      ],
+    },
+  },
+  'tributary': {
+    seguridad: {
+      text: { es: 'La inmutabilidad fiscal la impone PostgreSQL, el XML se procesa con un único parser endurecido y los datos personales se pueden borrar destruyendo su clave.', en: 'PostgreSQL enforces fiscal immutability, XML goes through a single hardened parser and personal data can be erased by destroying its key.' },
+      points: [
+        { es: 'Triggers de inmutabilidad y permisos revocados', en: 'Immutability triggers and revoked permissions' },
+        { es: 'JWT fijado a RS256 y parsers XML endurecidos', en: 'JWT pinned to RS256 and hardened XML parsers' },
+        { es: 'Crypto-shredding para el borrado RGPD', en: 'Crypto-shredding for GDPR erasure' },
+      ],
+    },
+    desarrollo: {
+      text: { es: 'Una misma venta se emite en los regímenes de Colombia, España y Alemania mediante adaptadores por país, y todo se levanta con Docker Compose en menos de 3 minutos.', en: 'One sale is issued under the Colombian, Spanish and German regimes through per-country adapters, and everything starts with Docker Compose in under 3 minutes.' },
+      points: [
+        { es: 'Java 21, Spring Boot y React 19', en: 'Java 21, Spring Boot and React 19' },
+        { es: 'Idempotencia y reconciliación antes de reintentar', en: 'Idempotency and reconciliation before retrying' },
+        { es: 'Proyecto en solitario: 80 de 80 commits', en: 'Solo project: 80 of 80 commits' },
+      ],
+    },
+    pruebas: {
+      text: { es: 'Cada uno de los 13 controles de seguridad tiene una prueba con criterio binario de aprobado o fallado, y la CI ejecuta 4 gates independientes.', en: 'Each of the 13 security controls has a test with a binary pass or fail criterion, and CI runs 4 independent gates.' },
+      points: [
+        { es: 'Tests de tokens manipulados y de la cadena de hashes', en: 'Tests for tampered tokens and the hash chain' },
+        { es: 'Aislamiento del dominio verificado con ArchUnit', en: 'Domain isolation verified with ArchUnit' },
+        { es: 'Gates: pruebas, Semgrep, Trivy y gitleaks', en: 'Gates: tests, Semgrep, Trivy and gitleaks' },
+      ],
+    },
+  },
+  'koa': {
+    desarrollo: {
+      text: { es: 'Landing bilingüe de lista de espera y tienda de demostración, en dos repositorios: el precio siempre sale del servidor y el checkout es simulado.', en: 'A bilingual waitlist landing page and demo store in two repositories: prices always come from the server and checkout is simulated.' },
+      points: [
+        { es: 'Astro, React y Neon Postgres', en: 'Astro, React and Neon Postgres' },
+        { es: 'Confirmación por correo con Resend', en: 'Email confirmation with Resend' },
+        { es: 'Proyecto en solitario en dos repositorios', en: 'Solo project across two repositories' },
+      ],
+    },
+  },
 }
 
 export const casesSection = {
@@ -2930,6 +3069,12 @@ export const skills = {
 // Formación y certificaciones
 // ---------------------------------------------------------------------------
 
+/** Certificado, curso o idioma, con su enlace de verificación si existe. */
+export interface Credential {
+  label: Localized
+  href?: string
+}
+
 export interface EducationEntry {
   id: string
   title: Localized
@@ -2945,8 +3090,8 @@ export const education = {
     {
       id: 'especializacion',
       title: {
-        es: 'Especialización en Gerencia de Proyectos en Seguridad de la Información',
-        en: 'Postgraduate Specialization in Information Security Project Management',
+        es: 'Especialización en Seguridad de la Información',
+        en: 'Postgraduate Specialization in Information Security',
       },
       organization: 'Politécnico Grancolombiano',
       location: { es: 'Colombia', en: 'Colombia' },
@@ -2980,16 +3125,78 @@ export const education = {
       },
     },
   ] satisfies readonly EducationEntry[],
-  certificationsHeading: { es: 'Certificaciones', en: 'Certifications' } satisfies Localized,
-  certifications: {
-    es: ['Ciberseguridad, MinTIC Colombia (Sep 2024)', 'Network Security, Cisco (Dic 2024)'],
-    en: ['Cybersecurity, MinTIC Colombia (Sep 2024)', 'Network Security, Cisco (Dec 2024)'],
-  } satisfies LocalizedList,
+  certificationsHeading: { es: 'Certificaciones y cursos', en: 'Certifications and courses' } satisfies Localized,
+  /**
+   * Todos los certificados y cursos del dueño (2026-12-03), con las fechas del
+   * propio certificado y su enlace de verificación cuando lo tiene.
+   */
+  certifications: [
+    {
+      label: { es: 'Ciberseguridad, 50 horas, MinTIC y Universidad Distrital (Jul 2024)', en: 'Cybersecurity, 50 hours, MinTIC and Universidad Distrital (Jul 2024)' },
+      href: 'https://idexud.udistrital.edu.co/generacionTic/admin/tool/certificate/index.php?code=9943414285LC',
+    },
+    {
+      label: { es: 'Network Security, Cisco, Coursera (Dic 2024)', en: 'Network Security, Cisco, Coursera (Dec 2024)' },
+      href: 'https://www.coursera.org/account/accomplishments/verify/VYQPYKZT577H',
+    },
+    {
+      label: { es: 'Guardianes de la Red: Dominando la Seguridad Digital, insignia de Coursera (Nov 2024)', en: 'Guardianes de la Red: Dominando la Seguridad Digital, Coursera badge (Nov 2024)' },
+      href: 'https://www.credly.com/badges/41e9fd5b-a7ee-4d91-b1ee-053c8440c3ac',
+    },
+    {
+      label: { es: 'Ciberseguridad y Hacking Ético, curso de 6 horas, BIG school (Abr 2026)', en: 'Cybersecurity and Ethical Hacking, 6-hour course, BIG school (Apr 2026)' },
+    },
+    {
+      label: { es: 'Building Scalable Systems, insignia de IBM (Feb 2025)', en: 'Building Scalable Systems, IBM badge (Feb 2025)' },
+      href: 'https://www.credly.com/badges/1e376371-5a34-4774-b768-ea070e452446',
+    },
+    {
+      label: { es: 'Introduction to Back-End Development, Meta, Coursera (Feb 2025)', en: 'Introduction to Back-End Development, Meta, Coursera (Feb 2025)' },
+      href: 'https://www.coursera.org/account/accomplishments/verify/58AAPLCD8EFA',
+    },
+    {
+      label: { es: 'Introduction to Agile Development and Scrum, IBM, Coursera (Ene 2025)', en: 'Introduction to Agile Development and Scrum, IBM, Coursera (Jan 2025)' },
+      href: 'https://www.coursera.org/account/accomplishments/verify/995A9SWIP4YC',
+    },
+    {
+      label: { es: 'Developing Interpersonal Skills, IBM, Coursera (Dic 2024)', en: 'Developing Interpersonal Skills, IBM, Coursera (Dec 2024)' },
+      href: 'https://www.coursera.org/account/accomplishments/verify/4AAVNZB3EOAY',
+    },
+    {
+      label: { es: 'Desarrolla tus habilidades de productividad con IA generativa, itinerario de 4 horas, Microsoft y LinkedIn (Feb 2025)', en: 'Build your generative AI productivity skills, 4-hour learning path, Microsoft and LinkedIn (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/643e99dae81621c4cd8a2565b938bd2086895df963fb078610d9bf877ce7f545',
+    },
+    {
+      label: { es: 'Excel y Copilot: Análisis de datos asistido por IA, LinkedIn Learning (Feb 2025)', en: 'Excel and Copilot: AI-assisted data analysis, LinkedIn Learning (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/96ad10d414c7941500fc6f1a77ce7f9303f1916df0e4719da5c8d084058d6efb',
+    },
+    {
+      label: { es: 'Copilot en PowerPoint: crea presentaciones impactantes con inteligencia artificial, LinkedIn Learning (Feb 2025)', en: 'Copilot in PowerPoint: create impactful presentations with AI, LinkedIn Learning (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/920701956458fb1242cc20946213881fbce29db6340a8b3c42ebf3d09991b936',
+    },
+    {
+      label: { es: 'Prompt Engineering: Aprende a hablar con una inteligencia artificial generativa, LinkedIn Learning (Feb 2025)', en: 'Prompt Engineering: learn to talk to a generative AI, LinkedIn Learning (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/98caac1aa18abffdff7cf3f01e448543a1f9abc6062ce18b95cc30140ad6896b',
+    },
+    {
+      label: { es: 'Inteligencia artificial generativa para profesionales creativos: Oportunidades, retos y ética, LinkedIn Learning (Feb 2025)', en: 'Generative AI for creative professionals: opportunities, challenges and ethics, LinkedIn Learning (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/65cb5fa668060b2400d44e65f42f0f4e4a8facb986d10cab116cc921dcf16ca0',
+    },
+    {
+      label: { es: 'Trucos de productividad con IA para reimaginar tu jornada laboral y tu carrera profesional, LinkedIn Learning (Feb 2025)', en: 'AI productivity tips to reimagine your workday and career, LinkedIn Learning (Feb 2025)' },
+      href: 'https://www.linkedin.com/learning/certificates/4fd483245ef6a04c57b8cda74ede7abc6ab3a7ea466138eef5759e0a7d8ea254',
+    },
+  ] satisfies readonly Credential[],
   languagesHeading: { es: 'Idiomas', en: 'Languages' } satisfies Localized,
-  languages: {
-    es: ['Español: nativo', 'Inglés: C1 (EF SET)'],
-    en: ['Spanish: native', 'English: C1 (EF SET)'],
-  } satisfies LocalizedList,
+  languages: [
+    {
+      label: { es: 'Español: nativo', en: 'Spanish: native' },
+    },
+    {
+      label: { es: 'Inglés: C1 (EF SET)', en: 'English: C1 (EF SET)' },
+      href: 'https://cert.efset.org/coEds6',
+    },
+  ] satisfies readonly Credential[],
 } as const
 
 // ---------------------------------------------------------------------------

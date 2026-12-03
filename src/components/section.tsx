@@ -4,22 +4,21 @@ import { Reveal } from '@/components/reveal'
 import { Burst, SlashBar } from '@/components/urban'
 
 /**
- * RF-110 v6 (Ink & Neon): cada sección tiene su neón (rojo, cian o amarillo).
+ * RF-110 v6 (Ink & Neon): paleta de negro, blanco y rojo.
  * El color orienta: dice en qué parte de la página estás.
  *
  * Las clases se escriben completas y no se componen con plantillas
  * (`text-${x}`): Tailwind analiza el código como texto plano y una clase
  * construida en tiempo de ejecución nunca llega al CSS final.
  *
- * Los tres neones son legibles como texto sobre negro y con letra negra
+ * Rojo y blanco son legibles como texto sobre negro y con letra negra
  * encima cuando son fondo (check:contrast).
  */
-export type Tone = 'red' | 'cyan' | 'acid'
+export type Tone = 'red' | 'white'
 
 export const TONE_HEX: Record<Tone, string> = {
   red: '#FF1E27',
-  cyan: '#00F0FF',
-  acid: '#FFE600',
+  white: '#FFFFFF',
 }
 
 /** Estilo en línea que expone el tono a los efectos de globals.css. */
@@ -29,26 +28,22 @@ export function toneVar(tone: Tone): CSSProperties {
 
 export const TONE_TEXT: Record<Tone, string> = {
   red: 'text-red',
-  cyan: 'text-cyan',
-  acid: 'text-acid',
+  white: 'text-paper',
 }
 
 export const TONE_BG: Record<Tone, string> = {
   red: 'bg-red',
-  cyan: 'bg-cyan',
-  acid: 'bg-acid',
+  white: 'bg-paper',
 }
 
 export const TONE_BORDER: Record<Tone, string> = {
   red: 'border-red',
-  cyan: 'border-cyan',
-  acid: 'border-acid',
+  white: 'border-paper',
 }
 
 export const TONE_HOVER_BORDER: Record<Tone, string> = {
   red: 'hover:border-red',
-  cyan: 'hover:border-cyan',
-  acid: 'hover:border-acid',
+  white: 'hover:border-paper',
 }
 
 /**
@@ -58,7 +53,7 @@ export const TONE_HOVER_BORDER: Record<Tone, string> = {
  *
  * El número es decorativo (`aria-hidden`): un lector de pantalla ya anuncia el
  * orden de los encabezados. `onPaper` pone número, barra e intro en negro
- * cuando la sección es una banda de neón (roja, cian o amarilla).
+ * cuando la sección es una banda de neón (roja o blanca).
  */
 export function SectionHeading({
   id,
@@ -81,7 +76,7 @@ export function SectionHeading({
         <span aria-hidden="true" className="relative -mb-2 select-none">
           <Burst
             className="absolute -left-4 -top-6 h-28 w-28 sm:h-36 sm:w-36"
-            color={onPaper ? '#FFFFFF' : TONE_HEX[tone]}
+            color={onPaper && tone !== 'white' ? '#FFFFFF' : '#FF1E27'}
           />
           <span
             className={`p-graffiti p-parallax relative block text-6xl leading-none min-[400px]:text-7xl sm:text-8xl md:text-9xl ${
@@ -112,13 +107,13 @@ export function SectionHeading({
   )
 }
 
-const BAND_CLASS = { red: 'm-red', cyan: 'm-cyan', acid: 'm-acid', grid: 'm-grid' } as const
+const BAND_CLASS = { red: 'm-red', paper: 'm-paper', grid: 'm-grid' } as const
 
 /**
  * Contenedor de sección.
  *
- * `band` saca la sección a sangre con los bordes en diagonal: `red`, `cyan` y
- * `acid` (neón con letra negra) o `grid` (negro con rejilla cian y letra
+ * `band` saca la sección a sangre con los bordes en diagonal: `red` y
+ * `paper` (con letra negra) o `grid` (negro con rejilla blanca y letra
  * blanca). Las tarjetas que van dentro son su propio material (panel, hoja).
  *
  * El `<section>` es SIEMPRE el elemento con `id` y `aria-labelledby`, con o
@@ -134,7 +129,7 @@ export function Section({
   id: string
   labelledBy: string
   className?: string
-  band?: 'red' | 'cyan' | 'acid' | 'grid'
+  band?: 'red' | 'paper' | 'grid'
   children: ReactNode
 }) {
   if (band) {

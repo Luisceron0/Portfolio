@@ -1,4 +1,4 @@
-import { education, type Locale } from '@/content'
+import { casesSection, education, type Credential, type Locale, type Localized } from '@/content'
 import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading } from '@/components/section'
 
@@ -15,7 +15,7 @@ export function Education({ locale }: { locale: Locale }) {
         id="formacion-title"
         number="06"
         title={education.heading[locale]}
-        tone="cyan"
+        tone="white"
       />
 
       <ul className="mt-12 grid gap-6 md:grid-cols-2">
@@ -27,13 +27,13 @@ export function Education({ locale }: { locale: Locale }) {
                 <h3 id={`formacion-${entry.id}`} className="mt-4 text-lg font-extrabold leading-snug tracking-tight sm:text-xl">
                   {entry.title[locale]}
                 </h3>
-                <p className="mt-1.5 text-base font-bold text-cyan">
+                <p className="mt-1.5 text-base font-bold text-red">
                   {entry.organization}
                   <span className="font-normal text-ink-muted"> · {entry.location[locale]}</span>
                 </p>
                 <ul className="mt-4 space-y-2">
                   {entry.highlights[locale].map((highlight) => (
-                    <li key={highlight} className="p-bullet text-base leading-relaxed text-ink-muted [--bullet:#00F0FF]">
+                    <li key={highlight} className="p-bullet text-base leading-relaxed text-ink-muted [--bullet:#FF1E27]">
                       {highlight}
                     </li>
                   ))}
@@ -50,15 +50,22 @@ export function Education({ locale }: { locale: Locale }) {
             [education.certificationsHeading, education.certifications],
             [education.languagesHeading, education.languages],
           ] as const
-        ).map(([heading, list], index) => (
+        ).map(([heading, list]: readonly [Localized, readonly Credential[]], index) => (
           <Reveal key={heading.es} delayMs={index * 80}>
             <h3>
               <span className={`m-tag text-xs ${index === 0 ? 'm-tag--red' : ''}`}>{heading[locale]}</span>
             </h3>
             <ul className="m-sheet mt-4 px-6 py-4">
-              {list[locale].map((item) => (
-                <li key={item} className="p-bullet p-bullet--check py-1.5 text-base leading-relaxed text-tinta">
-                  {item}
+              {list.map((item) => (
+                <li key={item.label.es} className="p-bullet p-bullet--check py-1.5 text-base leading-relaxed text-tinta">
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="p-link p-link--ink">
+                      {item.label[locale]}
+                      <span className="sr-only">{casesSection.labels.newTab[locale]}</span>
+                    </a>
+                  ) : (
+                    item.label[locale]
+                  )}
                 </li>
               ))}
             </ul>

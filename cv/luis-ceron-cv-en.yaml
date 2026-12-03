@@ -4,7 +4,7 @@
 cv:
   name: Luis Alejandro Cerón Muñoz
   headline: Application Security Engineer | Secure Software Architecture | DevSecOps
-  location: Pasto, Colombia. Hybrid in Medellín or Bogotá. Relocation to Germany or Spain
+  location: Pasto, Colombia
   email: luiscerontrabajos@gmail.com
   phone: "+57 314 4087963"
   website: https://portfolio-luisceron.vercel.app/
@@ -109,7 +109,7 @@ cv:
           - 'Final degree project: AI-assisted REST API with JWT authentication and secure secrets management.'
           - 'Relevant coursework: Software Architecture, Distributed Systems, Computer Security, Artificial Intelligence Systems.'
       - institution: Politécnico Grancolombiano
-        area: Information Security Project Management
+        area: Information Security
         degree: Postgraduate Specialization
         location: Colombia
         start_date: 2026-01
@@ -118,9 +118,17 @@ cv:
           - 'In progress, estimated completion in early 2027.'
           - 'SEG project: led the design and build of a JML system with hexagonal architecture behind a WAF, audited against ASVS level 2.'
 
-    Certifications:
-      - 'Cybersecurity, MinTIC Colombia (Sep 2024)'
-      - 'Network Security, Cisco (Dec 2024)'
+    Certifications and courses:
+      - '[Cybersecurity, 50 hours, MinTIC and Universidad Distrital](https://idexud.udistrital.edu.co/generacionTic/admin/tool/certificate/index.php?code=9943414285LC) (Jul 2024)'
+      - '[Network Security, Cisco, Coursera](https://www.coursera.org/account/accomplishments/verify/VYQPYKZT577H) (Dec 2024)'
+      - '[Guardianes de la Red: Dominando la Seguridad Digital, Coursera badge](https://www.credly.com/badges/41e9fd5b-a7ee-4d91-b1ee-053c8440c3ac) (Nov 2024)'
+      - 'Cybersecurity and Ethical Hacking, 6-hour course, BIG school (Apr 2026)'
+      - '[Building Scalable Systems, IBM badge](https://www.credly.com/badges/1e376371-5a34-4774-b768-ea070e452446) (Feb 2025)'
+      - '[Introduction to Back-End Development, Meta, Coursera](https://www.coursera.org/account/accomplishments/verify/58AAPLCD8EFA) (Feb 2025)'
+      - '[Introduction to Agile Development and Scrum, IBM, Coursera](https://www.coursera.org/account/accomplishments/verify/995A9SWIP4YC) (Jan 2025)'
+      - '[Developing Interpersonal Skills, IBM, Coursera](https://www.coursera.org/account/accomplishments/verify/4AAVNZB3EOAY) (Dec 2024)'
+      - '[Build your generative AI productivity skills, 4-hour learning path, Microsoft and LinkedIn](https://www.linkedin.com/learning/certificates/643e99dae81621c4cd8a2565b938bd2086895df963fb078610d9bf877ce7f545) (Feb 2025)'
+      - 'LinkedIn Learning: [Excel and Copilot](https://www.linkedin.com/learning/certificates/96ad10d414c7941500fc6f1a77ce7f9303f1916df0e4719da5c8d084058d6efb), [Copilot in PowerPoint](https://www.linkedin.com/learning/certificates/920701956458fb1242cc20946213881fbce29db6340a8b3c42ebf3d09991b936), [Prompt Engineering](https://www.linkedin.com/learning/certificates/98caac1aa18abffdff7cf3f01e448543a1f9abc6062ce18b95cc30140ad6896b), [Generative AI for creatives](https://www.linkedin.com/learning/certificates/65cb5fa668060b2400d44e65f42f0f4e4a8facb986d10cab116cc921dcf16ca0), [AI productivity tips](https://www.linkedin.com/learning/certificates/4fd483245ef6a04c57b8cda74ede7abc6ab3a7ea466138eef5759e0a7d8ea254) (Feb 2025)'
 
     Skills:
       - label: Security
@@ -137,7 +145,7 @@ cv:
         details: PostgreSQL, MySQL, MongoDB, SQLite, Versioned migrations (Flyway)
 
     Languages:
-      - 'Spanish: native. English: C1 (EF SET).'
+      - 'Spanish: native. English: C1 ([EF SET](https://cert.efset.org/coEds6)).'
 
 # ---------------------------------------------------------------------------
 # Diseno: formato Harvard, legible por un ATS.
@@ -192,10 +200,18 @@ design:
   theme: harvard
   page:
     size: a4
+    # Márgenes y cuerpo algo compactos para que todo quepa en 2 páginas.
+    top_margin: 1.4cm
+    bottom_margin: 1.4cm
+    left_margin: 1.5cm
+    right_margin: 1.5cm
     show_footer: false
     show_top_note: false
   typography:
     alignment: left
+    line_spacing: 0.55em
+    font_size:
+      body: 9.5pt
   header:
     connections:
       show_icons: false
