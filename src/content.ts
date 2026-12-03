@@ -543,15 +543,15 @@ export const timeline = {
       period: { es: 'Sep 2026 a Nov 2026', en: 'Sep 2026 to Nov 2026' },
       highlights: {
         es: [
-          'Construí en equipo de 2 el nuevo sitio institucional con panel de administración (Astro, Cloudflare Workers, D1, Better Auth), en producción: autenticación del panel, PQRS de punta a punta, sedes y retención configurable de datos.',
-          'Desarrollé una herramienta que descarga las radiografías panorámicas de un buzón dedicado y las convierte a PDF sin recodificar, con verificación del remitente (DKIM y DMARC), validación de imágenes, secretos en el almacén de credenciales del sistema y fidelidad comprobada con SHA-256.',
-          'Integré gates de seguridad en la CI del sitio (gitleaks sobre todo el historial, regla estática de SQL, pnpm audit, cobertura) y cerré los hallazgos de una auditoría propia.',
-          'Administré las bases de datos, construí un gestor de inventario y automatizaciones internas, e inicié un visor de imágenes médicas DICOM (en desarrollo).',
+          'Construí, en un equipo de 2, el sitio institucional y su panel de administración, hoy en producción: el inicio de sesión del panel, el trámite completo de PQRS, las sedes y la retención de datos (Astro, Cloudflare Workers, D1, Better Auth).',
+          'Hice una herramienta que toma las radiografías que llegan por correo y las deja en PDF sin alterar la imagen: solo acepta remitentes verificados (DKIM y DMARC) y comprueba con SHA-256 que la imagen del PDF es idéntica a la original.',
+          'Añadí revisiones de seguridad automáticas a cada cambio del sitio, para que no entren secretos, consultas SQL inseguras ni dependencias con fallas conocidas, y corregí los hallazgos de una auditoría propia (gitleaks, regla estática de SQL, pnpm audit, cobertura).',
+          'Administré las bases de datos, construí un gestor de inventario y automatizaciones internas, y empecé un visor de imágenes médicas DICOM (en desarrollo).',
         ],
         en: [
-          'Built, in a 2-person team, the new institutional website with an admin panel (Astro, Cloudflare Workers, D1, Better Auth), now in production: panel authentication, end-to-end patient requests (PQRS), locations and configurable data retention.',
-          'Developed a tool that downloads panoramic X-rays from a dedicated mailbox and converts them to PDF without re-encoding, with sender verification (DKIM and DMARC), image validation, secrets in the OS credential store and fidelity checked with SHA-256.',
-          'Added security gates to the website CI (gitleaks across the full history, a static SQL rule, pnpm audit, coverage) and closed the findings of an internal audit.',
+          'Built, in a team of 2, the institutional website and its admin panel, now in production: panel sign-in, the full patient request (PQRS) process, locations and data retention (Astro, Cloudflare Workers, D1, Better Auth).',
+          'Built a tool that takes the X-rays arriving by email and turns them into PDFs without altering the image: it only accepts verified senders (DKIM and DMARC) and checks with SHA-256 that the image in the PDF is identical to the original.',
+          'Added automatic security checks to every change on the site, so secrets, unsafe SQL and dependencies with known flaws cannot get in, and fixed the findings of an internal audit (gitleaks, a static SQL rule, pnpm audit, coverage).',
           'Managed the databases, built an inventory manager and internal automations, and started a DICOM medical imaging viewer (in progress).',
         ],
       },
@@ -575,12 +575,12 @@ export const timeline = {
       period: { es: 'Oct 2025 a Dic 2025', en: 'Oct 2025 to Dec 2025' },
       highlights: {
         es: [
-          'Codesarrollé (equipo de 2) un sistema de gestión de mantenimiento de equipos (Django REST, Next.js, MySQL, JWT) y lo desplegué sobre Apache en el servidor de la Alcaldía con configuración endurecida: secretos por variables de entorno, DEBUG apagado por defecto, HTTPS y orígenes CSRF de confianza.',
-          'Sistema entregado y operativo dentro de los 3 meses de la práctica, con generación de reportes en PDF y Excel.',
+          'Desarrollé, en un equipo de 2, un sistema para gestionar el mantenimiento de los equipos de la Alcaldía, y lo instalé en su servidor con una configuración segura: secretos fuera del código, modo de depuración apagado, HTTPS y solo orígenes de confianza (Django REST, Next.js, MySQL, JWT, Apache).',
+          'El sistema quedó entregado y funcionando dentro de los 3 meses de la práctica, con reportes en PDF y Excel.',
         ],
         en: [
-          'Co-developed (2-person team) an equipment maintenance management system (Django REST, Next.js, MySQL, JWT) and deployed it on Apache to the municipality’s server with production hardening: environment-based secrets, DEBUG off by default, HTTPS and CSRF trusted origins.',
-          'Delivered the system in operation within the 3 months of the internship, with PDF and Excel report generation.',
+          'Built, in a team of 2, a system to manage maintenance of the municipality’s equipment, and installed it on its server with a secure setup: secrets out of the code, debug mode off, HTTPS and trusted origins only (Django REST, Next.js, MySQL, JWT, Apache).',
+          'The system was delivered and running within the 3 months of the internship, with PDF and Excel reports.',
         ],
       },
     },
@@ -600,16 +600,16 @@ export const timeline = {
       period: { es: 'Jun 2025 a la actualidad', en: 'Jun 2025 to present' },
       highlights: {
         es: [
-          'Cofundé un estudio de software de 3 ingenieros y asumí las decisiones de arquitectura, registradas en ADRs versionados con sus alternativas descartadas.',
-          'Diseñé la autorización deny-by-default: Row Level Security activa y sin políticas para anon ni authenticated, con todo el acceso a datos pasando por el servidor.',
-          'Dirigí la migración del sitio corporativo de Angular a Next.js 14 y construí elevaforge.com y los demos KOA (landing y tienda) con un panel de administración multi-cuenta.',
-          'Configuré la CI del sitio con escaneo de secretos (gitleaks), lint, typecheck, tests, build y e2e en cada push; en los demos KOA, CodeQL, audit-ci y Lighthouse CI (landing) y CodeQL y npm audit (tienda).',
+          'Cofundé un estudio de software de 3 ingenieros y asumí las decisiones de arquitectura; cada una queda escrita con su porqué y las opciones descartadas (ADR).',
+          'Diseñé el acceso a los datos cerrado por defecto: la base de datos no responde a nadie desde el navegador y todo pasa por el servidor (Row Level Security sin políticas para anon ni authenticated).',
+          'Dirigí la migración del sitio corporativo de Angular a Next.js 14 y construí elevaforge.com, su panel de administración multi-cuenta y los demos KOA (landing y tienda).',
+          'Hice que cada cambio pase por revisiones automáticas antes de publicarse: búsqueda de secretos, calidad de código, pruebas y pruebas de punta a punta; en los demos KOA, además, análisis de código y de dependencias (gitleaks, Playwright, CodeQL, audit-ci, npm audit, Lighthouse CI).',
         ],
         en: [
-          'Co-founded a 3-engineer software studio and owned the architecture decisions, recorded in versioned ADRs with their discarded alternatives.',
-          'Designed deny-by-default authorization: Row Level Security enabled with no policies for anon or authenticated, and all data access routed through the server.',
-          'Led the migration of the corporate site from Angular to Next.js 14 and built elevaforge.com and the KOA demos (landing page and store) with a multi-account admin panel.',
-          'Set up the site CI with secret scanning (gitleaks), lint, typecheck, tests, build and e2e on every push; on the KOA demos, CodeQL, audit-ci and Lighthouse CI (landing) and CodeQL and npm audit (store).',
+          'Co-founded a 3-engineer software studio and owned the architecture decisions; each one is written down with its reasoning and the discarded options (ADRs).',
+          'Designed data access closed by default: the database answers no one from the browser and everything goes through the server (Row Level Security with no policies for anon or authenticated).',
+          'Led the migration of the corporate site from Angular to Next.js 14 and built elevaforge.com, its multi-account admin panel and the KOA demos (landing page and store).',
+          'Made every change go through automatic checks before release: secret scanning, code quality, tests and end-to-end tests; on the KOA demos, code and dependency analysis as well (gitleaks, Playwright, CodeQL, audit-ci, npm audit, Lighthouse CI).',
         ],
       },
     },
@@ -629,12 +629,12 @@ export const timeline = {
       period: { es: 'Mar 2023 a Mar 2026', en: 'Mar 2023 to Mar 2026' },
       highlights: {
         es: [
-          'Desarrollé y mantuve los sistemas de información de una estación de servicio en funcionamiento durante tres años.',
-          'Administré las bases de datos y optimicé el control de inventario y ventas, del que dependían la caja y el abastecimiento.',
+          'Desarrollé y mantuve durante tres años los sistemas de información de una estación de servicio en funcionamiento.',
+          'Administré las bases de datos y mejoré el control de inventario y ventas, del que dependían la caja y el abastecimiento.',
         ],
         en: [
           'Developed and maintained the information systems of an operating fuel station for three years.',
-          'Managed the databases and optimized inventory and sales control, which the till and fuel supply depended on.',
+          'Managed the databases and improved inventory and sales control, which the till and fuel supply depended on.',
         ],
       },
     },
@@ -654,12 +654,12 @@ export const timeline = {
       period: { es: 'Mar 2023 a la actualidad', en: 'Mar 2023 to present' },
       highlights: {
         es: [
-          'Realicé evaluaciones de seguridad de la información para más de 10 clínicas privadas y pymes, a través de firmas de outsourcing: control de acceso, trazabilidad y custodia de datos.',
-          'Proyectos en paralelo a la carrera: frontend, backend y automatización; migraciones de datos a SAP y Oracle NetSuite, CRM (Salesforce, HubSpot) y reportes con Odoo, Python y PostgreSQL.',
+          'Evalué la seguridad de la información de más de 10 clínicas privadas y pymes, a través de firmas de outsourcing: quién accede a qué, qué queda registrado y cómo se custodian los datos.',
+          'En paralelo a la carrera, proyectos de frontend, backend y automatización: migraciones de datos a SAP y Oracle NetSuite, CRM y reportes (Salesforce, HubSpot, Odoo, Python, PostgreSQL).',
         ],
         en: [
-          'Performed information security assessments for more than 10 private clinics and SMEs, through outsourcing firms: access control, traceability and data custody.',
-          'Projects alongside my degree: frontend, backend and automation; data migrations to SAP and Oracle NetSuite, CRM (Salesforce, HubSpot) and reporting with Odoo, Python and PostgreSQL.',
+          'Assessed the information security of more than 10 private clinics and SMEs, through outsourcing firms: who accesses what, what gets logged and how data is kept.',
+          'Alongside my degree, frontend, backend and automation projects: data migrations to SAP and Oracle NetSuite, CRM and reporting (Salesforce, HubSpot, Odoo, Python, PostgreSQL).',
         ],
       },
     },
