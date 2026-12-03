@@ -33,7 +33,7 @@ export function GET() {
       >
         <div style={{ display: 'flex', width: 180, height: 22, background: '#FF1E27', marginBottom: 40, transform: 'skewX(-14deg)' }} />
         <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>{hero.name}</div>
-        <div style={{ display: 'flex', fontSize: 31, marginTop: 36, color: '#00F0FF' }}>{hero.role.en}</div>
+        <div style={{ display: 'flex', fontSize: 31, marginTop: 36, color: '#FF1E27' }}>{hero.role.en}</div>
         <div style={{ display: 'flex', fontSize: 27, marginTop: 14, color: '#C9C9D1' }}>{hero.role.es}</div>
       </div>
     ),

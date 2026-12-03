@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
  *
  * Todos son SVG inline, `aria-hidden`, sin eventos de puntero y sin assets de
  * terceros. Geometría dura: rectas, cortes diagonales y ángulos, nunca trazos
- * a mano. Colores: negro, blanco y los tres neones.
+ * a mano. Colores: negro, blanco y rojo.
  *
  * Límite: como máximo 3 adornos (barra, estallido, chispas) por pantalla.
  *
@@ -153,12 +153,11 @@ export function KeyCap({
 }
 
 /**
- * Chispas que parpadean a saltos (`steps(4)`, a 12 fps): el detalle secundario
- * con textura de animación hecha a mano. Quietas con movimiento reducido.
+ * Chispas fijas: un detalle decorativo.
  */
-export function Sparks({ className = '', color = '#FFE600' }: { className?: string; color?: string }) {
+export function Sparks({ className = '', color = '#FFFFFF' }: { className?: string; color?: string }) {
   return (
-    <svg {...base} viewBox="0 0 120 120" className={cls(`p-sparks ${className}`)}>
+    <svg {...base} viewBox="0 0 120 120" className={cls(className)}>
       <path d="M60 6 66 52 112 60 66 68 60 114 54 68 8 60 54 52Z" fill={color} />
       <path d="M100 14 103 24 113 27 103 30 100 40 97 30 87 27 97 24Z" fill={color} />
       <path d="M22 86 24 94 32 96 24 98 22 106 20 98 12 96 20 94Z" fill={color} />

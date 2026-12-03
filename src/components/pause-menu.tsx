@@ -9,7 +9,7 @@ import { KeyCap } from '@/components/urban'
  * rótulos en cursiva negra, cada uno con su tamaño y su giro, y un cursor que VIAJA
  * hasta el elemento señalado y se redimensiona para envolverlo, con un rebote
  * al llegar. El cursor es un tajo rojo en paralelogramo con una punta
- * cian; el elemento elegido crece y pasa a negro sobre el rojo.
+ * rojo; el elemento elegido crece y pasa a negro sobre el rojo.
  *
  * En el juego (y en la recreación de Ultipuk en Godot) el cursor son dos
  * polígonos, uno violeta y uno blanco, que se interpolan hacia el elemento. Aquí
@@ -20,18 +20,18 @@ import { KeyCap } from '@/components/urban'
  * `aria-hidden` y sigue tanto al ratón como al foco del teclado. Sin
  * JavaScript, los enlaces funcionan igual y el cursor simplemente no aparece.
  * El texto elegido es `tinta` sobre el rojo (5.2:1) y el resto
- * alterna blanco y cian sobre el panel negro, todo medido en
+ * alterna blanco y rojo sobre el panel negro, todo medido en
  * `check:contrast`.
  */
 
 /** Giro, tamaño y tono de cada rótulo: la "pila desordenada" del menú. */
 const LAYOUT = [
   { rotate: -7, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-2' },
-  { rotate: -4, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-8' },
+  { rotate: -4, size: 'text-2xl xl:text-3xl', tone: 'text-paper', indent: 'ml-8' },
   { rotate: -6, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-0' },
-  { rotate: -3, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-6' },
+  { rotate: -3, size: 'text-2xl xl:text-3xl', tone: 'text-paper', indent: 'ml-6' },
   { rotate: -8, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-1' },
-  { rotate: -5, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-10' },
+  { rotate: -5, size: 'text-2xl xl:text-3xl', tone: 'text-paper', indent: 'ml-10' },
 ] as const
 
 interface Box {
@@ -119,7 +119,7 @@ export function PauseMenu({
       </p>
 
       <ul ref={listRef} aria-label={label} className="relative isolate flex flex-col items-start">
-        {/* Cursor: tajo rojo en paralelogramo con la punta cian. */}
+        {/* Cursor: tajo rojo en paralelogramo con la punta rojo. */}
         <span
           aria-hidden="true"
           style={cursorStyle}

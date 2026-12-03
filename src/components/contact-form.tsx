@@ -217,7 +217,7 @@ export function ContactForm({
           {state.status === 'success' && (
             <p
               data-testid="contact-success"
-              className="m-panel px-4 py-3 text-base font-bold [--panel-bg:#00F0FF]"
+              className="m-panel px-4 py-3 text-base font-bold [--panel-bg:#FFFFFF]"
             >
               {contact.successMessage[locale]}
             </p>

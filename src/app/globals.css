@@ -6,16 +6,14 @@
  * RF-110 v6: Ink & Neon (urbano, ciberpunk y Persona).
  *
  * Reglas de todo este archivo:
- *   - Negro, blanco y TRES neones (rojo #FF1E27, cian #00F0FF, amarillo
- *     #FFE600). Nada más: sin grises de relleno ni degradados luminosos.
+ *   - SOLO negro, blanco y rojo (#FF1E27). Nada más: sin grises de relleno ni degradados luminosos.
  *   - Cero blur. Las sombras son sólidas y desplazadas, como tinta de cómic.
  *     El "neón" es un trazo doble, nunca un halo.
  *   - Formas rotas con cortes diagonales (`clip-path`), siempre en
  *     pseudo-elementos cuando el elemento es interactivo, para no recortar
  *     el anillo de foco.
  *   - Movimiento con arranque brusco y frenado seco (`--ease-snap`,
- *     `--ease-slam`). El desfase RGB solo existe un instante en el hover de
- *     los botones; los detalles secundarios van a saltos (`steps`).
+ *     `--ease-slam`). Sin efectos glitch ni parpadeos.
  *   - Con `prefers-reduced-motion`, todo quieto.
  */
 
@@ -54,7 +52,7 @@
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
-    scrollbar-color: #ff1e27 #0a0a0c;
+    scrollbar-color: #ff1e27 #0a0a0a;
   }
 
   /* Respeta a quien pide menos animación (WCAG 2.3.3). */
@@ -78,13 +76,13 @@
   }
 
   ::selection {
-    background: #00f0ff;
+    background: #ff1e27;
     color: #050505;
   }
 
-  /* Foco: anillo cian sobre negro; sobre blanco y sobre neón, anillo negro. */
+  /* Foco: anillo rojo sobre negro; sobre blanco y sobre rojo, anillo negro. */
   :focus-visible {
-    @apply outline-none ring-2 ring-cyan ring-offset-2 ring-offset-surface;
+    @apply outline-none ring-2 ring-red ring-offset-2 ring-offset-surface;
   }
 
   .m-sheet :focus-visible,
@@ -97,17 +95,13 @@
     @apply ring-tinta ring-offset-red;
   }
 
-  .m-cyan :focus-visible {
-    @apply ring-tinta ring-offset-cyan;
+  .m-paper :focus-visible {
+    @apply ring-tinta ring-offset-paper;
   }
 
-  .m-acid :focus-visible {
-    @apply ring-tinta ring-offset-acid;
-  }
-
-  /* Dentro de una banda de color, lo que va sobre negro vuelve al cian. */
+  /* Dentro de una banda de color, lo que va sobre negro vuelve al blanco. */
   .m-card :focus-visible {
-    @apply ring-cyan ring-offset-surface;
+    @apply ring-red ring-offset-surface;
   }
 
   [id] {
@@ -151,7 +145,7 @@
    */
   .p-neon {
     color: transparent;
-    -webkit-text-stroke: 2px var(--neon, #00f0ff);
+    -webkit-text-stroke: 2px var(--neon, #ffffff);
     text-shadow: 4px 4px 0 var(--neon-2, #ff1e27);
   }
 
@@ -184,9 +178,9 @@
     background: #050505;
   }
 
-  /* Panel del menú de pausa: borde cian. */
-  .m-card--cyan {
-    --card-edge: #00f0ff;
+  /* Panel del menú de pausa: borde blanco. */
+  .m-card--red {
+    --card-edge: #ffffff;
   }
 
   /* Hoja blanca: letra negra, borde negro y sombra sólida roja. */
@@ -200,8 +194,7 @@
 
   /* Bandas a sangre, con los bordes en diagonal. Encima, letra negra. */
   .m-red,
-  .m-cyan,
-  .m-acid,
+  .m-paper,
   .m-grid {
     position: relative;
     isolation: isolate;
@@ -230,43 +223,27 @@
       radial-gradient(20rem 14rem at 0 100%, #000, transparent 70%);
   }
 
-  /* Cian eléctrico con líneas de velocidad negras en diagonal, a la derecha. */
-  .m-cyan {
-    background-color: #00f0ff;
+  /* Banda blanca con líneas de velocidad negras en diagonal, a la derecha. */
+  .m-paper {
+    background-color: #ffffff;
     color: #050505;
   }
 
-  .m-cyan::before {
+  .m-paper::before {
     content: '';
     position: absolute;
     inset: 0 0 0 55%;
     z-index: -1;
     pointer-events: none;
-    background-image: repeating-linear-gradient(115deg, transparent 0 46px, rgba(5, 5, 5, 0.12) 46px 52px);
+    background-image: repeating-linear-gradient(115deg, transparent 0 46px, rgba(5, 5, 5, 0.08) 46px 52px);
   }
 
-  /* Amarillo ácido con cinta de peligro arriba y abajo. */
-  .m-acid {
-    background-color: #ffe600;
-    color: #050505;
-  }
-
-  .m-acid::before {
-    content: '';
-    position: absolute;
-    inset: 2.6rem 0 auto;
-    height: 14px;
-    z-index: -1;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(-45deg, #050505 0 12px, transparent 12px 24px);
-  }
-
-  /* Negro con rejilla cian y un tajo rojo: la calle de noche. Letra blanca. */
+  /* Negro con rejilla blanco y un tajo rojo: la calle de noche. Letra blanca. */
   .m-grid {
     background-color: #050505;
     background-image:
-      linear-gradient(rgba(0, 240, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 240, 255, 0.1) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
     background-size: 48px 48px;
     color: #ffffff;
   }
@@ -319,12 +296,12 @@
 
   .m-panel::before {
     z-index: -1;
-    background-color: var(--panel-bg, #ffe600);
+    background-color: var(--panel-bg, #ffffff);
   }
 
   .m-panel::after {
     z-index: -2;
-    background: var(--panel-shadow, #ffffff);
+    background: var(--panel-shadow, #ff1e27);
     translate: 6px 6px;
   }
 
@@ -383,13 +360,13 @@
     color: #050505;
   }
 
-  /* Captura enmarcada: borde blanco y sombra sólida cian. */
+  /* Captura enmarcada: borde blanco y sombra sólida blanco. */
   .m-photo {
     position: relative;
     border: 3px solid #ffffff;
     background: #050505;
     transform: rotate(var(--tilt, -1deg));
-    box-shadow: 8px 8px 0 #00f0ff;
+    box-shadow: 8px 8px 0 #ffffff;
     transition: transform 0.3s var(--ease-snap);
   }
 
@@ -408,8 +385,8 @@
       color 0.15s ease;
   }
 
-  .m-marker--cyan {
-    background-image: linear-gradient(#00f0ff, #00f0ff);
+  .m-marker--red {
+    background-image: linear-gradient(#ffffff, #ffffff);
   }
 
   .m-marker:hover,
@@ -419,9 +396,9 @@
     color: #050505;
   }
 
-  /* Enlace: subrayado sólido de 2px; en hover lo llena el cian. */
+  /* Enlace: subrayado sólido de 2px; en hover lo llena el blanco. */
   .p-link {
-    background-image: linear-gradient(currentColor, currentColor), linear-gradient(#00f0ff, #00f0ff);
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(#ffffff, #ffffff);
     background-repeat: no-repeat;
     background-position:
       left bottom,
@@ -443,8 +420,8 @@
     color: #050505;
   }
 
-  .p-link--cyan {
-    background-image: linear-gradient(currentColor, currentColor), linear-gradient(#00f0ff, #00f0ff);
+  .p-link--red {
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(#ffffff, #ffffff);
   }
 
   /* Sobre blanco o sobre neón: el bloque que barre es negro y la letra blanca. */
@@ -524,16 +501,23 @@
     translate: 6px 6px;
   }
 
-  /* En una banda roja o cian la sombra roja no se vería: va en negro. */
-  .m-red .p-title-box,
-  .m-cyan .p-title-box,
-  .m-acid .p-title-box {
+  /* En una banda roja o blanco la sombra roja no se vería: va en negro. */
+  .m-red .p-title-box {
     --title-shadow: #050505;
+  }
+
+  /* En la banda blanca la caja del título se invierte: negra con letra blanca. */
+  .m-paper .p-title-box {
+    color: #ffffff;
+  }
+
+  .m-paper .p-title-box::before {
+    background-color: #050505;
   }
 
   /*
    * Nombre en "nota de rescate": cada palabra en su recorte, en blanco,
-   * negro, cian y amarillo, con sombra sólida negra.
+   * negro y rojo, con sombra sólida negra.
    */
   .p-ransom {
     display: inline-block;
@@ -559,14 +543,14 @@
   }
 
   .p-ransom:nth-child(4n + 3) {
-    background: #00f0ff;
+    background: #ff1e27;
     color: #050505;
     clip-path: polygon(3% 0, 100% 3%, 98% 100%, 0 97%);
     transform: rotate(-1deg);
   }
 
   .p-ransom:nth-child(4n + 4) {
-    background: #ffe600;
+    background: #ffffff;
     color: #050505;
     clip-path: polygon(0 5%, 100% 0, 97% 97%, 2% 100%);
     transform: rotate(2.4deg) translateY(-0.03em);
@@ -619,29 +603,11 @@
 
   .p-btn:hover {
     transform: translate(3px, -2px);
-    /* Desfase RGB de un instante, a saltos, y vuelve a limpio. */
-    animation: p-rgb 0.32s steps(4) both;
   }
 
   .p-btn:hover::after {
     opacity: 1;
     transform: translate(-5px, 5px);
-  }
-
-  @keyframes p-rgb {
-    0% {
-      text-shadow:
-        -3px 0 #ff1e27,
-        3px 0 #00f0ff;
-    }
-    60% {
-      text-shadow:
-        -1px 0 #ff1e27,
-        1px 0 #00f0ff;
-    }
-    100% {
-      text-shadow: none;
-    }
   }
 
   .p-btn:disabled {
@@ -654,7 +620,6 @@
 
   .p-btn:disabled:hover {
     transform: none;
-    animation: none;
   }
 
   .p-btn:disabled:hover::after {
@@ -667,11 +632,11 @@
     --btn-shadow: #ff1e27;
   }
 
-  /* Sobre una banda de neón: negro con letra blanca y sombra cian. */
+  /* Sobre una banda de neón: negro con letra blanca y sombra blanco. */
   .p-btn--dark {
     --btn-bg: #050505;
     --btn-ink: #ffffff;
-    --btn-shadow: #00f0ff;
+    --btn-shadow: #ffffff;
   }
 
   /* Tarjeta que sube con sombra sólida roja. */
@@ -713,7 +678,7 @@
     inset: -10vh -40vw;
     z-index: 59;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent 36%, #00f0ff 36% 37%, transparent 37% 38.5%, #ffffff 38.5% 39%, transparent 39%);
+    background: linear-gradient(90deg, transparent 36%, #ffffff 36% 37%, transparent 37% 38.5%, #ffffff 38.5% 39%, transparent 39%);
     transform: skewX(14deg) translateX(-130%);
     animation: p-curtain-lines 0.7s var(--ease-slam) both;
   }
@@ -767,30 +732,6 @@
     }
   }
 
-  /* Chispas a saltos (12 fps): parpadean y giran en 4 pasos. */
-  .p-sparks {
-    animation: p-sparks 1.3s steps(4) infinite;
-  }
-
-  @keyframes p-sparks {
-    0% {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
-    }
-    25% {
-      opacity: 0.35;
-      transform: rotate(12deg) scale(0.85);
-    }
-    50% {
-      opacity: 1;
-      transform: rotate(-8deg) scale(1.1);
-    }
-    75% {
-      opacity: 0.6;
-      transform: rotate(20deg) scale(0.9);
-    }
-  }
-
   /*
    * Aparición al hacer scroll (src/components/reveal.tsx). El estado por
    * defecto es visible; solo el cliente oculta lo que está bajo el pliegue.
@@ -833,7 +774,7 @@
       opacity 0.2s ease;
   }
 
-  /* Un tajo rojo en paralelogramo con una punta cian. */
+  /* Un tajo rojo en paralelogramo con una punta blanco. */
   .p-menu-cursor__shape {
     position: relative;
     background-color: #ff1e27;
@@ -850,7 +791,7 @@
     top: 0;
     bottom: 0;
     width: 0.5em;
-    background-color: #00f0ff;
+    background-color: #ffffff;
     clip-path: polygon(0.35em 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%);
   }
 
@@ -903,26 +844,6 @@
     from {
       opacity: 0;
       transform: scale(1.5) rotate(-6deg);
-    }
-  }
-
-  /* El rótulo se enciende a saltos, como un tubo de neón. */
-  .reveal[data-reveal='shown'] .m-sign {
-    animation: p-sign-on 0.5s steps(4) 0.1s both;
-  }
-
-  @keyframes p-sign-on {
-    0% {
-      opacity: 0;
-    }
-    25% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.3;
-    }
-    100% {
-      opacity: 1;
     }
   }
 
@@ -1014,14 +935,11 @@
   @media (prefers-reduced-motion: reduce) {
     .p-ransom,
     .p-enter,
-    .p-sparks,
     .p-menu-cursor__shape,
     .p-parallax,
-    .p-btn:hover,
     .reveal .p-title-box,
     .reveal .p-title-box::before,
-    .reveal .p-title-box::after,
-    .reveal .m-sign {
+    .reveal .p-title-box::after {
       animation: none !important;
     }
 
@@ -1073,4 +991,22 @@
 [data-filter='desarrollo'] [data-project]:not([data-categories~='desarrollo']),
 [data-filter='pruebas'] [data-project]:not([data-categories~='pruebas']) {
   display: none;
+}
+
+/* Texto de la tarjeta según el filtro: cada categoría muestra solo lo suyo.
+   Sin JavaScript o en "Destacados" se ve el resumen general. */
+[data-view]:not([data-view='general']) {
+  display: none;
+}
+
+[data-filter='seguridad'] [data-view='general'],
+[data-filter='desarrollo'] [data-view='general'],
+[data-filter='pruebas'] [data-view='general'] {
+  display: none;
+}
+
+[data-filter='seguridad'] [data-view='seguridad'],
+[data-filter='desarrollo'] [data-view='desarrollo'],
+[data-filter='pruebas'] [data-view='pruebas'] {
+  display: block;
 }

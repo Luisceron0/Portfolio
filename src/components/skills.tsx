@@ -9,21 +9,20 @@ import { FanWords } from '@/components/urban'
 const TILT = [-1, 0.8, -0.6, 1.2, -1.2, 0.6] as const
 
 /**
- * RF-107 — habilidades, con Seguridad primero, sobre la banda violeta del menú
- * P3R, con los nombres de los grupos en abanico gigante de fondo. Cada grupo es
+ * RF-107 — habilidades, con Seguridad primero, sobre la banda blanca, con los nombres de los grupos en abanico gigante de fondo. Cada grupo es
  * una hoja blanca con el número en un rótulo y los elementos como
  * etiquetas de calle. Se renderizan como chips escaneables y no como prosa, que es
  * el criterio de aceptación literal.
  */
 export function Skills({ locale }: { locale: Locale }) {
   return (
-    <Section id="habilidades" labelledBy="habilidades-title" band="cyan">
+    <Section id="habilidades" labelledBy="habilidades-title" band="paper">
       <SectionHeading
         id="habilidades-title"
         number="05"
         title={skills.heading[locale]}
         intro={skills.intro[locale]}
-        tone="cyan"
+        tone="white"
         onPaper
       />
 

@@ -10,11 +10,11 @@ import { Section, SectionHeading } from '@/components/section'
  * Paneles Persona en colores alternos, todos con tinta encima (check:contrast).
  * Sobre la lila solo vale tinta: por eso ningún texto del panel es muted.
  */
-const NOTE_COLORS = ['#FFE600', '#FF1E27', '#00F0FF', '#FFFFFF'] as const
+const NOTE_COLORS = ['#FFFFFF', '#FF1E27', '#FFFFFF', '#FF1E27'] as const
 const NOTE_TILT = [-1.5, 1, -0.8, 1.5] as const
 
 /**
- * "Cómo trabajo" (SRS v1.4), sobre la banda azul P3R: cuatro paneles de
+ * "Cómo trabajo" (SRS v1.4), sobre la banda negra: cuatro paneles de
  * esquinas cortadas en fila. Modelar amenazas → decidir y registrar en ADR →
  * implementar → bloquear en CI, y cada paso enlaza a dónde se ve en los casos.
  *
@@ -32,7 +32,7 @@ export function Process({ locale }: { locale: Locale }) {
         number="03"
         title={workProcess.heading[locale]}
         intro={workProcess.intro[locale]}
-        tone="acid"
+        tone="white"
       />
 
       <ol className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-4">

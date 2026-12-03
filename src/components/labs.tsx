@@ -18,7 +18,7 @@ export function Labs({ locale }: { locale: Locale }) {
         number="L"
         title={labsSection.heading[locale]}
         intro={labsSection.intro[locale]}
-        tone="cyan"
+        tone="white"
       />
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {writeups.map((writeup) => (
