@@ -143,8 +143,8 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
           ))}
         </ul>
 
-        <p className="p-type mt-5 text-xs text-ink-muted">{casesSection.labels.outcome[locale]}</p>
-        <p className="mt-1 text-base leading-relaxed text-ink">{item.outcome[locale]}</p>
+        <p className="p-type mt-5 text-xs text-ink-muted">{casesSection.labels.result[locale]}</p>
+        <p className="mt-1 text-base leading-relaxed text-ink">{item.star.result[locale]}</p>
 
         <ul aria-label={casesSection.labels.stack[locale]} className="mt-5 flex flex-wrap gap-2">
           {item.stack.map((tech, techIndex) => (

@@ -519,7 +519,7 @@ export const timeline = {
        *  - Rol formal confirmado por Luis (2026-11-19): Ingeniero de Software.
        *    Trabajo en equipo con Jhonatan confirmado. El panel tiene una sola
        *    cuenta creada: sin cifras de uso que publicar.
-       *  - rx-gmail-pdf: repo privado de rx-gmail-pdf, 75 de 75 commits
+       *  - rx-gmail-pdf: repo privado de rx-gmail-pdf, 80 de 80 commits
        *    de Luis. Pendiente de puesta en producción (decisión institucional).
        * Repos privados: no se enlazan.
        */
@@ -776,6 +776,28 @@ export interface CaseCheck {
 export const PROJECT_CATEGORIES = ['seguridad', 'desarrollo', 'pruebas'] as const
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number]
 
+/**
+ * STAR: Situación, Tarea, Acción y Resultado, más la lección aprendida.
+ *
+ * Reglas: solo hechos que ya están verificados en el caso (cifras con fuente,
+ * autoría medida en Git). Sobre el equipo, solo lo medible: tamaño y commits,
+ * nunca cómo se repartió el trabajo si no consta. La lección sale del
+ * `lessons.md` del repositorio y su fuente va en un comentario junto al caso.
+ * En casos de sistemas en producción, nada explotable.
+ */
+export interface CaseStar {
+  /** Contexto, problema u oportunidad, y por qué importaba. */
+  situation: Localized
+  /** Objetivo concreto y mi responsabilidad en el equipo. */
+  task: Localized
+  /** Pasos y decisiones clave, en primera persona. */
+  action: LocalizedList
+  /** Impacto con cifras que tengan fuente. */
+  result: Localized
+  /** Lección aprendida, del `lessons.md` del repositorio. */
+  lesson: Localized
+}
+
 export interface ProjectCase {
   slug: CaseSlug
   /** Una o varias categorías. */
@@ -787,12 +809,12 @@ export interface ProjectCase {
   summary: Localized
   /** Meta description de la página del caso: ≤155 caracteres (RF-112). */
   seoDescription: Localized
-  /** El problema, en una frase. */
-  problem: Localized
-  /** "Qué logra": el resultado, concreto y medible si hay cifra con fuente. */
-  outcome: Localized
-  /** "Qué construí": lo que hizo Luis, en una frase (bloque inicial del caso). */
-  built: Localized
+  /**
+   * El caso en formato STAR (decisión del dueño, 2026-12-03). La tarjeta de la
+   * home muestra solo el Resultado; la página del caso abre con las cuatro
+   * letras y la lección.
+   */
+  star: CaseStar
   stack: readonly string[]
   status: CaseStatus
   dataFlow: Localized
@@ -861,7 +883,12 @@ export const casesSection = {
     pruebas: { es: 'Pruebas', en: 'Testing' },
   } satisfies Record<ProjectCategory, Localized>,
   labels: {
-    problem: { es: 'Problema', en: 'Problem' } satisfies Localized,
+    starHeading: { es: 'El caso, paso a paso', en: 'The case, step by step' } satisfies Localized,
+    situation: { es: 'Situación', en: 'Situation' } satisfies Localized,
+    task: { es: 'Tarea', en: 'Task' } satisfies Localized,
+    action: { es: 'Acción', en: 'Action' } satisfies Localized,
+    result: { es: 'Resultado', en: 'Result' } satisfies Localized,
+    lesson: { es: 'Lección aprendida', en: 'Lesson learned' } satisfies Localized,
     stack: { es: 'Stack', en: 'Stack' } satisfies Localized,
     status: { es: 'Estado', en: 'Status' } satisfies Localized,
     statuses: {
@@ -884,14 +911,11 @@ export const casesSection = {
       en: 'From the outside in: each layer only talks to the next one.',
     } satisfies Localized,
     openItems: { es: 'Qué quedó abierto', en: 'What remains open' } satisfies Localized,
-    role: { es: 'Mi rol', en: 'My role' } satisfies Localized,
     privateRepo: {
       es: 'Repositorio privado de la institución: el código no se enlaza y los controles se describen sin detalles internos.',
       en: 'Private repository owned by the institution: the code is not linked and controls are described without internal details.',
     } satisfies Localized,
     readCase: { es: 'Ver el caso completo', en: 'Read the full case' } satisfies Localized,
-    outcome: { es: 'Qué logra', en: 'What it delivers' } satisfies Localized,
-    built: { es: 'Qué construí', en: 'What I built' } satisfies Localized,
     categories: { es: 'Categorías', en: 'Categories' } satisfies Localized,
     moreControls: {
       es: (n: number) => `Ver ${n} controles más`,
@@ -952,17 +976,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'SEG: sistema JML en Django con arquitectura hexagonal tras un WAF ModSecurity, 2.574 pruebas, mutación 97,8 % y auditoría ASVS nivel 2.',
       en: 'SEG: Django JML system with hexagonal architecture behind a ModSecurity WAF, 2,574 tests, 97.8% mutation score and an ASVS level 2 audit.',
     },
-    problem: {
-      es: 'Cuando RRHH registra un ingreso, un cambio o un retiro, TI tiene que crear, ajustar o revocar accesos sin perder ni duplicar tareas, aunque el sistema de tickets esté caído. Empresa ficticia (Andina Servicios S.A.S.) y datos ficticios.',
-      en: 'When HR records a joiner, a mover or a leaver, IT has to create, adjust or revoke access without losing or duplicating tasks, even when the ticketing system is down. Fictitious company (Andina Servicios S.A.S.) and fictitious data.',
-    },
-    outcome: {
-      es: 'Ingresos, cambios y retiros que generan sus tickets en GLPI, verificados con 2.574 pruebas y una auditoría de 39 hallazgos.',
-      en: 'Joiners, movers and leavers that create their GLPI tickets, verified with 2,574 tests and a 39-finding audit.',
-    },
-    built: {
-      es: 'Diseñé y construí el sistema completo: dominio hexagonal en Django, WAF en el borde, integración con GLPI por bandeja de salida y la auditoría con evidencia.',
-      en: 'Designed and built the whole system: hexagonal Django domain, WAF at the edge, GLPI integration through an outbox and the evidence-based audit.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo (auditoría funcional, 04/11/2026: "Una función nueva se mide con la carga").
+    star: {
+      situation: {
+        es: 'Cuando Recursos Humanos registra un ingreso, un cambio de cargo o un retiro, TI tiene que crear, ajustar o quitar accesos. Si una de esas tareas se pierde o se duplica, alguien puede quedarse sin acceso o, peor, conservarlo después de irse; y si el sistema de tickets está caído, todo se frena. El proyecto usa una empresa ficticia (Andina Servicios S.A.S.) y datos ficticios.',
+        en: 'When HR records a joiner, a role change or a leaver, IT has to create, adjust or remove access. If one of those tasks is lost or duplicated, someone can be left without access or, worse, keep it after leaving; and if the ticketing system is down, everything stops. The project uses a fictitious company (Andina Servicios S.A.S.) and fictitious data.',
+      },
+      task: {
+        es: 'Proyecto de la especialización, con un equipo académico de 5 personas. Lideré el diseño y la construcción. El objetivo: que cada novedad de personal generara sus tickets en GLPI sin pérdidas ni duplicados, y demostrar con evidencia que el sistema era seguro.',
+        en: 'Postgraduate project with an academic team of 5. I led the design and the build. The goal: every staff change had to create its GLPI tickets with nothing lost or duplicated, and the system had to be proven secure with evidence.',
+      },
+      action: {
+        es: [
+          'Separé las reglas del negocio del framework con arquitectura hexagonal, y tres contratos de import-linter en la CI impiden que se mezclen.',
+          'Puse un WAF (ModSecurity con OWASP CRS 4) como único servicio con puertos publicados; la aplicación, la base y GLPI viven en redes internas.',
+          'El inicio de sesión exige contraseña y un segundo factor (TOTP), y lo verifica el servidor: el navegador nunca habla con el proveedor de identidad.',
+          'Los tickets salen por una bandeja de salida (outbox) con reintentos e idempotencia: si GLPI cae, nada se pierde ni se duplica.',
+          'Probé la matriz de autorización celda por celda y audité el sistema requisito por requisito contra ASVS 4 nivel 2.',
+          'Escribí 206 de los 209 commits del repositorio.',
+        ],
+        en: [
+          'Kept the business rules apart from the framework with a hexagonal architecture, and three import-linter contracts in CI stop them from mixing.',
+          'Put a WAF (ModSecurity with OWASP CRS 4) as the only service with published ports; the app, the database and GLPI live on internal networks.',
+          'Sign-in requires a password and a second factor (TOTP), checked by the server: the browser never talks to the identity provider.',
+          'Tickets leave through an outbox with retries and idempotency: if GLPI goes down, nothing is lost or duplicated.',
+          'Tested the authorization matrix cell by cell and audited the system requirement by requirement against ASVS 4 level 2.',
+          'Wrote 206 of the 209 commits in the repository.',
+        ],
+      },
+      result: {
+        es: 'Cada ingreso, cambio o retiro genera sus tickets en GLPI. El sistema tiene 2.574 pruebas unitarias, un puntaje de mutación del 97,8 % en el dominio, y el dashboard responde en 786 ms (p95) con 20 usuarios simultáneos, por debajo del umbral de 2.000 ms. La auditoría propia encontró 39 hallazgos; quedan 17 abiertos, ninguno crítico ni alto.',
+        en: 'Every joiner, change or leaver creates its GLPI tickets. The system has 2,574 unit tests, a 97.8% mutation score in the domain, and the dashboard answers in 786 ms (p95) with 20 concurrent users, under the 2,000 ms threshold. The self-audit found 39 issues; 17 remain open, none critical or high.',
+      },
+      lesson: {
+        es: 'Que las pruebas pasen no significa que el requisito se cumpla: una función nueva pasó toda la suite y aun así superó el tiempo de respuesta exigido, y solo la prueba de carga lo mostró. La regla que quedó: cada función nueva se mide también con carga.',
+        en: 'Passing tests do not mean the requirement is met: a new feature passed the whole suite and still exceeded the required response time, and only the load test showed it. The rule that stuck: every new feature is also measured under load.',
+      },
     },
     stack: ['Python 3.12', 'Django 5.2 LTS', 'PostgreSQL 17', 'Docker Compose', 'BunkerWeb (ModSecurity, OWASP CRS 4)', 'Supabase Auth', 'GLPI 11'],
     status: 'repositorio',
@@ -1241,17 +1291,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'Sitio de una IPS en producción: panel con sesión obligatoria, PQRS con radicado no secuencial, límites de solicitudes, CSP estricta y gates en CI.',
       en: 'Healthcare provider website in production: session-gated panel, PQRS with non-sequential IDs, rate limits, strict CSP and CI gates.',
     },
-    problem: {
-      es: 'Una institución de salud necesita publicar información y recibir PQRS con datos personales (Ley 1581 de 2012) sin depender de un proveedor externo, con un panel que solo opere el personal autorizado.',
-      en: 'A healthcare institution needs to publish information and receive patient requests containing personal data (Colombian Law 1581 of 2012) without depending on an outside vendor, with a panel only authorized staff can operate.',
-    },
-    outcome: {
-      es: 'Sitio institucional y PQRS en producción para una IPS, sin depender de un proveedor externo.',
-      en: 'Institutional website and patient requests in production for a healthcare provider, with no outside vendor.',
-    },
-    built: {
-      es: 'Construí en equipo de 2 la autenticación del panel, las PQRS de punta a punta, las sedes y los gates de seguridad de la CI.',
-      en: 'Built, in a 2-person team, panel authentication, end-to-end patient requests, locations and the CI security gates.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo, L-001 ("No maneja información sensible" era una premisa, no un hecho).
+    star: {
+      situation: {
+        es: 'Una IPS (institución prestadora de servicios de salud) necesitaba un sitio propio para publicar su información y recibir PQRS (peticiones, quejas, reclamos y sugerencias) sin depender de un proveedor externo. Una PQRS asocia a una persona con un servicio de salud, así que son datos sensibles bajo la Ley 1581 de 2012.',
+        en: 'A healthcare provider needed its own website to publish information and receive PQRS (petitions, complaints, claims and suggestions) without depending on an outside vendor. A PQRS links a person to a health service, so it is sensitive data under Colombian Law 1581 of 2012.',
+      },
+      task: {
+        es: 'En un equipo de 2, me encargué de la autenticación del panel, las PQRS de punta a punta, las sedes, las cabeceras de seguridad, la retención de datos y los controles de seguridad de la CI. El objetivo: que solo el personal autorizado operara el panel y que las PQRS se trataran como datos de salud.',
+        en: 'In a team of 2, I owned the admin panel authentication, PQRS end to end, the locations, the security headers, data retention and the CI security gates. The goal: only authorized staff could operate the panel, and PQRS had to be handled as health data.',
+      },
+      action: {
+        es: [
+          'Puse un middleware que exige sesión válida en cualquier ruta del panel y de su API, y el rol solo lo puede fijar el servidor.',
+          'Hice que el límite de ingreso contara intentos fallidos y no peticiones, y añadí límite por IP y un campo trampa en los formularios públicos.',
+          'Diseñé las PQRS para no dejar rastro innecesario: radicado no predecible, páginas de error genéricas y logs sin el contenido de la solicitud.',
+          'Configuré cabeceras estrictas (CSP sin unsafe-inline y HTTPS forzado) y validación de origen en todo lo que modifica datos.',
+          'Monté los controles de la CI: una regla que rechaza SQL sin parametrizar, pruebas con cobertura, pnpm audit y gitleaks sobre todo el historial.',
+          'Escribí 37 de los 47 commits. La validación de adjuntos, los respaldos cifrados y la copia de las PQRS por correo son del otro integrante.',
+        ],
+        en: [
+          'Added a middleware that requires a valid session on every panel and panel API route, and only the server can set a role.',
+          'Made the sign-in limit count failed attempts instead of requests, and added a per-IP limit and a honeypot field to the public forms.',
+          'Designed PQRS to leave no unnecessary trace: a non-predictable filing number, generic error pages and logs without the request content.',
+          'Set strict headers (CSP without unsafe-inline and forced HTTPS) and origin checks on everything that changes data.',
+          'Built the CI gates: a rule that rejects non-parameterized SQL, tests with coverage, pnpm audit and gitleaks over the full history.',
+          'Wrote 37 of the 47 commits. Attachment validation, encrypted backups and the PQRS email copy belong to the other team member.',
+        ],
+      },
+      result: {
+        es: 'El sitio y las PQRS están en producción para la institución, sin depender de un proveedor externo. Antes de la entrega hicimos una auditoría propia, con un checklist ejecutable contra el entorno desplegado, y corregimos sus hallazgos. Queda abierta la política de retención de las PQRS, que se está definiendo con la institución.',
+        en: 'The website and PQRS are in production for the institution, with no outside vendor. Before delivery we ran our own audit, with an executable checklist against the deployed environment, and fixed its findings. The PQRS retention policy remains open and is being defined with the institution.',
+      },
+      lesson: {
+        es: 'El proyecto arrancó con la premisa de que el sitio no manejaba información sensible. Dejó de ser cierta cuando las PQRS pasaron a un backend propio: en salud, asociar a una persona con un servicio ya es dato sensible. Eso obligó a reclasificar los datos y a definir once controles obligatorios antes de producción. La regla que quedó: la premisa de "sin datos sensibles" se revisa cada vez que cambian los datos que entran al sistema.',
+        en: 'The project started from the premise that the site handled no sensitive information. That stopped being true when PQRS moved to our own backend: in healthcare, linking a person to a service is already sensitive data. It forced a reclassification of the data and eleven mandatory controls before production. The rule that stuck: a "no sensitive data" premise is reviewed every time the data entering the system changes.',
+      },
     },
     stack: ['Astro', 'TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'KV', 'Better Auth', 'Drizzle', 'Zod'],
     status: 'produccion',
@@ -1448,17 +1524,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'CareLink: plataforma clínica multi-tenant con cifrado AES-256-GCM por tenant, autorización revalidada en cada petición y registros firmados inmutables.',
       en: 'CareLink: multi-tenant clinical platform with per-tenant AES-256-GCM encryption, per-request authorization and immutable signed records.',
     },
-    problem: {
-      es: 'Varias instituciones de salud comparten una base de datos, y ningún registro clínico firmado puede editarse ni ningún especialista puede leer pacientes que no le corresponden.',
-      en: 'Several healthcare institutions share one database, and no signed clinical record may be edited and no specialist may read patients outside their care.',
-    },
-    outcome: {
-      es: 'Registros clínicos firmados que no se editan ni desde la base de datos, acceso de especialistas que se revoca en la petición siguiente y cifrado por institución.',
-      en: 'Signed clinical records that cannot be edited even from the database, specialist access revoked on the next request and per-institution encryption.',
-    },
-    built: {
-      es: 'Diseñé y construí el backend en Spring Boot, el esquema por institución y los controles de acceso y cifrado, con pruebas de integración contra PostgreSQL real.',
-      en: 'Designed and built the Spring Boot backend, the per-institution schema and the access and encryption controls, with integration tests against real PostgreSQL.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo, 2026-08-04 ("22 tests en verde sobre una aplicación que nunca arrancó").
+    star: {
+      situation: {
+        es: 'En una plataforma clínica que comparten varias instituciones de salud sobre la misma base de datos, un error de acceso expone historias clínicas de otra institución, y un registro firmado que se puede editar deja de ser confiable. Es una implementación de referencia, no un sistema en uso.',
+        en: 'On a clinical platform shared by several healthcare institutions over one database, an access mistake exposes another institution\'s medical records, and a signed record that can be edited is no longer trustworthy. It is a reference implementation, not a system in use.',
+      },
+      task: {
+        es: 'Proyecto personal, hecho solo (46 de 46 commits), desde la especificación hasta las dos auditorías. El objetivo: que ningún registro firmado se pudiera editar, ni siquiera desde la base de datos, y que cada especialista viera solo los pacientes que le corresponden.',
+        en: 'Personal project, built alone (46 of 46 commits), from the specification to both audits. The goal: no signed record could be edited, not even from the database, and each specialist could only see their own patients.',
+      },
+      action: {
+        es: [
+          'Puse la regla de inmutabilidad en la base de datos: un trigger de PostgreSQL rechaza la edición de un encuentro firmado aunque llegue por SQL directo.',
+          'Cifré la información de salud con AES-256-GCM y una clave derivada por institución, para que la clave de una no abra los datos de otra.',
+          'Revalido el permiso del especialista en cada petición contra el estado de la interconsulta: al cerrarla, pierde el acceso en la petición siguiente.',
+          'Suprimí los reportes de grupos con menos de 5 pacientes, para que nadie pueda ser reidentificado.',
+          'Hice la bitácora de auditoría de solo escritura: la base rechaza modificarla o borrarla.',
+          'Lo validé con pruebas de integración contra PostgreSQL real, Semgrep con reglas propias, gitleaks y dos auditorías.',
+        ],
+        en: [
+          'Put the immutability rule in the database: a PostgreSQL trigger rejects editing a signed encounter even through direct SQL.',
+          'Encrypted health data with AES-256-GCM and a key derived per institution, so one institution\'s key cannot open another\'s data.',
+          'Re-check the specialist\'s permission on every request against the referral status: once it is closed, access is gone on the next request.',
+          'Suppressed reports for groups of fewer than 5 patients, so no one can be re-identified.',
+          'Made the audit log append-only: the database rejects changing or deleting it.',
+          'Validated it with integration tests against a real PostgreSQL, Semgrep with custom rules, gitleaks and two audits.',
+        ],
+      },
+      result: {
+        es: 'Los registros firmados no se pueden editar ni desde la base de datos, el acceso de un especialista se revoca en la petición siguiente y cada institución tiene su propia clave. La segunda auditoría, una batería manual de autorización (IDOR, cambio de rol, JWT y límite de intentos), encontró un hallazgo de severidad alta, que quedó corregido.',
+        en: 'Signed records cannot be edited even from the database, a specialist\'s access is revoked on the next request and each institution has its own key. The second audit, a manual authorization battery (IDOR, role bypass, JWT and attempt limits), found one high-severity issue, which was fixed.',
+      },
+      lesson: {
+        es: 'Tenía 22 pruebas en verde y la aplicación ni siquiera arrancaba: ninguna prueba cargaba el sistema completo, así que una pieza sin implementar pasó desapercibida. Añadí una prueba que solo arranca la aplicación y falla si algo no conecta. La regla que quedó: esa prueba va primero, porque es la que convierte "las pruebas pasan" en "el sistema funciona".',
+        en: 'I had 22 green tests and the application would not even start: no test loaded the full system, so a missing piece went unnoticed. I added a test that only starts the application and fails if anything is not wired. The rule that stuck: that test goes first, because it is what turns "the tests pass" into "the system works".',
+      },
     },
     stack: ['Java', 'Spring Boot', 'PostgreSQL 16', 'React 18', 'Vite', 'Docker', 'Flyway'],
     status: 'repositorio',
@@ -1664,17 +1766,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'ElevaForge: sitio en producción con Row Level Security deny-by-default, sesión firmada con HMAC y acceso a datos solo desde el servidor.',
       en: 'ElevaForge: production site with deny-by-default Row Level Security, an HMAC-signed session and server-only data access.',
     },
-    problem: {
-      es: 'El equipo edita el contenido del sitio desde un panel, y ni ese panel ni la clave pública que viaja al navegador deben convertirse en la vía de acceso a los datos de clientes potenciales.',
-      en: 'The team edits the site content from a panel, and neither that panel nor the public key shipped to the browser may become the way into prospective clients’ data.',
-    },
-    outcome: {
-      es: 'Sitio en producción que el equipo edita desde su propio panel, sin que la clave pública del navegador habilite ninguna consulta.',
-      en: 'Production site the team edits from its own panel, with the browser public key enabling no query.',
-    },
-    built: {
-      es: 'Construí el sitio y el panel multi-cuenta, dirigí la migración de Angular a Next.js 14 y diseñé la autorización deny-by-default.',
-      en: 'Built the site and the multi-account panel, led the migration from Angular to Next.js 14 and designed deny-by-default authorization.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo ("supabase-migrations.sql no existía pese a que el README lo referenciaba").
+    star: {
+      situation: {
+        es: 'ElevaForge, el estudio de software que cofundé, necesitaba que su equipo editara el contenido del sitio desde un panel propio. Ni ese panel ni la clave pública que viaja al navegador podían convertirse en una puerta de entrada a los datos de los clientes potenciales que llegan por el formulario de contacto.',
+        en: 'ElevaForge, the software studio I co-founded, needed its team to edit the site content from its own panel. Neither that panel nor the public key that travels to the browser could become a way into the data of the potential clients who write through the contact form.',
+      },
+      task: {
+        es: 'Como cofundador y CTO, en un equipo de 3, me encargué de la arquitectura y la seguridad: migrar el sitio de Angular a Next.js 14, construir el panel multi-cuenta y diseñar la autorización.',
+        en: 'As co-founder and CTO, in a team of 3, I owned architecture and security: migrating the site from Angular to Next.js 14, building the multi-account panel and designing authorization.',
+      },
+      action: {
+        es: [
+          'Dirigí la migración del sitio de Angular a Next.js 14 y construí el panel de administración multi-cuenta.',
+          'Diseñé la autorización deny-by-default (todo cerrado salvo lo concedido): Row Level Security activa y sin políticas para usuarios anónimos ni autenticados; todo acceso a datos pasa por el servidor.',
+          'Hice la sesión del panel con firma HMAC y una semilla propia, y comparaciones de credenciales en tiempo constante.',
+          'Limité las peticiones por IP con la IP que entrega la plataforma, no la que declara el cliente, y validé el origen en todo lo que modifica datos.',
+          'Configuré la CI: gitleaks, lint, typecheck, pruebas, build y e2e con Playwright.',
+          'Escribí 99 de los 114 commits.',
+        ],
+        en: [
+          'Led the site migration from Angular to Next.js 14 and built the multi-account admin panel.',
+          'Designed deny-by-default authorization (everything closed unless granted): Row Level Security on and no policies for anonymous or authenticated users; all data access goes through the server.',
+          'Built the panel session with an HMAC signature and its own seed, and constant-time credential comparisons.',
+          'Rate-limited requests per IP using the IP the platform provides, not the one the client claims, and checked the origin on everything that changes data.',
+          'Set up CI: gitleaks, lint, typecheck, tests, build and Playwright e2e.',
+          'Wrote 99 of the 114 commits.',
+        ],
+      },
+      result: {
+        es: 'El sitio está en producción y el equipo lo edita desde su propio panel. Una prueba contra el proyecto real de Supabase con la clave pública (TC-06, 2026-07-22) confirmó que esa clave no permite leer ningún dato: los contactos devuelven una lista vacía y el resto, permiso denegado.',
+        en: 'The site is in production and the team edits it from its own panel. A test against the real Supabase project with the public key (TC-06, 2026-07-22) confirmed that key cannot read any data: contacts return an empty list and everything else, permission denied.',
+      },
+      lesson: {
+        es: 'La documentación no es evidencia: el README pedía ejecutar un archivo de migraciones que nunca existió en el repositorio, así que no había una fuente versionada del esquema ni de sus permisos, y por eso esos permisos no se podían verificar. Lo creé y el esquema quedó versionado junto al código.',
+        en: 'Documentation is not evidence: the README asked to run a migrations file that never existed in the repository, so there was no versioned source for the schema or its permissions, and those permissions could not be verified. I created it and the schema is now versioned with the code.',
+      },
     },
     stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Upstash', 'Vercel'],
     status: 'produccion',
@@ -1857,7 +1985,7 @@ export const projectCases: readonly ProjectCase[] = [
   {
     /*
      * Fuente: repo PRIVADO de rx-gmail-pdf (no se enlaza), revisado el
-     * 2026-11-19. Autoría: 75 de 75 commits de Luis. STRIDE: docs/SRS.md §7.
+     * 2026-11-19 (autoría re-medida el 2026-12-03). Autoría: 80 de 80 commits de Luis. STRIDE: docs/SRS.md §7.
      * Estado: el SRS v2.8 dice que un pendiente institucional (R-10) bloquea
      * solo la puesta en producción. Luis confirma la puesta en producción para
      * el 2026-11-20: cambiar `status` a 'produccion' cuando esté corriendo, no
@@ -1877,17 +2005,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'Herramienta que pasa radiografías del correo a PDF sin recodificar: OAuth de solo lectura, DKIM y DMARC, validación de imágenes y SHA-256.',
       en: 'Tool that turns emailed X-rays into PDF without re-encoding: read-only OAuth, DKIM and DMARC checks, image validation and SHA-256.',
     },
-    problem: {
-      es: 'Facturación necesita como soporte las radiografías que llegan por correo, y buscarlas a mano dejaba servicios sin facturar. Son datos de salud (Ley 1581 de 2012): la herramienta no puede alterar la imagen ni exponer el nombre del paciente.',
-      en: 'Billing needs the X-rays that arrive by email as supporting documents, and finding them by hand left services unbilled. They are health data (Colombian Law 1581 of 2012): the tool cannot alter the image or expose the patient name.',
-    },
-    outcome: {
-      es: 'Cada radiografía que llega por correo queda en un PDF idéntico al original, lista para facturar, sin búsquedas manuales.',
-      en: 'Every X-ray that arrives by email ends up in a PDF identical to the original, ready for billing, with no manual searching.',
-    },
-    built: {
-      es: 'Construí solo la herramienta completa: especificación con modelo de amenazas, código, pruebas y runbook.',
-      en: 'Built the whole tool on my own: specification with a threat model, code, tests and runbook.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo privado, 2026-11-03 ("Mejorar" una radiografía es alterarla).
+    star: {
+      situation: {
+        es: 'En la misma IPS, el área de facturación necesita como soporte las radiografías que llegan por correo, y buscarlas a mano dejaba servicios sin facturar. Son imágenes de salud (Ley 1581 de 2012): la herramienta no podía alterar la imagen ni exponer el nombre del paciente.',
+        en: 'At the same healthcare provider, billing needs the X-rays that arrive by email as supporting documents, and finding them by hand left services unbilled. They are health images (Law 1581 of 2012): the tool could not alter the image or expose the patient\'s name.',
+      },
+      task: {
+        es: 'Lo hice solo (80 de 80 commits): especificación con modelo de amenazas, código, pruebas y manual de operación. El objetivo: que cada radiografía quedara en un PDF idéntico al original, lista para facturar, sin intervención manual.',
+        en: 'Built alone (80 of 80 commits): specification with a threat model, code, tests and an operations runbook. The goal: every X-ray had to end up in a PDF identical to the original, ready for billing, with no manual steps.',
+      },
+      action: {
+        es: [
+          'Acepto solo correos con autenticidad comprobada: el primer veredicto del servidor de correo, con DMARC y DKIM del dominio del remitente.',
+          'Valido cada imagen con límites de tamaño y de píxeles antes de procesarla.',
+          'Convierto sin recodificar: el PDF incrusta los bytes originales del JPEG, y comparo el SHA-256 de la imagen extraída con el del original.',
+          'Guardé los secretos en el almacén de credenciales del sistema operativo, y los avisos y logs nunca muestran datos del paciente.',
+          'Separé los entornos de producción y de prueba: el desarrollo no tiene acceso a radiografías reales.',
+          'La CI exige cobertura de ramas del 85 % global y del 100 % en los módulos de saneamiento y autenticidad.',
+        ],
+        en: [
+          'Only accept emails with proven authenticity: the mail server\'s first verdict, with DMARC and DKIM from the sender\'s domain.',
+          'Validate every image with size and pixel limits before processing it.',
+          'Convert without re-encoding: the PDF embeds the original JPEG bytes, and I compare the SHA-256 of the extracted image with the original.',
+          'Kept secrets in the operating system credential store, and notifications and logs never show patient data.',
+          'Separated production and test environments: development has no access to real X-rays.',
+          'CI requires 85% overall branch coverage and 100% in the sanitizing and authenticity modules.',
+        ],
+      },
+      result: {
+        es: 'Cada radiografía que llega por correo queda en un PDF idéntico al original, lista para facturar, sin búsquedas manuales. La herramienta está lista; la puesta en producción depende de un pendiente de la institución.',
+        en: 'Every X-ray that arrives by email ends up in a PDF identical to the original, ready for billing, with no manual searching. The tool is ready; going live depends on a pending item on the institution\'s side.',
+      },
+      lesson: {
+        es: '"Mejorar" una radiografía es alterarla. Ante la idea de subir la calidad de la imagen, la decisión fue no tocarla: en una imagen diagnóstica, la fidelidad se demuestra con un hash de los bytes, no a simple vista.',
+        en: '"Improving" an X-ray is altering it. Faced with the idea of enhancing image quality, the decision was not to touch it: in a diagnostic image, fidelity is proven with a hash of the bytes, not by eye.',
+      },
     },
     stack: ['Python', 'Gmail API', 'OAuth 2.0', 'img2pdf', 'Pillow', 'SQLite', 'Windows'],
     status: 'preproduccion',
@@ -2051,8 +2205,8 @@ export const projectCases: readonly ProjectCase[] = [
       },
     ],
     role: {
-      es: 'Solo (75 de 75 commits): especificación con modelo de amenazas STRIDE y 13 ADR, código, pruebas y runbook de operación.',
-      en: 'Solo (75 of 75 commits): specification with a STRIDE threat model and 13 ADRs, code, tests and operations runbook.',
+      es: 'Solo (80 de 80 commits): especificación con modelo de amenazas STRIDE y 13 ADR, código, pruebas y runbook de operación.',
+      en: 'Solo (80 of 80 commits): specification with a STRIDE threat model and 13 ADRs, code, tests and operations runbook.',
     },
     links: [],
   },
@@ -2071,17 +2225,43 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'Tributary: facturación electrónica multirrégimen con inmutabilidad fiscal en PostgreSQL, crypto-shredding, threat model STRIDE y 13 controles verificados.',
       en: 'Tributary: multi-regime e-invoicing with fiscal immutability in PostgreSQL, crypto-shredding, a STRIDE threat model and 13 verified controls.',
     },
-    problem: {
-      es: 'Una venta transfronteriza se emite bajo tres regímenes fiscales incompatibles, y un registro emitido no puede alterarse sin que se detecte ni duplicarse por una respuesta perdida. Implementación de referencia, no certificada para producción.',
-      en: 'One cross-border sale is issued under three incompatible fiscal regimes, and an issued record cannot be altered undetected or duplicated by a lost response. Reference implementation, not certified for production.',
-    },
-    outcome: {
-      es: 'Una venta, tres regímenes fiscales: registros inmutables con una cadena de hashes verificable y 13 controles con criterio binario.',
-      en: 'One sale, three fiscal regimes: immutable records with a verifiable hash chain and 13 controls with a binary criterion.',
-    },
-    built: {
-      es: 'Diseñé y construí el motor, los adaptadores por país y su verificación: Testcontainers, reglas de Semgrep probadas contra fixtures y 4 gates en CI.',
-      en: 'Designed and built the engine, the per-country adapters and their verification: Testcontainers, Semgrep rules proven against fixtures and 4 CI gates.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de tasks/lessons.md del repo, L-004 (Una regla que nunca se vio fallar no prueba nada).
+    star: {
+      situation: {
+        es: 'Una venta entre países puede tener que emitirse bajo tres regímenes fiscales distintos. Un documento fiscal emitido no puede alterarse sin que se note, y si se pierde la respuesta de la autoridad, reintentar puede duplicar un documento legal. Es una implementación de referencia, no certificada para producción.',
+        en: 'A cross-border sale may have to be issued under three different tax regimes. An issued tax document cannot be altered without it showing, and if the authority\'s response is lost, retrying can duplicate a legal document. It is a reference implementation, not certified for production.',
+      },
+      task: {
+        es: 'Lo hice solo (80 de 80 commits): especificación, dominio, adaptadores por país, verificación y CI. El objetivo: emitir una venta en los tres regímenes con registros inmutables y verificables.',
+        en: 'Built alone (80 of 80 commits): specification, domain, per-country adapters, verification and CI. The goal: issue one sale under the three regimes with immutable, verifiable records.',
+      },
+      action: {
+        es: [
+          'Hice de la inmutabilidad una garantía de la base de datos: triggers y permisos revocados impiden modificar o borrar un registro, incluso con credenciales válidas. Una corrección es una fila nueva.',
+          'Encadené los registros con hashes y escribí un verificador que señala el registro exacto donde la cadena se rompe.',
+          'Ante una respuesta perdida, el sistema consulta el estado real antes de reintentar, con una clave de idempotencia determinista.',
+          'Endurecí el procesamiento de XML en una única fábrica de parsers, y ArchUnit impide crearlos en otro lugar.',
+          'Usé crypto-shredding: borrar los datos personales destruye su clave y deja intacto el registro fiscal.',
+          'Monté 4 controles independientes en la CI: pruebas, Semgrep con reglas propias, Trivy y gitleaks.',
+        ],
+        en: [
+          'Made immutability a database guarantee: triggers and revoked permissions stop anyone from changing or deleting a record, even with valid credentials. A correction is a new row.',
+          'Chained the records with hashes and wrote a verifier that points to the exact record where the chain breaks.',
+          'When a response is lost, the system checks the real status before retrying, with a deterministic idempotency key.',
+          'Hardened XML processing in a single parser factory, and ArchUnit prevents creating parsers anywhere else.',
+          'Used crypto-shredding: deleting personal data destroys its key and leaves the tax record intact.',
+          'Set up 4 independent CI gates: tests, Semgrep with custom rules, Trivy and gitleaks.',
+        ],
+      },
+      result: {
+        es: 'Una misma venta se emite en los tres regímenes con registros inmutables y una cadena de hashes verificable. Cada uno de los 13 controles de seguridad tiene una prueba con criterio binario de aprobado o fallado, y el proyecto completo se levanta con Docker Compose en menos de 3 minutos.',
+        en: 'One sale is issued under the three regimes with immutable records and a verifiable hash chain. Each of the 13 security controls has a test with a binary pass or fail criterion, and the whole project starts with Docker Compose in under 3 minutes.',
+      },
+      lesson: {
+        es: 'Una regla de detección que nunca se vio fallar no prueba nada: puede pasar en verde sobre código vulnerable y dar una confianza falsa. Por eso cada regla de Semgrep se prueba primero contra casos vulnerables a propósito, y la CI verifica que los detecte.',
+        en: 'A detection rule you have never seen fail proves nothing: it can pass green on vulnerable code and give false confidence. That is why every Semgrep rule is first tested against deliberately vulnerable cases, and CI checks that it catches them.',
+      },
     },
     stack: ['Java 21', 'Spring Boot', 'PostgreSQL 16', 'Flyway', 'React 19', 'Testcontainers', 'Docker'],
     status: 'repositorio',
@@ -2325,17 +2505,41 @@ export const projectCases: readonly ProjectCase[] = [
       es: 'KOA: precios recalculados en el servidor y defensa contra automatización con Turnstile, confirmación por correo y límite de solicitudes por IP.',
       en: 'KOA: server-side price recalculation and anti-automation defense with Turnstile, email confirmation and per-IP rate limiting.',
     },
-    problem: {
-      es: 'Un formulario público y un checkout son lo primero que encuentran los bots y quien manipula peticiones: la lista de espera tiene que medir interés real y el total de la compra no puede salir del navegador.',
-      en: 'A public form and a checkout are the first things bots and request tamperers find: the waitlist has to measure real interest and the purchase total cannot come from the browser.',
-    },
-    outcome: {
-      es: 'Demo de lanzamiento y tienda: el precio siempre sale del servidor y la lista de espera solo cuenta correos confirmados.',
-      en: 'Launch demo and store: the price always comes from the server and the waitlist only counts confirmed addresses.',
-    },
-    built: {
-      es: 'Construí la landing y la tienda con sus controles de abuso y de lógica de negocio.',
-      en: 'Built the landing page and the store with their abuse and business logic controls.',
+    // STAR (2026-12-03). Mismos hechos ya verificados del caso; la lección
+    // sale de lessons.md de koa-store, 2026-07-29 (INCIDENTE: sqlmap contra un endpoint con efectos reales).
+    star: {
+      situation: {
+        es: 'Un formulario público y un checkout son lo primero que atacan los bots y quien manipula peticiones. En una landing de lista de espera y una tienda de demostración, la lista tenía que medir interés real y el total de una compra no podía venir del navegador.',
+        en: 'A public form and a checkout are the first things bots and request tamperers go after. On a waitlist landing page and a demo store, the waitlist had to measure real interest and a purchase total could not come from the browser.',
+      },
+      task: {
+        es: 'Lo hice solo, en dos repositorios (17 commits en la landing y 6 en la tienda). El objetivo: construir la landing y la tienda con sus controles contra el abuso y contra la manipulación de precios.',
+        en: 'Built alone, across two repositories (17 commits on the landing page and 6 on the store). The goal: build the landing page and the store with their controls against abuse and price tampering.',
+      },
+      action: {
+        es: [
+          'Recalculo los precios en el servidor desde el catálogo: un precio o un subtotal enviado por el navegador se ignora.',
+          'Dejé el checkout simulado y sin campos de tarjeta, para no custodiar datos de pago.',
+          'Verifico Turnstile en el servidor y puse un límite de solicitudes por IP, guardando la IP como hash.',
+          'Exigí confirmación por correo: una dirección solo cuenta cuando su dueño abre el enlace.',
+          'Configuré la CI con CodeQL, auditoría de dependencias, gitleaks y Lighthouse CI.',
+        ],
+        en: [
+          'Recalculate prices on the server from the catalog: a price or subtotal sent by the browser is ignored.',
+          'Kept checkout simulated and without card fields, so there is no payment data to hold.',
+          'Verify Turnstile on the server and added a per-IP request limit, storing the IP as a hash.',
+          'Required email confirmation: an address only counts once its owner opens the link.',
+          'Set up CI with CodeQL, dependency auditing, gitleaks and Lighthouse CI.',
+        ],
+      },
+      result: {
+        es: 'El precio siempre sale del servidor y la lista de espera solo cuenta correos confirmados. Las pruebas lo comprueban: el carrito ignora un precio inyectado, el sexto intento en 10 minutos desde la misma IP recibe un 429 y un envío con el campo trampa lleno no se guarda.',
+        en: 'The price always comes from the server and the waitlist only counts confirmed emails. The tests prove it: the cart ignores an injected price, the sixth attempt in 10 minutes from the same IP gets a 429, and a submission with the honeypot filled in is not stored.',
+      },
+      lesson: {
+        es: 'Una prueba de seguridad contra un sistema con efectos reales tiene costos reales: un sqlmap contra el formulario de la tienda, con la configuración real cargada, envió unos 200 correos de prueba a una bandeja real. Limpié los datos y repetí la prueba contra una base local sin envío de correo. La regla que quedó: antes de cualquier prueba automatizada masiva, primero se neutralizan los efectos reales (correo, base de datos, pagos).',
+        en: 'A security test against a system with real side effects has real costs: a sqlmap run against the store form, with the real configuration loaded, sent about 200 test emails to a real inbox. I cleaned up the data and reran the test against a local database with email disabled. The rule that stuck: before any mass automated test, real side effects (email, database, payments) are neutralized first.',
+      },
     },
     stack: ['Astro', 'React', 'TypeScript', 'Neon Postgres', 'Upstash', 'Turnstile', 'Resend', 'Vercel'],
     status: 'demo',

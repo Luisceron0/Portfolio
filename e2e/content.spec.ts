@@ -296,7 +296,7 @@ test.describe('RF-102 / RF-111 — proyectos y filtros (portafolio v2)', () => {
       const article = page.locator(`article[aria-labelledby="caso-${item.slug}"]`)
       await expect(article, `falta la tarjeta de ${CASE_NAMES[item.slug]}`).toBeVisible()
       await expect(article.getByRole('heading', { name: CASE_NAMES[item.slug] })).toBeVisible()
-      await expect(article).toContainText(item.outcome.es)
+      await expect(article).toContainText(item.star.result.es)
       await expect(article.getByText(casesSection.labels.statuses[item.status].es).first()).toBeVisible()
       for (const category of item.categories) {
         await expect(
