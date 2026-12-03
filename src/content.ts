@@ -285,8 +285,8 @@ export const hero = {
    * entre en 375x667. Si alargas esto, ese test falla. Es intencionado.
    */
   pitch: {
-    es: 'Diseño aplicaciones web con la seguridad decidida desde la arquitectura, no añadida al final.',
-    en: 'I design web applications with security decided at the architecture stage, not added at the end.',
+    es: 'Ingeniero de software enfocado en seguridad: hago aplicaciones que protegen los datos de las personas desde la base.',
+    en: 'Software engineer focused on security: I build applications that protect people\'s data from the ground up.',
   } satisfies Localized,
   /**
    * Línea de apoyo: el desarrollo como evidencia de la seguridad. Nombra solo
@@ -353,6 +353,10 @@ export const profile = {
    * sin pronombre ("Review…", "Design…"). Sustituye a la decisión anterior de un
    * texto impersonal: no la reviertas sin hablar con el dueño.
    *
+   * TONO (2026-12-03): claridad sobre promesas. Qué hago, cómo y en qué se
+   * sostienen los resultados, sin cifras del momento (van a mejorar). Al
+   * visitante se le habla en forma impersonal, ni tú ni usted.
+   *
    * Es una adaptación del "Perfil" del CV (cv/*.yaml): mismos hechos, sin
    * añadir ninguno. Si cambian los HECHOS de uno, se revisa el otro.
    *
@@ -361,14 +365,16 @@ export const profile = {
    */
   summary: {
     es: [
-      'Ingeniero de software con más de 3 años construyendo y manteniendo sistemas para salud, comercio y sector público, enfocado en seguridad de aplicaciones.',
-      'Reviso arquitecturas y flujos de datos con modelado de amenazas, diseño controles de acceso (RBAC, Row Level Security deny-by-default), aplico criptografía (AES-256-GCM por tenant, gestión de secretos) e integro SAST y SCA como gates bloqueantes en CI en los proyectos que lo requieren (CodeQL, Semgrep, audit-ci).',
-      'Cursando la Especialización en Gerencia de Proyectos en Seguridad de la Información. Inglés C1.',
+      'Ingeniero de software. Desde 2023 desarrollo y mantengo sistemas web para salud, comercio y sector público, y en cada uno me encargo de la seguridad: cómo se protegen los datos y quién puede acceder a qué.',
+      'El trabajo empieza antes del código: se listan los datos sensibles, por dónde viajan y quién podría abusar del sistema. Con eso se decide dónde va cada control (base de datos, servidor o consulta) y se deja escrito el porqué. Después, la integración continua revisa cada cambio y lo detiene si encuentra código o dependencias con fallas conocidas.',
+      'Cada resultado se sostiene en evidencia que se puede revisar: pruebas automatizadas, pruebas contra el sistema en ejecución y auditorías propias que documentan también lo que sigue abierto. Los casos enlazan esa evidencia cuando el repositorio es público.',
+      'En curso: Especialización en Gerencia de Proyectos en Seguridad de la Información. Inglés C1.',
     ],
     en: [
-      'Software engineer with more than 3 years building and maintaining systems for healthcare, commerce and the public sector, focused on application security.',
-      'Review architectures and data flows with threat modeling, design access controls (RBAC, deny-by-default Row Level Security), apply cryptography (per-tenant AES-256-GCM, secrets management) and integrate SAST and SCA as blocking CI gates in the projects that need them (CodeQL, Semgrep, audit-ci).',
-      'Pursuing a Postgraduate Specialization in Information Security Project Management. English C1.',
+      'Software engineer. Since 2023 I have been building and maintaining web systems for healthcare, commerce and the public sector, and on each one I own security: how data is protected and who can access what.',
+      'The work starts before the code: list the sensitive data, where it travels and who could abuse the system. That decides where each control goes (database, server or query), and the reasoning gets written down. Then continuous integration checks every change and stops it if it finds code or dependencies with known flaws.',
+      'Every result rests on evidence that can be reviewed: automated tests, tests against the running system and self-audits that also document what is still open. The cases link that evidence when the repository is public.',
+      'In progress: Postgraduate Specialization in Information Security Project Management. English C1.',
     ],
   } satisfies LocalizedList,
 } as const
@@ -386,8 +392,8 @@ export const pillars = {
       id: 'seguridad-aplicaciones',
       title: { es: 'Seguridad de aplicaciones', en: 'Application security' },
       lead: {
-        es: 'Qué puede fallar, quién puede abusar y qué control lo detiene.',
-        en: 'What can fail, who can abuse it and which control stops it.',
+        es: 'Identificar qué puede fallar y quién podría abusar, y comprobarlo con pruebas de ataque reales.',
+        en: 'Find what can fail and who could abuse it, and check it with real attack tests.',
       },
       points: [
         {
@@ -421,8 +427,8 @@ export const pillars = {
       id: 'arquitectura-segura',
       title: { es: 'Arquitectura segura', en: 'Secure architecture' },
       lead: {
-        es: 'Cada control en la capa donde ningún camino de acceso lo salta por accidente.',
-        en: 'Each control at the layer where no access path skips it by accident.',
+        es: 'Cada control en la capa más baja posible, para que ningún camino lo salte por accidente.',
+        en: 'Each control at the lowest possible layer, so no path skips it by accident.',
       },
       points: [
         {
@@ -463,8 +469,8 @@ export const pillars = {
       id: 'ingenieria-full-stack',
       title: { es: 'Ingeniería full-stack', en: 'Full-stack engineering' },
       lead: {
-        es: 'Construyo el software que aseguro, del modelo de datos al despliegue.',
-        en: 'I build the software I secure, from the data model to deployment.',
+        es: 'Construir el sistema completo permite decidir la seguridad en cada capa, no solo revisarla al final.',
+        en: 'Building the whole system makes it possible to decide security at every layer, not just review it at the end.',
       },
       points: [
         { label: { es: 'Java · Spring Boot', en: 'Java · Spring Boot' }, cases: ['carelink', 'tributary'] },
@@ -2756,8 +2762,8 @@ export interface ProcessStep {
 export const workProcess = {
   heading: { es: 'Cómo trabajo', en: 'How I work' } satisfies Localized,
   intro: {
-    es: 'El mismo proceso en cada proyecto, de la amenaza al gate que la vigila.',
-    en: 'The same process on every project, from the threat to the gate that watches it.',
+    es: 'Un control que no se puede verificar no cuenta. Por eso el proceso es el mismo en cada proyecto: entender los riesgos, decidir y documentar, implementar en la capa correcta y automatizar la verificación.',
+    en: 'A control that cannot be verified does not count. That is why the process is the same on every project: understand the risks, decide and document, implement at the right layer and automate the checks.',
   } satisfies Localized,
   evidenceLabel: { es: 'Se ve en', en: 'Seen in' } satisfies Localized,
   steps: [
@@ -2765,8 +2771,8 @@ export const workProcess = {
       id: 'modelar',
       title: { es: 'Modelar amenazas', en: 'Model threats' },
       text: {
-        es: 'Activos, flujos de datos y amenazas antes de escribir código: qué puede fallar y quién puede abusar.',
-        en: 'Assets, data flows and threats before writing code: what can fail and who can abuse it.',
+        es: 'Se listan los datos a proteger, por dónde viajan y quién podría abusar del sistema. Sale una lista de amenazas, cada una con el control que la responde.',
+        en: 'List the data to protect, where it travels and who could abuse the system. The result is a list of threats, each with the control that answers it.',
       },
       evidence: [
         doc('tributary', 'docs/SRS-tributary.md', { es: 'Tributary, SRS §7', en: 'Tributary, SRS §7' }, '7-threat-model'),
@@ -2777,8 +2783,8 @@ export const workProcess = {
       id: 'decidir',
       title: { es: 'Decidir y registrar en un ADR', en: 'Decide and record it in an ADR' },
       text: {
-        es: 'Cada decisión con su porqué y sus alternativas descartadas, versionada junto al código.',
-        en: 'Every decision with its rationale and discarded alternatives, versioned next to the code.',
+        es: 'Cada decisión importante se escribe: qué se eligió, por qué y qué se descartó. Así el razonamiento se puede revisar meses después.',
+        en: 'Every important decision is written down: what was chosen, why and what was discarded. That way the reasoning can be reviewed months later.',
       },
       evidence: [
         code('tributary', 'docs/adr/README.md'),
@@ -2789,8 +2795,8 @@ export const workProcess = {
       id: 'implementar',
       title: { es: 'Implementar', en: 'Implement' },
       text: {
-        es: 'El control en la capa donde ningún camino de acceso lo salta por accidente: la base de datos, el servidor, la propia consulta.',
-        en: 'The control at the layer no access path skips by accident: the database, the server, the query itself.',
+        es: 'Cada control va en la capa donde no se puede esquivar. Una regla que solo vive en la interfaz se salta con una petición directa; en la base de datos, no.',
+        en: 'Each control goes at the layer where it cannot be bypassed. A rule that only lives in the interface is skipped with a direct request; in the database, it is not.',
       },
       evidence: [
         code('carelink', 'services/identity-service/src/main/resources/db/tenant/tenant_template.sql', 'L127-L140'),
@@ -2801,8 +2807,8 @@ export const workProcess = {
       id: 'bloquear',
       title: { es: 'Bloquear en CI', en: 'Block in CI' },
       text: {
-        es: 'SAST, revisión de dependencias y escaneo de secretos como gates: un hallazgo detiene la integración.',
-        en: 'SAST, dependency review and secret scanning as gates: a finding stops the integration.',
+        es: 'Cada cambio pasa por análisis de código, revisión de dependencias y búsqueda de secretos. Si algo falla, el cambio no se integra.',
+        en: 'Every change goes through code analysis, dependency review and secret scanning. If anything fails, the change is not merged.',
       },
       evidence: [
         code('tributary', '.github/workflows/ci.yml', 'L17-L90'),
@@ -2993,8 +2999,8 @@ export const education = {
 export const cv = {
   heading: { es: 'Descarga mi CV', en: 'Download my CV' } satisfies Localized,
   intro: {
-    es: 'El mismo contenido de esta página, en un PDF que puedes guardar o reenviar.',
-    en: 'The same content as this page, in a PDF you can save or forward.',
+    es: 'El mismo contenido de esta página, en PDF, para guardar o reenviar.',
+    en: 'The same content as this page, as a PDF to save or forward.',
   } satisfies Localized,
   /** RF-103: los dos idiomas etiquetados de forma explícita, sin autodetección. */
   downloads: [
@@ -3020,8 +3026,8 @@ export const cv = {
 export const contact = {
   heading: { es: 'Contacto', en: 'Contact' } satisfies Localized,
   intro: {
-    es: 'Escríbame para contarme qué necesita; le responderé a la brevedad. No se almacenan datos: el mensaje llega directamente a mi correo.',
-    en: 'Write to me about your project or enquiry; I will reply promptly. No data is stored: the message is delivered directly to my inbox.',
+    es: 'Un mensaje por este formulario llega directamente al correo. El sitio no almacena ningún dato.',
+    en: 'A message sent through this form goes straight to the inbox. The site stores no data.',
   } satisfies Localized,
   labels: {
     name: { es: 'Nombre', en: 'Name' } satisfies Localized,
@@ -3046,8 +3052,8 @@ export const contact = {
       en: 'Verifying that this is not a robot. The button will activate once the check completes.',
     } satisfies Localized,
     unavailable: {
-      es: 'La verificación antifraude no está disponible en este momento, por lo que el formulario permanece deshabilitado. Contácteme por GitHub mientras tanto.',
-      en: 'The anti-fraud check is currently unavailable, so the form has been disabled. Please reach me through GitHub in the meantime.',
+      es: 'La verificación antifraude no está disponible en este momento, por lo que el formulario permanece deshabilitado. Mientras tanto, el contacto sigue abierto por GitHub.',
+      en: 'The anti-fraud check is currently unavailable, so the form has been disabled. In the meantime, contact remains open through GitHub.',
     } satisfies Localized,
   },
   /**
@@ -3055,26 +3061,26 @@ export const contact = {
    * nada de lo que el visitante haya escrito.
    */
   successMessage: {
-    es: 'Mensaje enviado. Le responderé al correo indicado.',
-    en: 'Message sent. I will reply to the address provided.',
+    es: 'Mensaje enviado. La respuesta llegará al correo indicado.',
+    en: 'Message sent. The reply will go to the address provided.',
   } satisfies Localized,
   /** Un código de error del servidor a un texto. El motivo técnico no se expone. */
   errors: {
     VALIDATION: {
-      es: 'Revise los campos marcados y vuelva a intentarlo.',
-      en: 'Please check the highlighted fields and try again.',
+      es: 'Hay campos por corregir: están marcados en el formulario.',
+      en: 'Some fields need fixing: they are highlighted in the form.',
     },
     CAPTCHA: {
-      es: 'No se pudo completar la verificación antifraude. Recargue la página e inténtelo nuevamente.',
-      en: 'The anti-fraud check could not be completed. Please reload the page and try again.',
+      es: 'No se pudo completar la verificación antifraude. Recargar la página suele resolverlo.',
+      en: 'The anti-fraud check could not be completed. Reloading the page usually fixes it.',
     },
     RATE_LIMITED: {
-      es: 'Se han enviado varios mensajes de forma consecutiva. Espere unos minutos antes de volver a intentarlo.',
-      en: 'Several messages have been sent in quick succession. Please wait a few minutes before trying again.',
+      es: 'Se enviaron varios mensajes seguidos. El formulario vuelve a aceptar envíos en unos minutos.',
+      en: 'Several messages were sent in quick succession. The form accepts messages again in a few minutes.',
     },
     SEND_FAILED: {
-      es: 'No se pudo enviar el mensaje. Vuelva a intentarlo o contácteme directamente por GitHub.',
-      en: 'The message could not be sent. Please try again or reach me directly through GitHub.',
+      es: 'No se pudo enviar el mensaje. Se puede intentar de nuevo o escribir directamente por GitHub.',
+      en: 'The message could not be sent. It can be retried, or contact can go directly through GitHub.',
     },
   } satisfies Readonly<Record<string, Localized>>,
   /** Un código de validación a un texto. Nunca se repite lo que escribió el visitante. */
