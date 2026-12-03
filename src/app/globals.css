@@ -89,7 +89,6 @@
 
   .m-sheet :focus-visible,
   .m-panel :focus-visible,
-  .m-caution :focus-visible,
   .p-on-paper:focus-visible {
     @apply ring-tinta ring-offset-paper;
   }
@@ -300,13 +299,6 @@
     opacity: 0.3;
     transform-origin: 0 50%;
     transform: rotate(calc((var(--i) - 2.5) * -6deg)) translateX(calc(var(--i) * 1.4rem));
-  }
-
-  /* Cinta de peligro: amarillo con letra negra (marquesina, banda del CV). */
-  .m-caution {
-    background-color: #ffe600;
-    color: #050505;
-    border-block: 3px solid #050505;
   }
 
   /* Panel de color con dos esquinas cortadas y sombra sólida blanca. */
@@ -775,23 +767,6 @@
     }
   }
 
-  /* Cinta de texto en bucle: dos copias y un desplazamiento del 50%. */
-  .p-marquee__track {
-    display: flex;
-    width: max-content;
-    animation: p-marquee 28s linear infinite;
-  }
-
-  .p-marquee--reverse .p-marquee__track {
-    animation-direction: reverse;
-  }
-
-  @keyframes p-marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   /* Chispas a saltos (12 fps): parpadean y giran en 4 pasos. */
   .p-sparks {
     animation: p-sparks 1.3s steps(4) infinite;
@@ -1037,7 +1012,6 @@
    * ------------------------------------------------------------------- */
 
   @media (prefers-reduced-motion: reduce) {
-    .p-marquee__track,
     .p-ransom,
     .p-enter,
     .p-sparks,

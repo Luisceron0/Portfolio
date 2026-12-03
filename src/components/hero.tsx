@@ -4,7 +4,7 @@ import { cv, hero, linkHref, navItems, projectsSection, resolved, type Locale } 
 import { ExternalLinkButton } from '@/components/external-link'
 import { PauseMenu } from '@/components/pause-menu'
 import { PointerParallax } from '@/components/pointer-parallax'
-import { Burst, SlashBar, Sparks } from '@/components/urban'
+import { Burst, Sparks } from '@/components/urban'
 
 /**
  * RF-101 (propuesta de valor) + RF-105 (enlace a GitHub), Ink & Neon.
@@ -22,7 +22,7 @@ import { Burst, SlashBar, Sparks } from '@/components/urban'
  * entren en 375x667. Cualquier elemento nuevo por encima de los botones
  * consume ese presupuesto.
  *
- * Adornos (estallido negro, barra de velocidad y chispas a saltos): SOLO en
+ * Adornos (estallido negro y chispas a saltos): SOLO en
  * la columna derecha y desde `lg`. Detrás del texto lo dejarían ilegible.
  */
 
@@ -40,9 +40,6 @@ export function Hero({ locale }: { locale: Locale }) {
       <PointerParallax className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="p-depth-1 absolute -right-24 top-6 w-[30rem] opacity-90">
           <Burst className="w-full" color="#050505" />
-        </div>
-        <div className="p-depth-2 absolute bottom-16 right-10 w-[26rem] -rotate-6">
-          <SlashBar className="h-6 w-full" color="#050505" />
         </div>
         <Sparks className="absolute right-[34rem] top-24 h-16 w-16" />
       </PointerParallax>
@@ -117,7 +114,6 @@ export function Hero({ locale }: { locale: Locale }) {
           {/* Debajo de los CTA a propósito: no compite por el espacio de RF-101. */}
           <p className="p-enter mt-8 flex flex-wrap items-center gap-4 text-xs" style={delay(560)}>
             <span className="m-tag">{hero.location[locale]}</span>
-            <span className="m-sign m-sign--ink text-sm [--sign-r:-3deg]">{hero.availability[locale]}</span>
           </p>
         </div>
 
