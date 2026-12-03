@@ -3,7 +3,6 @@ import { ContactForm } from '@/components/contact-form'
 import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading } from '@/components/section'
 import { isTestMode, TURNSTILE_TEST_KEYS } from '@/lib/test-mode'
-import { Tape } from '@/components/zine'
 
 /**
  * RF-104 — sección de contacto.
@@ -33,12 +32,12 @@ export function Contact({ locale }: { locale: Locale }) {
         number="07"
         title={contact.heading[locale]}
         intro={contact.intro[locale]}
-        tone="pink"
+        tone="red"
       />
 
       {/*
-        Formulario fotocopiado: una hoja de papel con texto tinta, pegada con
-        cinta y con el título sellado en la esquina. Es marco, no control: nada
+        Formulario en una hoja blanca con letra negra y el título en un
+        rótulo en la esquina. Es marco, no control: nada
         aquí recorta el foco de los campos.
       */}
       <Reveal>
@@ -46,13 +45,12 @@ export function Contact({ locale }: { locale: Locale }) {
           <div className="m-sheet -rotate-[0.5deg] p-5 sm:p-8">
             <span
               aria-hidden="true"
-              className="m-stamp m-stamp--paper absolute -right-2 -top-5 bg-paper text-sm [--stamp-r:6deg]"
+              className="m-sign m-sign--dark absolute -right-2 -top-5 bg-paper text-sm [--sign-r:6deg]"
             >
               {contact.heading[locale]}
             </span>
             <ContactForm sitekey={resolveSitekey()} locale={locale} />
           </div>
-          <Tape className="-top-3 left-10" rotate={-5} />
         </div>
       </Reveal>
     </Section>

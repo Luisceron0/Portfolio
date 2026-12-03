@@ -16,9 +16,9 @@ import { CASE_TONES, CasePhoto, StatusBadge } from '@/components/cases'
 import { ArchitectureDiagram } from '@/components/architecture-diagram'
 import { EvidenceLink } from '@/components/evidence-link'
 import { TONE_TEXT, type Tone } from '@/components/section'
-import { ArrowDoodle, BrushStroke } from '@/components/zine'
+import { Chevron, SlashBar } from '@/components/urban'
 
-/** Bloque de la plantilla: un H2 a rotulador con su brochazo y el contenido. */
+/** Bloque de la plantilla: un H2 con su barra de velocidad y el contenido. */
 function Block({
   id,
   title,
@@ -33,7 +33,7 @@ function Block({
   return (
     <section aria-labelledby={id} className="mt-16">
       <h2 id={id} className="flex items-center gap-3">
-        <BrushStroke className={`h-3 w-12 shrink-0 ${TONE_TEXT[tone]}`} color="currentColor" />
+        <SlashBar className={`h-3 w-12 shrink-0 ${TONE_TEXT[tone]}`} color="currentColor" />
         <span className="p-display text-2xl leading-none text-paper sm:text-3xl">{title}</span>
       </h2>
       <div className="mt-6">{children}</div>
@@ -120,7 +120,7 @@ export function CaseDetail({
         href={homeAnchor('#casos', locale, false)}
         className="p-type group inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-ink"
       >
-        <ArrowDoodle direction="left" className="h-6 w-5 text-magenta-text" />
+        <Chevron direction="left" className="h-6 w-5 text-red" />
         <span className="p-link px-0.5">{labels.backToCases[locale]}</span>
       </a>
 
@@ -131,7 +131,7 @@ export function CaseDetail({
             {name}
           </h1>
 
-          {/* Hoja de cuaderno: margen magenta, dt mecanografiado, dd en cuerpo. */}
+          {/* Hoja blanca: dt en mono, dd en la sans de lectura. */}
           <dl className="m-sheet mt-8 space-y-4 px-5 py-5 sm:px-6">
             {/*
               Bloque inicial de tres líneas (portafolio v2): problema, qué
@@ -152,15 +152,15 @@ export function CaseDetail({
             ))}
           </dl>
 
-          {/* Stack y estado, sobre la cartulina: el sello magenta no llega al
-              contraste sobre papel. */}
+          {/* Stack y estado, sobre negro: el rótulo rojo no llega al
+              contraste sobre blanco. */}
           <dl className="mt-8 space-y-5">
             <div>
               <dt className="p-type text-xs font-bold text-ink-muted">{labels.stack[locale]}</dt>
               <dd className="mt-2">
                 <ul className="flex flex-wrap gap-2">
                   {item.stack.map((tech) => (
-                    <li key={tech} className="m-dymo m-dymo--edge text-[0.62rem]">
+                    <li key={tech} className="m-tag m-tag--edge text-[0.62rem]">
                       {tech}
                     </li>
                   ))}
@@ -228,9 +228,9 @@ export function CaseDetail({
               key={threat.text.es}
               className="flex flex-wrap items-center gap-x-3 gap-y-2"
             >
-              {threat.ref && <span className="m-stamp text-xs [--stamp-r:-4deg]">{threat.ref}</span>}
+              {threat.ref && <span className="m-sign text-xs [--sign-r:-4deg]">{threat.ref}</span>}
               <span className="text-base leading-relaxed text-ink">{threat.text[locale]}</span>
-              {threat.stride && <span className="m-dymo m-dymo--edge text-[0.6rem]">STRIDE: {threat.stride}</span>}
+              {threat.stride && <span className="m-tag m-tag--edge text-[0.6rem]">STRIDE: {threat.stride}</span>}
             </li>
           ))}
         </ol>
@@ -255,7 +255,7 @@ export function CaseDetail({
             return (
               <div key={group.heading?.es ?? 'controles'}>
                 {group.heading && (
-                  <h3 className="p-display text-xl text-magenta-text sm:text-2xl">
+                  <h3 className="p-display text-xl text-red sm:text-2xl">
                     {group.heading[locale]}
                   </h3>
                 )}

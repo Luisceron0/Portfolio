@@ -69,10 +69,10 @@ export function ProjectFilter({
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => choose(option.value)}
-                // Etiquetas Dymo: la activa en magenta, el resto en tinta con
-                // borde papel. `aria-pressed` dice cuál está activa, no el color.
-                className={`m-dymo min-h-[44px] text-xs transition-transform duration-200 hover:-translate-y-0.5 ${
-                  pressed ? 'm-dymo--magenta -rotate-2' : 'm-dymo--edge'
+                // Etiquetas: la activa en rojo, el resto en negro con
+                // borde. `aria-pressed` dice cuál está activa, no el color.
+                className={`m-tag min-h-[44px] text-xs transition-transform duration-200 hover:-translate-y-0.5 ${
+                  pressed ? 'm-tag--red -rotate-2' : 'm-tag--edge'
                 }`}
               >
                 {option.label}

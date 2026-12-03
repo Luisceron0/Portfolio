@@ -1,29 +1,28 @@
-import { SplatStar } from '@/components/zine'
+import { Burst } from '@/components/urban'
 
 /**
- * RF-110 v5 — las cintas en bucle que cierran el hero.
+ * RF-110 v6 — las cintas en bucle que cierran el hero (Persona).
  *
  * Misma animación de siempre (dos copias y un desplazamiento del 50%, ver
- * `.p-marquee` en globals.css), otro material: una cinta de embalaje kraft
- * impresa en tinta y una tira de papel magenta, con extremos dentados y una
- * salpicadura mini entre frases en lugar de la estrella de neón.
+ * `.p-marquee` en globals.css): una cinta de peligro amarilla y una tira roja,
+ * las dos con letra negra y un estallido mini entre frases.
  *
  * `aria-hidden` porque repite texto que ya está en la página.
  */
 export function Marquee({
   items,
-  variant = 'kraft',
+  variant = 'caution',
 }: {
   items: readonly string[]
-  variant?: 'kraft' | 'magenta'
+  variant?: 'caution' | 'red'
 }) {
   const sequence = [...items, ...items, ...items]
-  const isKraft = variant === 'kraft'
+  const isCaution = variant === 'caution'
 
   return (
     <div
       aria-hidden="true"
-      className={`p-marquee ${isKraft ? 'm-kraft' : 'm-magenta p-marquee--reverse'} select-none overflow-hidden whitespace-nowrap py-3 text-tinta`}
+      className={`p-marquee ${isCaution ? 'm-caution' : 'border-y-[3px] border-tinta bg-red p-marquee--reverse'} select-none overflow-hidden whitespace-nowrap py-3 text-tinta`}
     >
       <div className="p-marquee__track">
         {[0, 1].map((copy) => (
@@ -31,7 +30,7 @@ export function Marquee({
             {sequence.map((item, index) => (
               <span key={`${copy}-${index}`} className="p-display flex items-center px-5 text-lg sm:text-2xl">
                 {item}
-                <SplatStar className="ml-10 h-4 w-4" />
+                <Burst className="ml-10 h-4 w-4" color="#050505" />
               </span>
             ))}
           </div>
@@ -50,10 +49,10 @@ export function CrossedMarquees({ items }: { items: readonly string[] }) {
   return (
     <div aria-hidden="true" className="relative overflow-x-clip py-10 sm:py-14">
       <div className="-mx-8 -rotate-2">
-        <Marquee items={items} variant="kraft" />
+        <Marquee items={items} variant="caution" />
       </div>
       <div className="-mx-8 -mt-3 rotate-[1.5deg]">
-        <Marquee items={items} variant="magenta" />
+        <Marquee items={items} variant="red" />
       </div>
     </div>
   )

@@ -4,15 +4,16 @@ import { cv, hero, linkHref, navItems, projectsSection, resolved, type Locale } 
 import { ExternalLinkButton } from '@/components/external-link'
 import { PauseMenu } from '@/components/pause-menu'
 import { PointerParallax } from '@/components/pointer-parallax'
-import { BrushStroke, SplatStar, Tape } from '@/components/zine'
+import { Burst, SlashBar, Sparks } from '@/components/urban'
 
 /**
- * RF-101 (propuesta de valor) + RF-105 (enlace a GitHub), en papel.
+ * RF-101 (propuesta de valor) + RF-105 (enlace a GitHub), Ink & Neon.
  *
- * Una banda de papel magenta a sangre con bordes rasgados. Sobre ella, todo en
- * tinta: el rol en una etiqueta Dymo, el nombre en recortes de revista, el
- * pitch en una fotocopia pegada con cinta, los dos CTA (cartulina tinta y
- * fotocopia) y GitHub y LinkedIn subrayados a rotulador.
+ * Una banda roja Persona a sangre con los bordes en diagonal. Sobre ella, todo
+ * en negro: el nombre en recortes de rescate (P5), el rol en etiquetas de
+ * calle, el pitch en una hoja blanca con sombra negra, los dos CTA (negro y
+ * blanco) y GitHub y LinkedIn subrayados. A la derecha, el menú de pausa (P3R)
+ * en un panel negro con borde cian.
  *
  * Los dos criterios que condicionan el maquetado:
  *  - RF-101: legible SIN hacer scroll en un viewport de 375 px.
@@ -21,8 +22,8 @@ import { BrushStroke, SplatStar, Tape } from '@/components/zine'
  * entren en 375x667. Cualquier elemento nuevo por encima de los botones
  * consume ese presupuesto.
  *
- * Adornos (salpicadura tinta y brochazo plum): SOLO en la columna derecha y
- * desde `lg`. Detrás del texto en tinta lo dejarían ilegible.
+ * Adornos (estallido negro, barra de velocidad y chispas a saltos): SOLO en
+ * la columna derecha y desde `lg`. Detrás del texto lo dejarían ilegible.
  */
 
 /** Retardo escalonado de entrada, expuesto a `.p-enter` como `--delay`. */
@@ -35,14 +36,15 @@ export function Hero({ locale }: { locale: Locale }) {
   const cvFile = cv.downloads.find((download) => download.language === locale)?.fileName
 
   return (
-    <section aria-labelledby="hero-title" className="m-magenta relative overflow-x-clip">
+    <section aria-labelledby="hero-title" className="m-red relative overflow-x-clip">
       <PointerParallax className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="p-depth-1 absolute -right-24 top-6 w-[30rem] opacity-90">
-          <SplatStar className="w-full" />
+          <Burst className="w-full" color="#050505" />
         </div>
         <div className="p-depth-2 absolute bottom-16 right-10 w-[26rem] -rotate-6">
-          <BrushStroke className="h-6 w-full" color="#5a1257" />
+          <SlashBar className="h-6 w-full" color="#050505" />
         </div>
+        <Sparks className="absolute right-[34rem] top-24 h-16 w-16" />
       </PointerParallax>
 
       <div className="relative mx-auto grid max-w-content items-center gap-12 px-5 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-14 lg:grid-cols-[1.35fr_1fr]">
@@ -65,22 +67,20 @@ export function Hero({ locale }: { locale: Locale }) {
           </h1>
 
           {/*
-            Una tira Dymo por rol, debajo del nombre: la cinta real no se parte
-            en dos líneas.
-            Los separadores quedan para lectores de pantalla.
+            Una etiqueta por rol, debajo del nombre, sin partirse en dos
+            líneas. Los separadores quedan para lectores de pantalla.
           */}
           <p className="p-enter mt-3 flex flex-wrap gap-x-1.5 gap-y-2 text-[0.7rem] sm:mt-5 sm:text-xs" style={delay(300)}>
             {hero.role[locale].split(' | ').map((part, i) => (
               <span key={part} className="contents">
                 {i > 0 && <span className="sr-only"> | </span>}
-                <span className={`m-dymo whitespace-nowrap ${i % 2 ? '-rotate-1' : 'rotate-[0.5deg]'}`}>{part}</span>
+                <span className={`m-tag whitespace-nowrap ${i % 2 ? '-rotate-1' : 'rotate-[0.5deg]'}`}>{part}</span>
               </span>
             ))}
           </p>
 
           <div className="p-enter relative mt-5 max-w-2xl sm:mt-7" style={delay(380)}>
-            <p className="m-sheet px-4 py-2.5 text-lg leading-snug sm:px-5 sm:py-3 sm:text-xl">{hero.pitch[locale]}</p>
-            <Tape className="-right-3 -top-3" rotate={8} />
+            <p className="m-sheet px-4 py-2.5 text-lg leading-snug [--sheet-shadow:#050505] sm:px-5 sm:py-3 sm:text-xl">{hero.pitch[locale]}</p>
           </div>
           <p className="p-enter mt-3 max-w-2xl text-base leading-relaxed text-tinta sm:text-lg" style={delay(420)}>
             {hero.support[locale]}
@@ -116,20 +116,20 @@ export function Hero({ locale }: { locale: Locale }) {
 
           {/* Debajo de los CTA a propósito: no compite por el espacio de RF-101. */}
           <p className="p-enter mt-8 flex flex-wrap items-center gap-4 text-xs" style={delay(560)}>
-            <span className="m-dymo">{hero.location[locale]}</span>
-            <span className="m-stamp m-stamp--ink text-sm [--stamp-r:-3deg]">{hero.availability[locale]}</span>
+            <span className="m-tag">{hero.location[locale]}</span>
+            <span className="m-sign m-sign--ink text-sm [--sign-r:-3deg]">{hero.availability[locale]}</span>
           </p>
         </div>
 
         {/*
-          Menú de pausa P3R en un panel azul profundo recortado, girado y
-          pegado con cinta. "MENÚ" en vertical, a brocha, en tinta magenta.
+          Menú de pausa P3R en un panel negro con borde cian, girado. "MENÚ"
+          en vertical, en grafiti rojo.
         */}
         <div className="p-enter relative -rotate-2" style={delay(640)}>
-          <div className="m-card m-card--blue px-6 py-8 sm:px-10">
+          <div className="m-card m-card--cyan px-6 py-8 sm:px-10">
             <span
               aria-hidden="true"
-              className="p-brush pointer-events-none absolute left-2 top-4 select-none text-6xl leading-none text-magenta-text [writing-mode:vertical-rl]"
+              className="p-graffiti pointer-events-none absolute left-2 top-4 select-none text-6xl leading-none text-red [writing-mode:vertical-rl]"
             >
               {hero.menu.title[locale]}
             </span>
@@ -145,7 +145,6 @@ export function Hero({ locale }: { locale: Locale }) {
               />
             </div>
           </div>
-          <Tape className="-top-3 left-8" rotate={-8} />
         </div>
       </div>
     </section>

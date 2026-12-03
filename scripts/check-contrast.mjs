@@ -29,77 +29,48 @@ function contrastRatio(hexA, hexB) {
 // Los mismos valores hex que tailwind.config.ts. Si uno cambia allá y no
 // aquí, este script deja de reflejar la realidad.
 const PALETTE = {
-  surface: '#121014', // cartulina negra
-  surfaceCard: '#1b181e', // cartulina negra de tarjeta
-  paper: '#f2efe8', // fotocopia
-  paperDark: '#e6e2d8', // campos del formulario
-  ink: '#f2efe8',
-  inkMuted: '#b9b3ab',
-  tinta: '#0b0a0f',
-  tintaMuted: '#4a4540',
-  magenta: '#D903D5',
-  magentaDeep: '#A8009F',
-  magentaText: '#F25CEB',
-  warn: '#ffd23f',
-  toneMagenta: '#F25CEB',
-  tonePink: '#FF9CF5',
-  toneOchre: '#E0A24A',
-  toneCyan: '#46C3D8',
-  toneLilac: '#B6A6B6',
-  blue: '#1E3BFF',
-  blueDeep: '#0B1A8C',
-  violet: '#4F1BC4',
+  surface: '#0A0A0C',
+  surfaceCard: '#050505',
+  paper: '#FFFFFF',
+  ink: '#FFFFFF',
+  inkMuted: '#C9C9D1',
+  tinta: '#050505',
+  tintaMuted: '#2E2E36',
+  red: '#FF1E27',
+  cyan: '#00F0FF',
+  acid: '#FFE600',
 }
 
-const TONE_KEYS = ['toneMagenta', 'tonePink', 'toneOchre', 'toneCyan', 'toneLilac']
+const NEONS = ['red', 'cyan', 'acid']
 
 /** Cada par que el sitio realmente usa como texto sobre fondo. */
 const PAIRS = [
-  // Cartulina negra.
   { label: 'ink sobre surface (texto principal)', fg: PALETTE.ink, bg: PALETTE.surface, min: 4.5 },
-  { label: 'ink sobre surface-card (tarjetas)', fg: PALETTE.ink, bg: PALETTE.surfaceCard, min: 4.5 },
+  { label: 'ink sobre surface-card (paneles)', fg: PALETTE.ink, bg: PALETTE.surfaceCard, min: 4.5 },
   { label: 'ink-muted sobre surface', fg: PALETTE.inkMuted, bg: PALETTE.surface, min: 4.5 },
   { label: 'ink-muted sobre surface-card', fg: PALETTE.inkMuted, bg: PALETTE.surfaceCard, min: 4.5 },
-  { label: 'magenta-text sobre surface (sellos, números, organización)', fg: PALETTE.magentaText, bg: PALETTE.surface, min: 4.5 },
-  { label: 'magenta-text sobre surface-card', fg: PALETTE.magentaText, bg: PALETTE.surfaceCard, min: 4.5 },
+  { label: 'tinta sobre paper (hojas, títulos, campos)', fg: PALETTE.tinta, bg: PALETTE.paper, min: 4.5 },
+  { label: 'tinta-muted sobre paper', fg: PALETTE.tintaMuted, bg: PALETTE.paper, min: 4.5 },
 
-  // Fotocopia (papel).
-  { label: 'tinta sobre paper (fotocopias, títulos, formulario)', fg: PALETTE.tinta, bg: PALETTE.paper, min: 4.5 },
-  { label: 'tinta-muted sobre paper (secundario sobre papel)', fg: PALETTE.tintaMuted, bg: PALETTE.paper, min: 4.5 },
-  { label: 'magenta-deep sobre paper (sello y organización sobre papel)', fg: PALETTE.magentaDeep, bg: PALETTE.paper, min: 4.5 },
-  { label: 'tinta sobre paper-dark (texto de los campos)', fg: PALETTE.tinta, bg: PALETTE.paperDark, min: 4.5 },
-  { label: 'tinta-muted sobre paper-dark (placeholder)', fg: PALETTE.tintaMuted, bg: PALETTE.paperDark, min: 4.5 },
-  { label: 'magenta-deep sobre paper-dark (error de campo)', fg: PALETTE.magentaDeep, bg: PALETTE.paperDark, min: 4.5 },
-
-  // Papel magenta y rellenos.
-  { label: 'tinta sobre magenta (bandas, hero, CV)', fg: PALETTE.tinta, bg: PALETTE.magenta, min: 4.5 },
-  { label: 'paper sobre magenta-deep (botón primario)', fg: PALETTE.paper, bg: PALETTE.magentaDeep, min: 4.5 },
-  { label: 'paper sobre tinta (Dymo, botón oscuro, cinta tinta)', fg: PALETTE.paper, bg: PALETTE.tinta, min: 4.5 },
-
-  // Nota adhesiva.
-  { label: 'tinta sobre warn (nota adhesiva, [PENDIENTE])', fg: PALETTE.tinta, bg: PALETTE.warn, min: 4.5 },
-  { label: 'tinta-muted sobre warn (evidencia en nota)', fg: PALETTE.tintaMuted, bg: PALETTE.warn, min: 4.5 },
-
-  /*
-   * Cada tono: como texto sobre negro y sobre tarjeta, y como papel con tinta
-   * encima (notas, recortes, chips, bandas lila, resaltador).
-   */
-  ...TONE_KEYS.flatMap((key) => [
-    { label: `${key} sobre surface`, fg: PALETTE[key], bg: PALETTE.surface, min: 4.5 },
-    { label: `${key} sobre surface-card`, fg: PALETTE[key], bg: PALETTE.surfaceCard, min: 4.5 },
-    { label: `tinta sobre ${key} (papel con tinta encima)`, fg: PALETTE.tinta, bg: PALETTE[key], min: 4.5 },
+  /* Cada neón: como texto sobre negro, y como fondo con letra negra encima. */
+  ...NEONS.flatMap((key) => [
+    { label: `${key} sobre surface (texto)`, fg: PALETTE[key], bg: PALETTE.surface, min: 4.5 },
+    { label: `${key} sobre surface-card (texto)`, fg: PALETTE[key], bg: PALETTE.surfaceCard, min: 4.5 },
+    { label: `tinta sobre ${key} (banda, panel, botón)`, fg: PALETTE.tinta, bg: PALETTE[key], min: 4.5 },
   ]),
+  /* Sobre rojo, SOLO tinta: tinta-muted no llega (ver FORBIDDEN). */
+  { label: 'tinta-muted sobre cyan', fg: PALETTE.tintaMuted, bg: PALETTE.cyan, min: 4.5 },
+  { label: 'tinta-muted sobre acid', fg: PALETTE.tintaMuted, bg: PALETTE.acid, min: 4.5 },
+  { label: 'paper sobre tinta (etiquetas, botón oscuro)', fg: PALETTE.paper, bg: PALETTE.tinta, min: 4.5 },
+]
 
-  // Secundario en notas de color (pasos del proceso): solo donde llega.
-  { label: 'tinta-muted sobre tonePink (nota rosa)', fg: PALETTE.tintaMuted, bg: PALETTE.tonePink, min: 4.5 },
-  { label: 'tinta-muted sobre toneCyan (nota cian)', fg: PALETTE.tintaMuted, bg: PALETTE.toneCyan, min: 4.5 },
-
-  /* Ajuste Persona punk: bandas azul P3R y violeta, y el panel azul del menú. */
-  { label: 'paper sobre blue (banda azul, parte clara)', fg: PALETTE.paper, bg: PALETTE.blue, min: 4.5 },
-  { label: 'paper sobre blue-deep (banda azul, panel del menú)', fg: PALETTE.paper, bg: PALETTE.blueDeep, min: 4.5 },
-  { label: 'ink-muted sobre blue-deep (pista del menú)', fg: PALETTE.inkMuted, bg: PALETTE.blueDeep, min: 4.5 },
-  { label: 'tonePink sobre blue-deep (elementos del menú)', fg: PALETTE.tonePink, bg: PALETTE.blueDeep, min: 4.5 },
-  { label: 'paper sobre violet (banda de habilidades)', fg: PALETTE.paper, bg: PALETTE.violet, min: 4.5 },
+/*
+ * Pares que el sitio NO usa a propósito, medidos para que la regla tenga su
+ * número: el blanco sobre rojo y el rojo sobre blanco no llegan a 4.5:1.
+ */
+const FORBIDDEN = [
+  { label: 'paper sobre red (prohibido)', fg: PALETTE.paper, bg: PALETTE.red },
+  { label: 'tinta-muted sobre red (prohibido)', fg: PALETTE.tintaMuted, bg: PALETTE.red },
 ]
 
 let failed = false
@@ -109,6 +80,11 @@ for (const { label, fg, bg, min } of PAIRS) {
   const ok = ratio >= min
   if (!ok) failed = true
   console.log(`  ${ok ? 'OK  ' : 'FAIL'} ${ratio.toFixed(2)}:1  ${label}`)
+}
+
+console.log('\n  Pares prohibidos (no se usan; se miden para que la regla tenga su número):')
+for (const { label, fg, bg } of FORBIDDEN) {
+  console.log(`  --   ${contrastRatio(fg, bg).toFixed(2)}:1  ${label}`)
 }
 
 if (failed) {

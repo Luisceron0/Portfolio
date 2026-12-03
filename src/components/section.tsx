@@ -1,28 +1,25 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { Reveal } from '@/components/reveal'
-import { BrushStroke, SplatStar } from '@/components/zine'
+import { Burst, SlashBar } from '@/components/urban'
 
 /**
- * RF-110 v5: cada sección tiene su tono de MATERIAL (tinta magenta, papel rosa,
- * kraft, resaltador cian, fotocopia lila). El color orienta: dice en qué parte
- * de la página estás.
+ * RF-110 v6 (Ink & Neon): cada sección tiene su neón (rojo, cian o amarillo).
+ * El color orienta: dice en qué parte de la página estás.
  *
  * Las clases se escriben completas y no se componen con plantillas
- * (`text-tone-${x}`): Tailwind analiza el código como texto plano y una clase
+ * (`text-${x}`): Tailwind analiza el código como texto plano y una clase
  * construida en tiempo de ejecución nunca llega al CSS final.
  *
- * Todos los tonos son legibles como texto sobre negro y con tinta encima
- * cuando son papel (check:contrast).
+ * Los tres neones son legibles como texto sobre negro y con letra negra
+ * encima cuando son fondo (check:contrast).
  */
-export type Tone = 'magenta' | 'pink' | 'ochre' | 'cyan' | 'lilac'
+export type Tone = 'red' | 'cyan' | 'acid'
 
 export const TONE_HEX: Record<Tone, string> = {
-  magenta: '#F25CEB',
-  pink: '#FF9CF5',
-  ochre: '#E0A24A',
-  cyan: '#46C3D8',
-  lilac: '#B6A6B6',
+  red: '#FF1E27',
+  cyan: '#00F0FF',
+  acid: '#FFE600',
 }
 
 /** Estilo en línea que expone el tono a los efectos de globals.css. */
@@ -31,45 +28,37 @@ export function toneVar(tone: Tone): CSSProperties {
 }
 
 export const TONE_TEXT: Record<Tone, string> = {
-  magenta: 'text-tone-magenta',
-  pink: 'text-tone-pink',
-  ochre: 'text-tone-ochre',
-  cyan: 'text-tone-cyan',
-  lilac: 'text-tone-lilac',
+  red: 'text-red',
+  cyan: 'text-cyan',
+  acid: 'text-acid',
 }
 
 export const TONE_BG: Record<Tone, string> = {
-  magenta: 'bg-tone-magenta',
-  pink: 'bg-tone-pink',
-  ochre: 'bg-tone-ochre',
-  cyan: 'bg-tone-cyan',
-  lilac: 'bg-tone-lilac',
+  red: 'bg-red',
+  cyan: 'bg-cyan',
+  acid: 'bg-acid',
 }
 
 export const TONE_BORDER: Record<Tone, string> = {
-  magenta: 'border-tone-magenta',
-  pink: 'border-tone-pink',
-  ochre: 'border-tone-ochre',
-  cyan: 'border-tone-cyan',
-  lilac: 'border-tone-lilac',
+  red: 'border-red',
+  cyan: 'border-cyan',
+  acid: 'border-acid',
 }
 
 export const TONE_HOVER_BORDER: Record<Tone, string> = {
-  magenta: 'hover:border-tone-magenta',
-  pink: 'hover:border-tone-pink',
-  ochre: 'hover:border-tone-ochre',
-  cyan: 'hover:border-tone-cyan',
-  lilac: 'hover:border-tone-lilac',
+  red: 'hover:border-red',
+  cyan: 'hover:border-cyan',
+  acid: 'hover:border-acid',
 }
 
 /**
- * Cabecera de sección del zine: el número a rotulador con una salpicadura
- * plum detrás, el título en una tira de fotocopia rasgada con su sombra
- * sólida, y debajo un brochazo que termina en un tachón.
+ * Cabecera de sección: el número en grafiti con un estallido detrás, el
+ * título en una caja blanca inclinada con sombra sólida (Persona) y debajo
+ * una barra de velocidad que se dibuja al entrar.
  *
  * El número es decorativo (`aria-hidden`): un lector de pantalla ya anuncia el
- * orden de los encabezados. `onPaper` cambia número, regla e intro a tinta
- * cuando la sección es una banda de papel magenta o lila.
+ * orden de los encabezados. `onPaper` pone número, barra e intro en negro
+ * cuando la sección es una banda de neón (roja, cian o amarilla).
  */
 export function SectionHeading({
   id,
@@ -78,7 +67,6 @@ export function SectionHeading({
   intro,
   tone,
   onPaper = false,
-  onColor = false,
 }: {
   id: string
   number: string
@@ -86,21 +74,19 @@ export function SectionHeading({
   intro?: string
   tone: Tone
   onPaper?: boolean
-  /** Banda azul o violeta: número e intro en papel. */
-  onColor?: boolean
 }) {
   return (
     <Reveal>
       <div className="relative flex items-end gap-3 sm:gap-6" style={toneVar(tone)}>
         <span aria-hidden="true" className="relative -mb-2 select-none">
-          <SplatStar
+          <Burst
             className="absolute -left-4 -top-6 h-28 w-28 sm:h-36 sm:w-36"
-            color={onPaper ? '#f2efe8' : onColor ? '#0b0a0f' : '#5a1257'}
+            color={onPaper ? '#FFFFFF' : TONE_HEX[tone]}
           />
           <span
-            className={`p-display p-parallax relative block text-6xl leading-none min-[400px]:text-7xl sm:text-8xl md:text-9xl ${
-              onPaper ? 'text-tinta' : onColor ? 'text-paper' : 'text-magenta-text'
-            }`}
+            className={`p-graffiti p-parallax relative block text-6xl leading-none min-[400px]:text-7xl sm:text-8xl md:text-9xl ${
+              onPaper ? 'text-tinta' : 'text-paper'
+            } [filter:drop-shadow(4px_4px_0_#050505)]`}
           >
             {number}
           </span>
@@ -113,12 +99,12 @@ export function SectionHeading({
         </div>
       </div>
 
-      <div aria-hidden="true" className={`mt-6 flex items-center gap-2 ${onPaper ? 'text-tinta' : 'text-paper'}`}>
-        <BrushStroke className="h-3 w-full max-w-md" color={onPaper ? '#0b0a0f' : '#f2efe8'} draw />
+      <div aria-hidden="true" className="mt-6 flex items-center gap-2">
+        <SlashBar className="h-3 w-full max-w-md" color={onPaper ? '#050505' : TONE_HEX[tone]} draw />
       </div>
 
       {intro && (
-        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${onPaper ? 'text-tinta' : onColor ? 'text-paper' : 'text-ink-muted'}`}>
+        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${onPaper ? 'text-tinta' : 'text-ink-muted'}`}>
           {intro}
         </p>
       )}
@@ -126,15 +112,14 @@ export function SectionHeading({
   )
 }
 
-const BAND_CLASS = { magenta: 'm-magenta', blue: 'm-blue', violet: 'm-violet' } as const
+const BAND_CLASS = { red: 'm-red', cyan: 'm-cyan', acid: 'm-acid', grid: 'm-grid' } as const
 
 /**
  * Contenedor de sección.
  *
- * `band` saca la sección a sangre: `magenta` (papel magenta, texto tinta),
- * `blue` (azul P3R con luz de agua) o `violet` (violeta del menú P3R), los
- * tres con bordes rasgados. Sobre azul y violeta el texto es papel; las
- * tarjetas que van dentro son su propio material (cartulina, panel, hoja).
+ * `band` saca la sección a sangre con los bordes en diagonal: `red`, `cyan` y
+ * `acid` (neón con letra negra) o `grid` (negro con rejilla cian y letra
+ * blanca). Las tarjetas que van dentro son su propio material (panel, hoja).
  *
  * El `<section>` es SIEMPRE el elemento con `id` y `aria-labelledby`, con o
  * sin banda: los tests y las anclas de la nav no dependen del estilo.
@@ -149,7 +134,7 @@ export function Section({
   id: string
   labelledBy: string
   className?: string
-  band?: 'magenta' | 'blue' | 'violet'
+  band?: 'red' | 'cyan' | 'acid' | 'grid'
   children: ReactNode
 }) {
   if (band) {
@@ -157,7 +142,7 @@ export function Section({
       <section
         id={id}
         aria-labelledby={labelledBy}
-        className={`${BAND_CLASS[band]} relative my-8 overflow-x-clip py-20 sm:py-28 ${className}`}
+        className={`${BAND_CLASS[band]} relative my-8 overflow-x-clip py-24 sm:py-32 ${className}`}
       >
         <div className="relative mx-auto max-w-content px-5 sm:px-8">{children}</div>
       </section>

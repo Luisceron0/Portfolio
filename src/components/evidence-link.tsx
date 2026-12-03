@@ -14,7 +14,7 @@ export function EvidenceLink({
 }: {
   link: ExternalLink
   locale: Locale
-  /** Sobre papel o notas: subrayado en tinta y texto tinta. */
+  /** Sobre blanco o sobre neón: subrayado y texto en negro. */
   onPaper?: boolean
 }) {
   const target = linkHref(link, locale)

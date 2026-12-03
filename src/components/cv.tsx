@@ -1,7 +1,7 @@
 import { cv, type Locale } from '@/content'
 import { ExternalLinkButton } from '@/components/external-link'
 import { Reveal } from '@/components/reveal'
-import { BrushStroke } from '@/components/zine'
+import { SlashBar } from '@/components/urban'
 
 /**
  * RF-103 — descarga del CV.
@@ -13,19 +13,19 @@ import { BrushStroke } from '@/components/zine'
  * Los PDF los genera RenderCV desde `cv/*.yaml`; este sitio solo enlaza a los
  * archivos ya generados.
  *
- * En papel (RF-110 v5): un afiche magenta pegado con cuatro grapas, con una
- * tira de cinta kraft cruzada. Sobre magenta TODO el texto es tinta (papel no
- * llega a 4.5:1) y los botones usan la variante `dark`.
+ * Ink & Neon (RF-110 v6): banda amarillo ácido con cinta de peligro y un
+ * tajo negro cruzado. Sobre el amarillo TODO el texto es negro y los botones
+ * usan la variante `dark`.
  */
 export function CvDownloads({ locale }: { locale: Locale }) {
   return (
-    <section aria-labelledby="cv-title" id="cv" className="m-magenta relative my-8 overflow-x-clip py-20 sm:py-24">
-      {/* Tira de kraft cruzada en diagonal: solo decoración, detrás del texto. */}
-      <div aria-hidden="true" className="m-kraft pointer-events-none absolute -right-10 top-10 hidden h-10 w-[28rem] rotate-[-14deg] opacity-90 md:block" />
+    <section aria-labelledby="cv-title" id="cv" className="m-acid relative my-8 overflow-x-clip py-24 sm:py-28">
+      {/* Tajo negro cruzado en diagonal: solo decoración, detrás del texto. */}
+      <div aria-hidden="true" className="bg-tinta pointer-events-none absolute -right-10 top-10 hidden h-10 w-[28rem] rotate-[-14deg] opacity-90 md:block" />
 
       <div className="relative mx-auto max-w-content px-5 sm:px-8">
         <Reveal>
-          <BrushStroke className="mb-8 h-3 w-full max-w-xs" color="#0b0a0f" draw />
+          <SlashBar className="mb-8 h-3 w-full max-w-xs" color="#050505" draw />
 
           <h2 id="cv-title" className="p-display text-4xl leading-none text-tinta sm:text-6xl">
             {cv.heading[locale]}

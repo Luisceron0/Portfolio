@@ -67,8 +67,8 @@ export function NavLinks({
         aria-expanded={open}
         aria-controls="nav-secciones"
         onClick={() => setOpen((value) => !value)}
-        // Recorte de cartulina con borde de papel; la X y la hamburguesa son
-        // trazos de rotulador.
+        // Panel negro con borde blanco; la X y la hamburguesa son
+        // trazos rectos.
         className="m-card flex h-11 w-11 items-center justify-center text-ink transition-transform duration-200 hover:-rotate-3 xl:hidden"
       >
         <span className="sr-only">{menuLabel}</span>

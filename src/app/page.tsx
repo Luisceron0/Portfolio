@@ -39,7 +39,7 @@ export default function HomePage() {
 
       <main id="contenido">
         <Hero locale={locale} />
-        {/* Las disciplinas del rol, en las cintas cruzadas que cierran el hero. */}
+        {/* Las disciplinas del rol, en las marquesinas cruzadas que cierran el hero. */}
         <CrossedMarquees
           items={hero.role[locale]
             .split(/[|·]/)

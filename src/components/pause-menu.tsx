@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 
-import { MarkerCircle } from '@/components/zine'
+import { KeyCap } from '@/components/urban'
 
 /**
- * Menú de pausa al estilo de P3R, repintado en papel (RF-110 v5): una pila de
- * rótulos a rotulador, cada uno con su tamaño y su giro, y un cursor que VIAJA
+ * Menú de pausa al estilo de P3R, en Ink & Neon (RF-110 v6): una pila de
+ * rótulos en cursiva negra, cada uno con su tamaño y su giro, y un cursor que VIAJA
  * hasta el elemento señalado y se redimensiona para envolverlo, con un rebote
- * al llegar. El cursor es ahora un brochazo magenta con un trozo de cinta como
- * punta; el elemento elegido crece y pasa a tinta sobre el brochazo.
+ * al llegar. El cursor es un tajo rojo en paralelogramo con una punta
+ * cian; el elemento elegido crece y pasa a negro sobre el rojo.
  *
  * En el juego (y en la recreación de Ultipuk en Godot) el cursor son dos
  * polígonos, uno violeta y uno blanco, que se interpolan hacia el elemento. Aquí
@@ -19,19 +19,19 @@ import { MarkerCircle } from '@/components/zine'
  * Accesibilidad: son enlaces normales dentro de una lista. El cursor es
  * `aria-hidden` y sigue tanto al ratón como al foco del teclado. Sin
  * JavaScript, los enlaces funcionan igual y el cursor simplemente no aparece.
- * El texto elegido es `tinta` sobre el brochazo magenta (4.63:1) y el resto
- * alterna papel y rosa sobre la cartulina negra, todo medido en
+ * El texto elegido es `tinta` sobre el rojo (5.2:1) y el resto
+ * alterna blanco y cian sobre el panel negro, todo medido en
  * `check:contrast`.
  */
 
 /** Giro, tamaño y tono de cada rótulo: la "pila desordenada" del menú. */
 const LAYOUT = [
   { rotate: -7, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-2' },
-  { rotate: -4, size: 'text-2xl xl:text-3xl', tone: 'text-tone-pink', indent: 'ml-8' },
+  { rotate: -4, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-8' },
   { rotate: -6, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-0' },
-  { rotate: -3, size: 'text-2xl xl:text-3xl', tone: 'text-tone-pink', indent: 'ml-6' },
+  { rotate: -3, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-6' },
   { rotate: -8, size: 'text-3xl xl:text-4xl', tone: 'text-paper', indent: 'ml-1' },
-  { rotate: -5, size: 'text-2xl xl:text-3xl', tone: 'text-tone-pink', indent: 'ml-10' },
+  { rotate: -5, size: 'text-2xl xl:text-3xl', tone: 'text-cyan', indent: 'ml-10' },
 ] as const
 
 interface Box {
@@ -119,7 +119,7 @@ export function PauseMenu({
       </p>
 
       <ul ref={listRef} aria-label={label} className="relative isolate flex flex-col items-start">
-        {/* Cursor: brochazo magenta estirado con un trozo de cinta de punta. */}
+        {/* Cursor: tajo rojo en paralelogramo con la punta cian. */}
         <span
           aria-hidden="true"
           style={cursorStyle}
@@ -155,9 +155,9 @@ export function PauseMenu({
       </ul>
 
       <p aria-hidden="true" className="p-type mt-4 flex items-center justify-end gap-2 text-sm text-ink">
-        <MarkerCircle className="h-7 w-7 text-magenta-text">
+        <KeyCap className="h-7 w-7 text-red">
           <span className="p-display text-xs text-ink">A</span>
-        </MarkerCircle>
+        </KeyCap>
         {hint}
       </p>
     </div>

@@ -13,18 +13,18 @@ import { caseHref } from '@/lib/locale'
 import { PendingNote } from '@/components/pending'
 import { Reveal } from '@/components/reveal'
 import { Section, SectionHeading, TONE_TEXT, toneVar, type Tone } from '@/components/section'
-import { BrushStroke, Tape } from '@/components/zine'
+import { SlashBar } from '@/components/urban'
 import { ArchitectureDiagram } from '@/components/architecture-diagram'
 import { ProjectFilter } from '@/components/project-filter'
 import { FILTER_VALUES, type FilterValue } from '@/lib/project-filter-values'
 
-/** RF-110 v5: un tono de material por caso, en el orden de `projectCases`. */
-export const CASE_TONES: readonly Tone[] = ['magenta', 'cyan', 'pink', 'ochre', 'lilac', 'cyan', 'magenta']
+/** RF-110 v6: un neón por caso, en el orden de `projectCases`. */
+export const CASE_TONES: readonly Tone[] = ['red', 'cyan', 'acid', 'red', 'cyan', 'acid', 'red']
 
 /**
- * Estado del proyecto: "en producción" es un sello de goma; el resto, una
- * etiqueta Dymo (demo en magenta, preproducción con borde, repositorio en
- * tinta). Todo va sobre cartulina negra.
+ * Estado del proyecto: "en producción" es un rótulo de neón; el resto, una
+ * etiqueta de calle (demo en rojo, preproducción con borde, repositorio en
+ * negro). Todo va sobre el panel negro.
  */
 export function StatusBadge({ item, locale }: { item: ProjectCase; locale: Locale }) {
   const label = (
@@ -34,11 +34,11 @@ export function StatusBadge({ item, locale }: { item: ProjectCase; locale: Local
     </>
   )
   if (item.status === 'produccion') {
-    return <span className="m-stamp text-xs [--stamp-r:-5deg]">{label}</span>
+    return <span className="m-sign text-xs [--sign-r:-5deg]">{label}</span>
   }
   const variant =
-    item.status === 'demo' ? 'm-dymo--magenta' : item.status === 'preproduccion' ? 'm-dymo--edge' : ''
-  return <span className={`m-dymo text-[0.65rem] ${variant}`}>{label}</span>
+    item.status === 'demo' ? 'm-tag--red' : item.status === 'preproduccion' ? 'm-tag--edge' : ''
+  return <span className={`m-tag text-[0.65rem] ${variant}`}>{label}</span>
 }
 
 /**
@@ -77,7 +77,7 @@ export function CaseScreenshot({
   )
 }
 
-/** Foto pegada con dos cintas; se endereza al pasar por la tarjeta. */
+/** Captura enmarcada con sombra cian; se endereza al pasar por la tarjeta. */
 export function CasePhoto({
   item,
   locale,
@@ -96,8 +96,6 @@ export function CasePhoto({
           <CaseScreenshot item={item} locale={locale} sizes={sizes} />
         </div>
       </div>
-      <Tape className="-top-3 left-6" rotate={-8} />
-      <Tape className="-top-3 right-6" rotate={7} />
     </div>
   )
 }
@@ -126,7 +124,7 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
         ) : null}
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <span aria-hidden="true" className="m-stamp text-xl">
+          <span aria-hidden="true" className="m-sign text-xl">
             {ref}
           </span>
           <StatusBadge item={item} locale={locale} />
@@ -135,11 +133,11 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
         <p className="p-type mt-4 text-xs text-ink-muted">{item.kicker[locale]}</p>
         <h3 id={headingId} className="p-display relative mt-2 inline-block self-start text-3xl leading-none text-paper sm:text-4xl">
           <span className="relative">{CASE_NAMES[item.slug]}</span>
-          <BrushStroke className="p-swipe-under absolute -bottom-2 left-0 h-3 w-full" color="#D903D5" />
+          <SlashBar className="p-swipe-under absolute -bottom-2 left-0 h-3 w-full" color="#FF1E27" />
         </h3>
         <ul aria-label={casesSection.labels.categories[locale]} className="mt-4 flex flex-wrap gap-2">
           {item.categories.map((category) => (
-            <li key={category} className="m-dymo m-dymo--magenta text-[0.62rem]">
+            <li key={category} className="m-tag m-tag--red text-[0.62rem]">
               {casesSection.categoryLabels[category][locale]}
             </li>
           ))}
@@ -153,7 +151,7 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
             <li
               key={tech}
               style={{ '--i': techIndex } as CSSProperties}
-              className="p-chip m-dymo m-dymo--edge text-[0.62rem]"
+              className="p-chip m-tag m-tag--edge text-[0.62rem]"
             >
               {tech}
             </li>
@@ -172,7 +170,7 @@ function CaseCard({ item, index, locale }: { item: ProjectCase; index: number; l
         <div className="mt-auto pt-8">
           <a
             href={caseHref(item.slug, locale)}
-            className="p-btn inline-flex min-h-[48px] items-center px-6 py-2.5 text-sm font-extrabold uppercase tracking-dymo"
+            className="p-btn inline-flex min-h-[48px] items-center px-6 py-2.5 text-sm font-extrabold uppercase tracking-tag"
           >
             {casesSection.labels.readCase[locale]}
             <span className="sr-only">: {CASE_NAMES[item.slug]}</span>
